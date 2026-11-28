@@ -434,7 +434,7 @@ function vStart(){
   $('#view').innerHTML = renewBanner() + `
   <div class="card">
     <h1>Welcome</h1>
-    <p>This assessment covers <b>${TOTAL()} questions</b> across <b>8 governance pillars</b>. For each question, pick the level that best describes your organisation today. That takes about an hour. When you want evidence for the Board, open the detailed criteria for any question and answer Yes or No instead.</p>
+    <p>This assessment covers <b>${TOTAL()} questions</b> across <b>${C.pillars.length} governance pillars</b>. For each question, pick the level that best describes your organisation today. That takes about an hour. When you want evidence for the Board, open the detailed criteria for any question and answer Yes or No instead.</p>
     <p>The Board report opens with four questions every Board should be able to answer: are we complying with the law, are funds used for their intended purposes and as donors directed, is the Board exercising meaningful oversight, and what must we do now about the most significant risks.</p>
     <p class="muted small">Questions marked <span class="pill core">Core</span> matter most; start there if time is short. <span class="pill">Deep-dive</span> questions add depth. Both count equally in the score.</p>
     <div class="grid2">
@@ -489,7 +489,7 @@ function renderPillar(){
   ${qs.map(qHtml).join('')}
   <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;">
     ${curPillar>1?`<button class="btn secondary" id="prevp">← Previous pillar</button>`:'<span></span>'}
-    ${curPillar<8?`<button class="btn" id="nextp">Next pillar →</button>`:`<button class="btn" id="tores">See your results →</button>`}
+    ${curPillar<C.pillars.length?`<button class="btn" id="nextp">Next pillar →</button>`:`<button class="btn" id="tores">See your results →</button>`}
   </div>`;
   qs.forEach(bindQ);
   if ($('#prevp')) $('#prevp').onclick = () => { curPillar--; vAssess(); };

@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCRA Compliance Toolkit</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231C2530%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2230%22%20fill%3D%22%23FAF8F4%22%20text-anchor%3D%22middle%22%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C2530;--paper:#FAF8F4;--raised:#F2EEE4;--card:#FFFFFF;
+  --brass:#8A6A32;--brass-dark:#6E5527;--slate:#5B6472;--line:#D9D3C7;
+  --good:#2F6B4F;--warn:#9A6B12;--bad:#9B3B2E;--peer:#7C8796;
+  --max:1080px;
+}
+*{box-sizing:border-box;}
+body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:500;line-height:1.2;margin:0 0 .5em;}
+h1{font-size:30px;}h2{font-size:24px;}h3{font-size:19px;}
+a{color:var(--brass-dark);}
+button,input,select,textarea{font:inherit;color:inherit;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px;}
+header.top{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5;}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap;}
+.brand{font-family:'Newsreader',Georgia,serif;font-size:19px;font-weight:500;margin-right:auto;}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;}
+nav.tabs button{background:none;border:1px solid transparent;border-radius:6px;padding:6px 10px;cursor:pointer;color:var(--slate);font-size:14.5px;}
+nav.tabs button[aria-current="true"]{border-color:var(--line);background:var(--card);color:var(--ink);font-weight:500;}
+main{padding:24px 0 64px;}
+.muted{color:var(--slate);}
+.small{font-size:14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px;}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:500;text-decoration:none;}
+.btn.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+.btn.brass{background:var(--brass);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+input[type=text],input[type=date],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--card);}
+textarea{min-height:60px;resize:vertical;}
+label.f{display:block;font-size:14px;color:var(--slate);margin:10px 0 4px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:640px){.grid2{grid-template-columns:1fr;}h1{font-size:25px;}}
+.gate{max-width:560px;margin:40px auto;}
+.err{color:var(--bad);font-size:14.5px;margin-top:8px;}
+.ok{color:var(--good);}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--slate);background:var(--raised);vertical-align:middle;}
+.pill.core{border-color:var(--brass);color:var(--brass-dark);}
+.progress{height:8px;background:var(--raised);border-radius:99px;overflow:hidden;}
+.progress>span{display:block;height:100%;background:var(--brass);}
+/* pillar navigation */
+.layout{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start;}
+@media(max-width:860px){.layout{grid-template-columns:1fr;}}
+.pnav{position:sticky;top:76px;}
+@media(max-width:860px){.pnav{position:static;}header.top{position:static;}}
+.pnav button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:8px 10px;cursor:pointer;font-size:14.5px;}
+.pnav button[aria-current="true"]{background:var(--card);border-color:var(--line);font-weight:500;}
+.pnav .cnt{color:var(--slate);font-size:13px;white-space:nowrap;}
+/* question */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px;}
+.q .qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.q .qid{font-weight:600;color:var(--brass-dark);}
+.q .qname{font-family:'Newsreader',Georgia,serif;font-size:19px;font-weight:500;}
+.q .qtext{margin:6px 0 12px;color:var(--slate);}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+@media(max-width:720px){.levels{grid-template-columns:1fr;}}
+.lv{display:flex;flex-direction:column;justify-content:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;background:var(--paper);text-align:left;font-size:13.5px;line-height:1.4;}
+.lv b{display:block;font-size:14px;margin-bottom:4px;}
+.lv ul{margin:0;padding-left:16px;color:var(--slate);}
+.lv[aria-pressed="true"]{border-color:var(--ink);background:var(--raised);box-shadow:inset 0 0 0 1px var(--ink);}
+.lv:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+.qfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px;}
+.qfoot .score{font-weight:600;}
+.linkbtn{background:none;border:0;padding:0;color:var(--brass-dark);text-decoration:underline;cursor:pointer;font-size:14px;}
+.crit{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;}
+.crit h4{margin:10px 0 4px;font-size:14px;font-weight:600;}
+.crit .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14.5px;}
+.yn{display:flex;gap:4px;}
+.yn button{border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:3px 9px;cursor:pointer;font-size:13px;}
+.yn button[aria-pressed="true"].y{background:var(--good);color:#fff;border-color:var(--good);}
+.yn button[aria-pressed="true"].n{background:var(--bad);color:#fff;border-color:var(--bad);}
+.warnbox{background:#FBF1DE;border:1px solid #E5CF9F;color:#6B4A0C;border-radius:8px;padding:8px 10px;font-size:14px;margin-top:8px;}
+.note{margin-top:10px;}
+.qcover{margin:-6px 0 12px;font-size:14px;color:var(--slate);border-left:3px solid var(--brass);padding:2px 0 2px 10px;}
+.crit .ev{grid-column:1 / -1;font-size:13.5px;padding:4px 8px;}
+table.lvdef td:first-child{white-space:nowrap;font-weight:600;}
+/* results */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+@media(max-width:720px){.kpis{grid-template-columns:1fr 1fr;}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;}
+.kpi .v{font-family:'Newsreader',Georgia,serif;font-size:30px;}
+.kpi .l{font-size:13px;color:var(--slate);}
+table{width:100%;border-collapse:collapse;font-size:14.5px;}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+th{font-weight:600;color:var(--slate);font-size:13px;}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.tablewrap{overflow-x:auto;}
+.neg{color:var(--bad);}.pos{color:var(--good);}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--slate);margin-top:6px;}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
+.banner{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14.5px;margin-bottom:16px;}
+.disclaimer{font-size:13px;color:var(--slate);}
+.bq td{padding:10px 8px;}
+.bq .ans{white-space:nowrap;font-weight:600;text-align:right;}
+.bq table td,.bq table th{padding:6px 6px;font-size:13.5px;}
+@media(max-width:640px){.bq .ans{white-space:normal;}.bq tr.bqrow td{display:block;text-align:left;padding:4px 0;}.bq tr.bqrow{display:block;padding:8px 0;border-bottom:1px solid var(--line);}.bq tr.bqrow td{border:0;}}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:13px;color:var(--slate);}
+.topic{font-family:'Newsreader',Georgia,serif;font-size:19px;margin:26px 0 6px;color:var(--brass-dark);}
+.qmeta{margin:4px 0 8px;line-height:1.45;}
+.regtabs{display:flex;gap:6px;flex-wrap:wrap;}
+.regtabs button{background:var(--raised);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:14px;}
+.regtabs button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink);}
+table.edit td{padding:4px;}
+table.edit input,table.edit select{padding:6px 7px;font-size:14px;min-width:90px;}
+table.edit td.calc{padding:10px 7px;white-space:nowrap;}
+table.edit td.ro{padding:10px 7px;font-size:14px;}
+.del{background:none;border:0;color:var(--slate);cursor:pointer;font-size:18px;line-height:1;padding:6px;}
+.del:hover{color:var(--bad);}
+.st{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;}
+.st.Green{background:#E4EFE8;color:var(--good);}.st.Amber{background:#F6ECD6;color:var(--warn);}.st.Red{background:#F3DFDB;color:var(--bad);}
+.hidden{display:none !important;}
+/* report */
+.report h2{margin-top:18px;}
+.report .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--slate);border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:14px;}
+.watermark{font-size:12px;color:var(--slate);text-align:right;margin-top:14px;}
+@media print{
+  header.top,footer,.noprint,nav.tabs{display:none !important;}
+  body{background:#fff;font-size:12px;}
+  main{padding:0;}
+  .card{border:0;padding:0;}
+  .report h2{page-break-after:avoid;}
+  .report table{page-break-inside:auto;}
+  .report tr{page-break-inside:avoid;}
+  .pagebreak{page-break-before:always;}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">FCRA Compliance Toolkit <span class="muted" style="font-size:15px;">2026 Rules edition</span></div>
+    <nav class="tabs hidden" id="tabs" aria-label="Sections">
+      <button data-tab="start">Start</button>
+      <button data-tab="assess">Assess</button>
+      <button data-tab="results">Results</button>
+      <button data-tab="report">Board report</button>
+      <button data-tab="actions">Action plan</button>
+      <button data-tab="registers">Registers</button>
+      <button data-tab="changes">2026 changes</button>
+      <button data-tab="trend">Year on year</button>
+      <button data-tab="data">Your data</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="view"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Version 3.1 (web), November 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
+    A management self-assessment tool. It is not legal, regulatory, tax or other professional advice, does not certify compliance with the Foreign Contribution (Regulation) Act, 2010 or any other law, and creates no advisory relationship. Your answers stay in this browser and are not sent to anyone.
+  </div>
+</footer>
+
+<script>
+/* ---------- Configuration ---------- */
+// Address of the licence checker (a Cloudflare Worker).
+const LICENCE_URL = 'https://wispy-bonus-8272.casunilkumarfca.workers.dev';
+const BUY_URL = 'https://sunilfca.gumroad.com/l/FCRAComplianceAssessmentToolkit';
+// Licence keys for this toolkit are checked against PRODUCT_IDS_FCC and open CONTENT_KEY_FCC.
+const TOOL = 'FCC';
+const RENEW_URL = 'https://sunilfca.gumroad.com/';
+
+/* ---------- Storage (always optional) ---------- */
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const LIC_KEY = 'fcc-licence';
+const DATA_KEY = 'fcc-data-v1';
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = v => (typeof v === 'number' && isFinite(v)) ? v.toFixed(2) : '—';
+const b64d = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+const LEVELS = ['Vulnerable','Reactive','Defined','Managed','Optimized'];
+const LEVEL_DEFS = [
+  ['1.0–1.49','Practices are missing or weak, with serious gaps that expose the organisation to risk.'],
+  ['1.5–2.49','Some practices exist, but they are informal and mostly used after a problem arises.'],
+  ['2.5–3.49','Practices are written down and have owners, but are applied unevenly.'],
+  ['3.5–4.49','Practices are followed consistently, monitored and reviewed by management and the Board.'],
+  ['4.5–5.0','Practices are embedded, independently reviewed and continuously improved.']];
+
+const QFIX = {};
+function applyFixes(){
+  C.questions.forEach(q => { const f = QFIX[q.id]; if (!f) return;
+    if (f.cover) q.cover = f.cover;
+    if (f.c){ const norm = t => String(t).trim().replace(/\.$/,'').toLowerCase(); const m = {};
+      Object.keys(f.c).forEach(k => m[norm(k)] = f.c[k]);
+      q.c = q.c.map(list => list.map(t => m[norm(t)] || t)); } });
+}
+function levelOf(s){ if (typeof s !== 'number') return 'Not assessed'; const n = s>=4.5?5:s>=3.5?4:s>=2.5?3:s>=1.5?2:1; return 'Level '+n+' – '+LEVELS[n-1]; }
+function riskOf(s){ if (typeof s !== 'number') return 'Not assessed';
+  return s>=5?'No residual risk — fully addressed':s>=4?'Residual risk — below ideal (target 5.0)':s>=3?'Elevated risk — below floor (4.0)':s>=2?'High risk — significant gaps':'Critical risk — immediate Board action required'; }
+const r2 = x => Math.round(x*100)/100;
+
+/* ---------- State ---------- */
+let C = null;          // decrypted content
+let LIC = store.get(LIC_KEY);
+let D = store.get(DATA_KEY) || {};
+function blankData(){ return {org:'', period:'', regno:'', expiry:'', answers:{}, actions:{}, snapshots:[], regs:{}, chg:{}}; }
+D = Object.assign(blankData(), D);
+function save(){ if(!store.set(DATA_KEY, D)) showSaveWarning(); }
+let saveWarned = false;
+function showSaveWarning(){ if (saveWarned) return; saveWarned = true; alertBanner('This browser is not letting the page save your answers. Use "Your data" → "Download a backup" before you close the page.'); }
+function alertBanner(msg){ const b = document.createElement('div'); b.className='banner'; b.textContent = msg; $('#view').prepend(b); }
+function ans(qid){ if(!D.answers[qid]) D.answers[qid] = {quick:null, crit:{}, note:''}; return D.answers[qid]; }
+
+/* ---------- Scoring (same rules as the Excel v3.0 workbook) ---------- */
+function critScore(q){
+  const a = (D.answers[q.id]||{}).crit || {};
+  let groups = 0, sum = 0, l1Yes = false;
+  q.c.forEach((list, li) => {
+    let answered = 0, yes = 0, no = 0;
+    list.forEach((_, ci) => { const v = a[li+'.'+ci]; if (v==='Y'){answered++;yes++;} else if (v==='N'){answered++;no++;} });
+    if (answered){ groups++; sum += li===0 ? no/answered : yes/answered; }
+    if (li===0 && yes>0) l1Yes = true;
+  });
+  if (!groups) return null;
+  return Math.min(l1Yes ? 3.49 : 5, 1 + 4*sum/groups);
+}
+function finalScore(q){ const a = D.answers[q.id]; if (a && a.quick) return a.quick; return critScore(q); }
+function basis(q){ const a = D.answers[q.id]; if (a && a.quick) return 'Quick score'; return critScore(q)===null ? 'Not assessed' : 'Detailed criteria'; }
+function consistency(q){
+  const a = (D.answers[q.id]||{}).crit || {};
+  const cnt = (li, v) => q.c[li].filter((_,ci)=>a[li+'.'+ci]===v).length;
+  const ans_ = li => q.c[li].filter((_,ci)=>a[li+'.'+ci]).length;
+  const yesAbove = from => [2,3,4].filter(i=>i>=from).reduce((t,i)=>t+cnt(i,'Y'),0);
+  if (cnt(0,'Y')>0 && yesAbove(2)>0) return 'A Level 1 weakness is marked Yes, but Level 3 or higher practices are also marked Yes. Please review.';
+  for (let li=1; li<=3; li++){ if (ans_(li)>0 && cnt(li,'N')===ans_(li) && yesAbove(li+1)>0) return 'A lower level shows no progress (all No), but a higher level is marked Yes. Please review.'; }
+  return '';
+}
+function gaps(q){
+  const a = (D.answers[q.id]||{}).crit || {}; const out = [];
+  q.c.forEach((list, li) => list.forEach((t, ci) => { const v = a[li+'.'+ci];
+    if (li===0 && v==='Y') out.push('L1 weakness confirmed: '+t); else if (li>0 && v==='N') out.push('L'+(li+1)+': '+t); }));
+  return out;
+}
+function recommendation(q){
+  const s = finalScore(q); const a = D.answers[q.id];
+  if (s===null) return 'Not yet assessed.';
+  if (a && a.quick) return 'Quick score '+a.quick+'/5. Answer the detailed criteria for a specific, evidence-based action list.';
+  const g = gaps(q).length;
+  if (!g) return 'No gaps among the criteria answered — maintain and monitor.';
+  const when = s<2.5 ? 'Immediate (0–30 days)' : s<3.5 ? 'Short term (31–90 days)' : 'Medium term (3–12 months)';
+  return when+': strengthen '+q.name+' and close the '+g+(g===1?' gap':' gaps')+' listed. Evidence to hold: '+q.ev+'.';
+}
+function riskText(q){ const s = finalScore(q); const lv = levelOf(s);
+  const pre = q.m===4 ? (s===null ? 'Not yet assessed (proposed law): ' : 'Readiness for proposed law: ') : s===null ? 'Not yet assessed — treat as a live risk: ' : s>=4.5 ? 'Well controlled: ' : s>=3.5 ? 'Largely mitigated, keep monitoring: ' : s>=2.5 ? 'Partially mitigated, gap remains: ' : 'Active risk, unresolved: ';
+  return pre + q.risk; }
+function pillarStats(){
+  // Pillar and overall scores use current law and governance only (modules 1–3), as in the Excel workbook.
+  return C.pillars.map((p, i) => {
+    const qs = CUR().filter(q => q.p===p.n);
+    const sc = qs.map(finalScore).filter(v => v!==null);
+    const avg = sc.length ? r2(sc.reduce((a,b)=>a+b,0)/sc.length) : null;
+    return {p, i, qs, answered: sc.length, total: qs.length, avg};
+  });
+}
+function moduleStats(){
+  return C.modules.map(m => { const qs = C.questions.filter(q => q.m===m.n); const sc = qs.map(finalScore).filter(v => v!==null);
+    return {m, qs, answered: sc.length, total: qs.length, avg: avgOf(qs)}; });
+}
+function overall(ps){
+  let w=0, s=0; ps.forEach(x => { if (x.avg!==null){ w+=x.p.w; s+=x.avg*x.p.w; } });
+  return w ? r2(s/w) : null;
+}
+function pillarAdvice(x){
+  const f = x.avg; if (f===null) return 'Not yet assessed.';
+  const base = f>=4.5?'Excellent — maintain current practices and benchmark externally.':f>=3.5?'Strong maturity. Address remaining gaps proactively to reach Level 5.':f>=2.5?'Processes documented but inconsistently applied. Formalise, assign owners and monitor.':f>=1.5?'Significant gaps. Escalate to the Board and assign owners. Address within 30–90 days.':'Critical gaps. Requires immediate Board intervention within 30 days.';
+  const low = x.qs.filter(q=>finalScore(q)!==null).sort((a,b)=>finalScore(a)-finalScore(b)).slice(0,3).map(q=>q.name);
+  return base + (low.length ? ' Top priorities: '+low.join('; ')+'.' : '');
+}
+function answeredCount(){ return C.questions.filter(q=>finalScore(q)!==null).length; }
+function avgOf(list){ const sc = list.map(finalScore).filter(v => v!==null); return sc.length ? r2(sc.reduce((a,b)=>a+b,0)/sc.length) : null; }
+const TOTAL = () => C.questions.length;
+const CUR = () => C.questions.filter(q => q.m!==4);
+const FUT = () => C.questions.filter(q => q.m===4);
+const qById = id => C.questions.find(q => q.id===id);
+
+/* ---------- The four Board questions ---------- */
+// Questions bearing on legal compliance or the use of funds (Board questions 1 and 2) rank higher at equal gaps.
+const OWNERS = {};  // the content gives a suggested owner for every question
+function lawAndFunds(){ const s = new Set(); C.boardQs.filter(b => b.n<=2).forEach(b => b.qs.forEach(id => s.add(id))); return s; }
+function priorities(){
+  const lf = lawAndFunds();
+  const key = q => { const s = finalScore(q); return (s<1.5 ? 100 : 0) + (4-s)*C.pillars[q.p-1].w*(lf.has(q.id) ? 1.5 : 1)*(q.rl==='High' ? 1.5 : 1); };
+  return CUR().filter(q => { const s = finalScore(q); return s!==null && s<4; }).sort((a,b) => key(b)-key(a) || finalScore(a)-finalScore(b));
+}
+function nextStep(q){
+  const a = D.answers[q.id] || {}; const cr = a.crit || {};
+  if (!a.quick){
+    const w = q.c[0].findIndex((_,ci) => cr['0.'+ci]==='Y'); if (w>=0) return 'Remove the weakness: '+q.c[0][w];
+    for (let li=1; li<5; li++){ const ci = q.c[li].findIndex((_,ci) => cr[li+'.'+ci]==='N'); if (ci>=0) return q.c[li][ci]; }
+  }
+  const lv = finalScore(q) < 3 ? 3 : 4;
+  return 'Reach Level '+lv+': '+q.c[lv-1][0];
+}
+function boardAnswer(b){
+  const qs = b.qs.map(qById); const done = qs.filter(q => finalScore(q)!==null);
+  const out = {qs, n: done.length, ev: qs.filter(q => basis(q)==='Detailed criteria').length};
+  if (done.length < Math.ceil(qs.length/3)) return Object.assign(out, {label:'Not yet assessed', cls:''});
+  out.avg = r2(done.reduce((t,q) => t+finalScore(q), 0)/done.length);
+  out.weak = done.slice().sort((x,y) => finalScore(x)-finalScore(y))[0];
+  out.l1 = done.filter(q => finalScore(q)<1.5);
+  out.label = out.avg>=4 ? 'Yes, largely in place' : out.avg>=3 ? 'Mostly, with gaps' : out.avg>=2 ? 'Partly' : 'Not yet demonstrated';
+  if (out.l1.length) out.label = 'Not yet demonstrated';
+  out.cls = out.label==='Yes, largely in place' ? 'pos' : out.label==='Mostly, with gaps' ? '' : 'neg';
+  return out;
+}
+function reviewBy(q){
+  const d = (D.actions[q.id]||{}).date;
+  if (d) return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  return finalScore(q)<1.5 ? 'Next Board meeting' : 'Within 90 days';
+}
+function boardQuestionsHtml(){
+  const rows = C.boardQs.filter(b => b.qs.length).map(b => {
+    const a = boardAnswer(b);
+    const direct = '';
+    const why = a.avg===undefined ? `${a.n} of ${a.qs.length} related questions answered so far.${direct}`
+      : `Based on ${a.n} of ${a.qs.length} related questions, average ${a.avg.toFixed(2)}. ${a.l1.length ? 'At Level 1: '+a.l1.slice(0,6).map(q=>q.id+' '+q.name).join('; ')+(a.l1.length>6?' and '+(a.l1.length-6)+' more (see the Action plan)':'')+'.' : 'Weakest: '+a.weak.id+' '+a.weak.name+' ('+fmt(finalScore(a.weak))+').'} ${a.ev ? a.ev+' answered with detailed criteria.' : 'Quick scores only; answering the detailed criteria gives the Board stronger evidence.'}${direct}`;
+    return `<tr class="bqrow"><td><b>${b.n}. ${esc(b.q)}</b><br><span class="small muted">${esc(why)}</span></td><td class="ans ${a.cls}">${esc(a.label)}</td></tr>`;
+  }).join('');
+  const b4 = C.boardQs.find(b => !b.qs.length); const top = priorities().slice(0,5);
+  const list = top.length ? `<div class="tablewrap"><table><thead><tr><th>#</th><th>Question</th><th class="num">Score</th><th>First step</th><th>Owner</th><th>Board review</th></tr></thead><tbody>${top.map((q,i) => { const o = (D.actions[q.id]||{}).owner;
+    return `<tr><td>${i+1}</td><td><b>${q.id}</b> ${esc(q.name)}</td><td class="num">${fmt(finalScore(q))}</td><td>${esc(nextStep(q))}</td><td>${o ? esc(o) : esc(q.owner)+' <span class="muted">(suggested)</span>'}</td><td>${esc(reviewBy(q))}</td></tr>`; }).join('')}</tbody></table></div>
+    <p class="small muted">Ranked by how far each question is below the 4.0 floor and the weight of its pillar, with High-risk questions and those on legal compliance and the use of funds given more weight. Anything at Level 1 comes first. Owners and dates entered in the Action plan replace the suggestions.</p>`
+    : '<p class="small muted">No questions are below the 4.0 floor.</p>';
+  return `<h1>Four questions for the Board</h1>
+    <p class="small muted">What the self-assessment indicates for the four FCRA questions a Board must be able to answer. Future Regulatory Readiness (proposed law) is reported separately. Any related question at Level 1 makes the answer "Not yet demonstrated", however strong the rest.</p>
+    <table class="bq"><tbody>${rows}</tbody></table>
+    <p style="margin:12px 0 6px;font-size:14.5px;"><b>${b4.n}. ${esc(b4.q)}</b></p>${list}`;
+}
+
+/* ---------- Licence and content ---------- */
+async function decryptContent(keyB64){
+  const res = await fetch('content.enc.json', {cache:'no-cache'});
+  if (!res.ok) throw new Error('content');
+  const enc = await res.json();
+  const key = await crypto.subtle.importKey('raw', b64d(keyB64), 'AES-GCM', false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64d(enc.iv)}, key, b64d(enc.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function deviceId(){ let d = store.get('fcc-device'); if (!d){ d = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store.set('fcc-device', d); } return d; }
+async function callLicence(path, body){
+  const r = await fetch(LICENCE_URL.replace(/\/$/,'') + path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign({tool: TOOL}, body))});
+  return r.json();
+}
+async function boot(){
+  // Reviewer access link: #access=<key>
+  const m = location.hash.match(/access=([A-Za-z0-9_\-]+)/);
+  if (m){
+    LIC = {mode:'reviewer', k:m[1], licensee:'Reviewer access', ref:'Reviewer', exp:null};
+    history.replaceState(null, '', location.pathname);
+  }
+  if (!LIC || !LIC.k){ return showGate(); }
+  // Paid licences are re-checked weekly so refunds and expiry take effect.
+  if (LIC.mode==='licence' && LICENCE_URL && navigator.onLine && (!LIC.checked || Date.now()-LIC.checked > 7*864e5)){
+    try{
+      const r = await callLicence('/check', {key: LIC.key, device: deviceId()});
+      if (!r.ok){ store.del(LIC_KEY); LIC = null; return showGate(r.message || 'Your licence could not be confirmed.'); }
+      Object.assign(LIC, {k:r.k, exp:r.exp, licensee:r.licensee, ref:r.ref, checked:Date.now()});
+    }catch(e){ /* offline or checker unreachable: keep working with the stored licence */ }
+  }
+  if (LIC.exp && Date.now() > Date.parse(LIC.exp)){ const old = LIC; store.del(LIC_KEY); LIC = null; return showGate('Your 12-month licence ended on '+new Date(old.exp).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'. Renew to keep using the toolkit; your saved answers are still here.'); }
+  try{ C = await decryptContent(LIC.k); applyFixes(); }
+  catch(e){ store.del(LIC_KEY); LIC = null; return showGate('This access link or key is no longer valid. Please contact sunil@sunilkumarfca.com.'); }
+  store.set(LIC_KEY, LIC);
+  $('#tabs').classList.remove('hidden');
+  go(D.org ? 'assess' : 'start');
+}
+function showGate(msg){
+  $('#tabs').classList.add('hidden');
+  $('#view').innerHTML = `
+  <div class="gate card">
+    <h1>Open your toolkit</h1>
+    <p class="muted">Enter the licence key from your Gumroad receipt. One licence covers one organisation for 12 months, including updates, on up to 3 devices.</p>
+    <label class="f" for="lk">Licence key</label>
+    <input type="text" id="lk" autocomplete="off" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn" id="lkgo">Open the toolkit</button>
+      <a class="btn secondary" href="${BUY_URL}">Buy a licence</a>
+    </div>
+    <div class="err" id="lkerr">${esc(msg||'')}</div>
+    <p class="small muted" style="margin-top:18px;">Lost your key? It is in your Gumroad purchase email and in your Gumroad library. Questions: <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a></p>
+  </div>`;
+  $('#lkgo').onclick = activate;
+  $('#lk').onkeydown = e => { if (e.key==='Enter') activate(); };
+}
+async function activate(){
+  const key = $('#lk').value.trim(); const err = $('#lkerr');
+  if (!key){ err.textContent = 'Please enter your licence key.'; return; }
+  if (!LICENCE_URL){ err.textContent = 'Licence keys are not switched on yet. Please use the access link you were sent, or write to sunil@sunilkumarfca.com.'; return; }
+  $('#lkgo').disabled = true; err.textContent = 'Checking…';
+  try{
+    const r = await callLicence('/activate', {key, device: deviceId()});
+    if (!r.ok){ err.textContent = r.message || 'This key could not be confirmed.'; $('#lkgo').disabled = false; return; }
+    LIC = {mode:'licence', key, k:r.k, exp:r.exp, licensee:r.licensee, ref:r.ref, checked:Date.now()};
+    store.set(LIC_KEY, LIC); boot();
+  }catch(e){ err.textContent = 'Could not reach the licence check. Please check your connection and try again.'; $('#lkgo').disabled = false; }
+}
+
+/* ---------- Views ---------- */
+let current = 'start', curMod = 1, coreOnly = false;
+function go(tab){
+  current = tab;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab===tab ? 'true' : 'false'));
+  ({start:vStart, assess:vAssess, results:vResults, report:vReport, actions:vActions, registers:vRegisters, changes:vChanges, trend:vTrend, data:vData})[tab]();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
+
+function licenceLine(){
+  if (!LIC) return '';
+  if (LIC.mode==='reviewer') return 'Reviewer access';
+  const exp = LIC.exp ? new Date(LIC.exp).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) : '';
+  return 'Licensed to '+(LIC.licensee || D.org || 'your organisation')+' · Licence '+(LIC.ref||'')+(exp?' · valid until '+exp:'');
+}
+function renewBanner(){
+  if (!LIC || !LIC.exp) return '';
+  const days = Math.ceil((Date.parse(LIC.exp)-Date.now())/864e5);
+  if (days > 30) return '';
+  return `<div class="banner">Your licence ends in ${days} day${days===1?'':'s'}. <a href="${RENEW_URL}">Renew for another 12 months</a> to keep access and updates.</div>`;
+}
+
+function vStart(){
+  const n = answeredCount(); const nc = C.questions.reduce((t,q) => t + q.c.flat().length, 0);
+  $('#view').innerHTML = renewBanner() + `
+  <div class="card">
+    <h1>Welcome</h1>
+    <p>This toolkit covers <b>${TOTAL()} questions</b> and <b>${nc.toLocaleString('en-IN')} criteria</b> in four modules: Registration Readiness, Current Compliance, Governance Integration and Future Regulatory Readiness. It reflects the Foreign Contribution (Regulation) Act, 2010 and the Rules as amended up to the FC(R) Amendment Rules, 2026.</p>
+    <p>For each question, pick the level that best describes your organisation today. When you need evidence for the Board, an auditor or an inspection, open the detailed criteria and answer Yes or No instead. The Registers keep your key functionaries, ultimate donors, FC receipts, monthly reconciliations, control calendar, compliance calendar and inspection file in one place.</p>
+    <p class="muted small">Questions marked <span class="pill core">Core</span> matter most; start there if time is short (use "Core questions only" on the Assess page). <span class="pill">Watch</span> questions cover the FCRA Amendment Bill, 2026, which is proposed law and not in force; they are scored separately and never pull down your compliance score.</p>
+    <div class="grid2">
+      <div><label class="f" for="org">Organisation name (shown on your reports)</label><input type="text" id="org" value="${esc(D.org)}"></div>
+      <div><label class="f" for="period">Assessment period</label><input type="text" id="period" placeholder="e.g. FY 2026–27" value="${esc(D.period)}"></div>
+      <div><label class="f" for="regno">FCRA registration number</label><input type="text" id="regno" value="${esc(D.regno)}"></div>
+      <div><label class="f" for="expiry">Registration valid up to</label><input type="date" id="expiry" value="${esc(D.expiry)}"></div>
+    </div>
+    ${keyDates()}
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button class="btn" id="startgo">${n ? 'Continue the assessment' : 'Start the assessment'}</button>
+      <span class="muted small">${n} of ${TOTAL()} questions answered</span>
+    </div>
+  </div>
+  <div class="card small">
+    <h3>What the five maturity levels mean</h3>
+    <p>Each question, pillar and the overall result is scored from 1 to 5. 4.0 is the compliance floor and 5.0 the ideal.</p>
+    <div class="tablewrap"><table class="lvdef"><thead><tr><th>Level</th><th class="num">Score</th><th>What it means</th></tr></thead><tbody>
+    ${LEVEL_DEFS.map((d,i) => `<tr><td>${i+1} · ${LEVELS[i]}</td><td class="num">${d[0]}</td><td>${d[1]}</td></tr>`).join('')}
+    </tbody></table></div>
+  </div>
+  <div class="card small">
+    <h3>Good to know</h3>
+    <ul>
+      <li>Your answers are saved in this browser only. Nothing is sent to us. To move to another computer, use <b>Your data → Download a backup</b> and load it there.</li>
+      <li>Check the current forms, fees and due dates on fcraonline.nic.in before you file. This toolkit is a management working tool, not legal advice.</li>
+      <li class="muted">${esc(licenceLine())}</li>
+    </ul>
+  </div>`;
+  $('#org').oninput = e => { D.org = e.target.value; save(); };
+  $('#period').oninput = e => { D.period = e.target.value; save(); };
+  $('#regno').oninput = e => { D.regno = e.target.value; save(); };
+  $('#expiry').onchange = e => { D.expiry = e.target.value; save(); vStart(); };
+  $('#startgo').onclick = () => go('assess');
+}
+const DAY = 864e5;
+const fmtD = d => d ? new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '—';
+const addDays = (s, n) => { if (!s) return null; const d = new Date(s); if (isNaN(d)) return null; return new Date(d.getTime() + n*DAY); };
+const addMonths = (s, n) => { if (!s) return null; const d = new Date(s); if (isNaN(d)) return null; d.setMonth(d.getMonth()+n); return d; };
+const daysTo = d => d ? Math.ceil((d.getTime() - Date.now())/DAY) : null;
+function keyDates(){
+  const now = new Date(); const fyEnd = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear()-1;
+  const fc4 = new Date(fyEnd, 11, 31);
+  const rows = [['FC-4 for FY '+(fyEnd-1)+'-'+String(fyEnd).slice(2), fc4], ['FC-6F (existing registrants)', new Date(2027, 5, 21)]];
+  if (D.expiry){ rows.push(['Renewal window opens (6 months before expiry)', addMonths(D.expiry,-6)], ['Apply for renewal by (4 months before expiry)', addMonths(D.expiry,-4)], ['Registration expires', new Date(D.expiry)]); }
+  return `<div class="tablewrap" style="margin-top:14px;"><table><thead><tr><th>Key date</th><th>Date</th><th class="num">Days left</th></tr></thead><tbody>${rows.map(r => { const n = daysTo(r[1]); return `<tr><td>${esc(r[0])}</td><td>${fmtD(r[1])}</td><td class="num ${n!==null&&n<60?'neg':''}">${n===null?'—':n}</td></tr>`; }).join('')}</tbody></table></div>
+  ${D.expiry ? '' : '<p class="small muted">Enter the registration validity date to add renewal dates.</p>'}<p class="small muted">Confirm each date on the FCRA portal. The four-month renewal lead time follows the MHA public notice of 30 September 2025.</p>`;
+}
+function vAssess(){
+  const ms = moduleStats(); const n = answeredCount();
+  $('#view').innerHTML = renewBanner() + `
+  <div class="layout">
+    <aside class="pnav card" style="padding:10px;">
+      <div class="small muted" style="padding:4px 10px 8px;">${n} of ${TOTAL()} answered</div>
+      <div class="progress" style="margin:0 10px 10px;"><span style="width:${n/TOTAL()*100}%"></span></div>
+      ${ms.map(x => `<button data-m="${x.m.n}" aria-current="${x.m.n===curMod}"><span>${x.m.n}. ${esc(x.m.name)}</span><span class="cnt">${x.answered}/${x.total}</span></button>`).join('')}
+      <label class="small" style="display:flex;gap:8px;align-items:center;padding:10px;"><input type="checkbox" id="coreonly" ${coreOnly?'checked':''} style="width:auto;"> Core questions only</label>
+    </aside>
+    <section id="qs"></section>
+  </div>`;
+  document.querySelectorAll('.pnav button').forEach(b => b.onclick = () => { curMod = +b.dataset.m; vAssess(); window.scrollTo(0,0); });
+  $('#coreonly').onchange = e => { coreOnly = e.target.checked; vAssess(); };
+  renderPillar();
+}
+function renderPillar(){
+  const m = C.modules[curMod-1];
+  const qs = C.questions.filter(q => q.m===curMod && (!coreOnly || q.tier==='Core'));
+  let topic = '';
+  $('#qs').innerHTML = `<h2>${m.n}. ${esc(m.name)}</h2>
+  <p class="muted small">${m.n===4 ? 'These questions test readiness for the FCRA Amendment Bill, 2026. It is proposed law, not in force. They are scored separately and do not affect your compliance score.' : 'Pick the level whose statements best describe your organisation today. Level 1 lists the warning signs of a weak position. If you are between two levels, choose the lower one.'}</p>
+  ${qs.length ? '' : '<p class="muted">This module has no Core questions. Untick "Core questions only" to see them.</p>'}
+  ${qs.map(q => { const t = q.name!==topic ? `<h3 class="topic">${esc(q.name)}</h3>` : ''; topic = q.name; return t + qHtml(q); }).join('')}
+  <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;">
+    ${curMod>1?`<button class="btn secondary" id="prevp">← Previous module</button>`:'<span></span>'}
+    ${curMod<C.modules.length?`<button class="btn" id="nextp">Next module →</button>`:`<button class="btn" id="tores">See your results →</button>`}
+  </div>`;
+  qs.forEach(bindQ);
+  if ($('#prevp')) $('#prevp').onclick = () => { curMod--; vAssess(); window.scrollTo(0,0); };
+  if ($('#nextp')) $('#nextp').onclick = () => { curMod++; vAssess(); window.scrollTo(0,0); };
+  if ($('#tores')) $('#tores').onclick = () => go('results');
+}
+function qHtml(q){
+  const a = D.answers[q.id] || {};
+  return `<div class="q" id="q-${q.id}">
+    <div class="qhead"><span class="qid">${q.id}</span><span class="qname">${esc(q.text)}</span><span class="pill ${q.tier==='Core'?'core':''}">${esc(q.tier)}</span>${/2026/.test(q.tag)?`<span class="pill">${esc(q.tag)}</span>`:''}</div>
+    <div class="qmeta small muted">${esc(C.pillars[q.p-1].name)} · Risk ${esc(q.rl)} · Owner: ${esc(q.owner)} · Reference: ${esc(q.ref)}<br>Evidence: ${esc(q.ev)}</div>
+    ${q.cover ? `<div class="qcover">${esc(q.cover)}</div>` : ''}
+    <div class="levels" role="group" aria-label="Quick score for ${esc(q.name)}">
+      ${[1,2,3,4,5].map(l => `<button class="lv" data-l="${l}" aria-pressed="${a.quick===l}"><b>${l} · ${LEVELS[l-1]}</b><ul>${q.c[l-1].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></button>`).join('')}
+    </div>
+    <div class="qfoot"></div>
+    <div class="crit hidden"></div>
+  </div>`;
+}
+function bindQ(q){
+  const el = $('#q-'+q.id);
+  el.querySelectorAll('.lv').forEach(b => b.onclick = () => {
+    const l = +b.dataset.l; const a = ans(q.id); a.quick = (a.quick===l) ? null : l; save();
+    el.querySelectorAll('.lv').forEach(x => x.setAttribute('aria-pressed', String(a.quick===+x.dataset.l)));
+    refreshQ(q); refreshNav();
+  });
+  refreshQ(q);
+}
+function refreshNav(){
+  moduleStats().forEach(x => { const b = document.querySelector(`.pnav button[data-m="${x.m.n}"] .cnt`); if (b) b.textContent = x.answered+'/'+x.total; });
+  const n = answeredCount(); const bar = document.querySelector('.pnav .progress span'); if (bar) bar.style.width = (n/TOTAL()*100)+'%';
+  const t = document.querySelector('.pnav .small'); if (t) t.textContent = n+' of '+TOTAL()+' answered';
+}
+function refreshQ(q){
+  const el = $('#q-'+q.id); const s = finalScore(q); const a = D.answers[q.id] || {};
+  const nCrit = Object.values(a.crit||{}).filter(Boolean).length; const total = q.c.flat().length;
+  const open = !el.querySelector('.crit').classList.contains('hidden');
+  el.querySelector('.qfoot').innerHTML = `
+    <span class="score">${s===null ? 'Not answered' : 'Score '+fmt(s)+' · '+levelOf(s)}</span>
+    <span class="muted">${basis(q)}${nCrit?` · ${nCrit}/${total} criteria answered`:''}</span>
+    <button class="linkbtn" data-act="crit">${open?'Hide':'Answer'} the detailed criteria</button>
+    <button class="linkbtn" data-act="note">${a.note?'Edit notes and documents':'Add notes and documents'}</button>`;
+  el.querySelector('[data-act=crit]').onclick = () => toggleCrit(q);
+  el.querySelector('[data-act=note]').onclick = () => toggleNote(q);
+}
+function toggleNote(q){
+  const el = $('#q-'+q.id); let n = el.querySelector('.note');
+  if (n){ n.remove(); return; }
+  n = document.createElement('div'); n.className = 'note';
+  n.innerHTML = `<label class="f">Notes and supporting documents for this question</label><textarea>${esc(ans(q.id).note)}</textarea>`;
+  el.appendChild(n); const ta = n.querySelector('textarea'); ta.focus();
+  ta.oninput = () => { ans(q.id).note = ta.value; save(); };
+}
+function toggleCrit(q){
+  const el = $('#q-'+q.id); const box = el.querySelector('.crit');
+  if (!box.classList.contains('hidden')){ box.classList.add('hidden'); refreshQ(q); return; }
+  box.classList.remove('hidden'); renderCrit(q); refreshQ(q);
+}
+function renderCrit(q){
+  const el = $('#q-'+q.id); const box = el.querySelector('.crit'); const a = ans(q.id);
+  const warn = consistency(q);
+  box.innerHTML = `
+    <p class="small muted">Yes = the statement as written is true today, with evidence. No = not met, partly met or uncertain. Leave blank to skip; blanks never lower the score.
+    <b>Level 1</b> statements describe weaknesses: answer Yes if your organisation has that weakness (it caps the question at 3.49). <b>Level 2</b> statements are stepping stones: answer Yes if you have reached or moved beyond that stage. Once you answer, you can name the supporting document (for example "Board skills matrix, March 2026").</p>
+    ${a.quick ? `<div class="warnbox">Your quick score (${a.quick}) is used for this question until you answer a criterion below. Answering any criterion switches this question to the criteria score.</div>` : ''}
+    ${q.c.map((list, li) => `<h4>Level ${li+1} – ${LEVELS[li]}</h4>` + list.map((t, ci) => {
+      const v = a.crit[li+'.'+ci] || '';
+      const k = li+'.'+ci; const ev = (a.ev||{})[k] || '';
+      return `<div class="row"><span>${esc(t)}</span><span class="yn" data-k="${k}"><button class="y" aria-pressed="${v==='Y'}">Yes</button><button class="n" aria-pressed="${v==='N'}">No</button></span>${v ? `<input type="text" class="ev" data-k="${k}" placeholder="Supporting document (optional)" aria-label="Supporting document for this answer" value="${esc(ev)}">` : ''}</div>`;
+    }).join('')).join('')}
+    ${warn ? `<div class="warnbox">${esc(warn)}</div>` : ''}`;
+  box.querySelectorAll('input.ev').forEach(i => i.oninput = () => { a.ev = a.ev || {}; if (i.value) a.ev[i.dataset.k] = i.value; else delete a.ev[i.dataset.k]; save(); });
+  box.querySelectorAll('.yn').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+    const k = g.dataset.k; const v = b.classList.contains('y') ? 'Y' : 'N';
+    a.crit[k] = (a.crit[k]===v) ? null : v; if (!a.crit[k]) delete a.crit[k];
+    if (a.quick && Object.keys(a.crit).length){ a.quick = null; el.querySelectorAll('.lv').forEach(x => x.setAttribute('aria-pressed','false')); }
+    save();
+    renderCrit(q); refreshQ(q); refreshNav();
+  }));
+}
+
+function barChart(ps){
+  const W = 680, rowH = 34, top = 24, left = 250, H = top + ps.length*rowH + 26;
+  const x = v => left + (v-1)/4*(W-left-20);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Pillar scores compared with the 4.0 floor" style="max-width:${W}px;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:12px;">`;
+  [1,2,3,4,5].forEach(t => { s += `<line x1="${x(t)}" x2="${x(t)}" y1="${top-6}" y2="${H-22}" stroke="${t===4?'#9B3B2E':'#D9D3C7'}" stroke-dasharray="${t===4?'4 3':''}"/><text x="${x(t)}" y="${H-6}" text-anchor="middle" fill="#5B6472">${t}</text>`; });
+  ps.forEach((p, i) => {
+    const y = top + i*rowH; const nm = p.p ? p.p.name : p.m.name;
+    const short = nm.length > 36 ? nm.slice(0,35)+'…' : nm;
+    s += `<text x="${left-8}" y="${y+15}" text-anchor="end" fill="#1C2530">${esc(short)}</text>`;
+    if (p.avg!==null) s += `<rect x="${x(1)}" y="${y+4}" width="${Math.max(0,x(p.avg)-x(1))}" height="14" rx="2" fill="#8A6A32"/><text x="${x(p.avg)+6}" y="${y+15}" fill="#1C2530">${p.avg.toFixed(2)}</text>`;
+  });
+  return s + `</svg><div class="legend"><span><i style="background:#8A6A32"></i>Your score</span><span><i style="background:none;border-top:2px dashed #9B3B2E;height:0;vertical-align:3px"></i>Compliance floor (4.0)</span></div>`;
+}
+function vResults(){
+  const ps = pillarStats(); const ov = overall(ps); const n = answeredCount(); const ms = moduleStats(); const fut = ms[3].avg;
+  const qs = CUR().filter(q => finalScore(q)!==null).sort((a,b) => finalScore(a)-finalScore(b));
+  const flags = C.questions.filter(q => consistency(q));
+  $('#view').innerHTML = renewBanner() + (n<TOTAL() ? `<div class="banner">${n} of ${TOTAL()} questions answered. Results use the questions answered so far.</div>` : '') + `
+  <div class="kpis">
+    <div class="kpi"><div class="v">${fmt(ov)}</div><div class="l">Compliance score (out of 5)</div></div>
+    <div class="kpi"><div class="v" style="font-size:20px;padding-top:8px;">${esc(levelOf(ov))}</div><div class="l">Maturity level</div></div>
+    <div class="kpi"><div class="v ${ov!==null&&ov<4?'neg':''}">${ov===null?'—':(ov-4>=0?'+':'')+(ov-4).toFixed(2)}</div><div class="l">Gap to the 4.0 floor</div></div>
+    <div class="kpi"><div class="v">${fmt(fut)}</div><div class="l">Future readiness (proposed law, not scored)</div></div>
+  </div>
+  <div class="card"><h2>Pillars</h2>${barChart(ps)}
+  <div class="tablewrap" style="margin-top:12px;"><table>
+    <thead><tr><th>Pillar</th><th class="num">Weight</th><th class="num">Answered</th><th class="num">Score</th><th class="num">Gap to 4.0</th><th>Level and risk</th></tr></thead>
+    <tbody>${ps.map(x => `<tr><td>${x.p.n}. ${esc(x.p.name)}</td><td class="num">${Math.round(x.p.w*100)}%</td><td class="num">${x.answered}/${x.total}</td><td class="num">${fmt(x.avg)}</td><td class="num ${x.avg!==null&&x.avg<4?'neg':'pos'}">${x.avg===null?'—':((x.avg-4>=0?'+':'')+(x.avg-4).toFixed(2))}</td><td>${esc(levelOf(x.avg))}<br><span class="muted small">${esc(riskOf(x.avg))}</span></td></tr>`).join('')}</tbody>
+  </table></div>
+  <p class="small muted">Pillar and overall scores use Modules 1 to 3 (current law and governance). Module 4 tests readiness for proposed law and is shown on its own.</p></div>
+  <div class="card"><h2>Modules</h2>
+  <div class="tablewrap"><table><thead><tr><th>Module</th><th class="num">Answered</th><th class="num">Score</th><th>Level</th></tr></thead>
+  <tbody>${ms.map(x => `<tr><td>${x.m.n}. ${esc(x.m.name)}</td><td class="num">${x.answered}/${x.total}</td><td class="num">${fmt(x.avg)}</td><td>${esc(levelOf(x.avg))}</td></tr>`).join('')}</tbody></table></div></div>
+  ${flags.length ? `<div class="card"><h2>Answers to review</h2><p class="small muted">These questions have answers that do not fit together. Check them before you report.</p><ul class="small">${flags.map(q => `<li><b>${q.id}</b> ${esc(q.text)} <span class="muted">${esc(consistency(q))}</span></li>`).join('')}</ul></div>` : ''}
+  <div class="card"><h2>Questions, weakest first</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Question</th><th class="num">Score</th><th>What it means and what to do</th></tr></thead>
+    <tbody>${qs.map(q => { const g = gaps(q); return `<tr><td><b>${q.id}</b> ${esc(q.name)}<br><span class="muted small">${basis(q)} · Risk ${esc(q.rl)}</span></td><td class="num">${fmt(finalScore(q))}</td><td>${esc(recommendation(q))}<br><span class="muted small">${esc(riskText(q))}</span>${g.length?`<ul class="small" style="margin:6px 0 0;padding-left:18px;">${g.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</td></tr>`; }).join('') || '<tr><td colspan="3" class="muted">No questions answered yet.</td></tr>'}</tbody>
+  </table></div></div>`;
+}
+function plan(ps){
+  const scored = ps.filter(x => x.avg!==null); if (!scored.length) return null;
+  const crit = CUR().filter(q => finalScore(q)!==null && finalScore(q)<1.5);
+  const min = scored.reduce((a,b) => b.avg<a.avg?b:a), max = scored.reduce((a,b) => b.avg>a.avg?b:a);
+  return {
+    p30: crit.length ? `URGENT: ${crit.length} question${crit.length===1?' is':'s are'} at Level 1 (Vulnerable) and need Board attention now: ${crit.slice(0,8).map(q=>q.id+' '+q.name).join('; ')}${crit.length>8?'; and others in the Action plan':''}. Assign an owner to each and agree first steps within 30 days.`
+      : min.avg<1.5 ? `URGENT: ${min.p.name} (score ${min.avg.toFixed(2)}) needs immediate Board escalation.` : 'No questions or pillars at Level 1. Focus on the Reactive-level gaps below.',
+    p90: min.avg<2.5 ? `Address ${min.p.name} and adjacent weak pillars. Assign named owners and aim for 3.0 or higher.` : 'No high-risk (Level 2) pillars. Maintain progress and address Level 3 gaps.',
+    p12: `Lift Defined (Level 3) areas to Managed (Level 4): documentation, monitoring and Board oversight. Pillar needing most attention: ${min.p.name}. Aim for a compliance score of at least 4.0 within 12 months, working towards 5.0.`,
+    min, max, below3: scored.filter(x => x.avg<3).length
+  };
+}
+function vReport(){
+  const ps = pillarStats(); const ov = overall(ps); const pl = plan(ps); const ms = moduleStats();
+  const top = priorities().slice(5,15);
+  const date = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const reg = regSummary();
+  $('#view').innerHTML = `
+  <div class="noprint" style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;"><button class="btn" onclick="window.print()">Print or save as PDF</button><span class="muted small" style="align-self:center;">Use your browser's "Save as PDF" to keep a copy.</span></div>
+  <div class="card report">
+    <div class="meta"><span><b>${esc(D.org || 'Organisation name')}</b>${D.regno?' · FCRA '+esc(D.regno):''}${D.period?' · '+esc(D.period):''}</span><span>FCRA compliance: Board summary · ${date}</span></div>
+    ${boardQuestionsHtml()}
+    <h2>FCRA compliance score: ${fmt(ov)} / 5.00</h2>
+    <p><b>${esc(levelOf(ov))}</b> · ${esc(riskOf(ov))}. ${answeredCount()} of ${TOTAL()} questions assessed.</p>
+    ${pl ? `<p>The strongest pillar is ${esc(pl.max.p.name)} (${pl.max.avg.toFixed(2)}) and the weakest is ${esc(pl.min.p.name)} (${pl.min.avg.toFixed(2)}). ${pl.below3} of ${C.pillars.length} pillars are below Level 3 (Defined) and need Board attention.</p>` : '<p>Answer the assessment to generate this report.</p>'}
+    <h2>Pillar scores</h2>
+    ${barChart(ps)}
+    <table style="margin-top:10px;"><thead><tr><th>Module</th><th class="num">Score</th><th>Level</th></tr></thead>
+    <tbody>${ms.map(x => `<tr><td>${esc(x.m.name)}${x.m.n===4?' <span class="muted">(proposed law, not in the score)</span>':''}</td><td class="num">${fmt(x.avg)}</td><td>${esc(levelOf(x.avg))}</td></tr>`).join('')}</tbody></table>
+    ${reg.length ? `<h2>From the registers</h2><ul>${reg.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    ${pl ? `<h2>30 / 90 day and 12 month plan</h2>
+    <table><tbody>
+      <tr><th style="width:150px;">0–30 days</th><td>${esc(pl.p30)}</td></tr>
+      <tr><th>31–90 days</th><td>${esc(pl.p90)}</td></tr>
+      <tr><th>3–12 months</th><td>${esc(pl.p12)}</td></tr>
+    </tbody></table>` : ''}
+    ${top.length ? `<h2>Further priorities below the 4.0 floor</h2>
+    <table><thead><tr><th>Question</th><th class="num">Score</th><th>Risk</th></tr></thead>
+    <tbody>${top.map(q => `<tr><td><b>${q.id}</b> ${esc(q.name)}</td><td class="num">${fmt(finalScore(q))}</td><td>${esc(riskText(q))}</td></tr>`).join('')}</tbody></table>` : ''}
+    <p class="disclaimer" style="margin-top:18px;">This report was produced with the FCRA Compliance Toolkit (version 3.1, web), a management self-assessment tool. It reflects only the responses entered, is not legal, regulatory or other professional advice, and does not certify compliance with the Foreign Contribution (Regulation) Act, 2010 or any other law. Module 4 relates to the FCRA Amendment Bill, 2026, which is proposed law and not in force.</p>
+    <div class="watermark">${esc(licenceLine())}</div>
+  </div>`;
+}
+function vActions(){
+  const qs = priorities();
+  $('#view').innerHTML = `<div class="card"><h2>Action plan</h2>
+  <p class="muted small">Every current-law question below the 4.0 floor, most significant first (Level 1 items, then larger gaps in heavier pillars, with High-risk, legal compliance and use-of-funds questions weighted up). Assign an owner, a target date and a status. Saved in this browser.</p>
+  <div class="noprint" style="margin-bottom:10px;"><button class="btn secondary" onclick="window.print()">Print</button> <button class="btn secondary" id="csv">Download as spreadsheet (CSV)</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Question</th><th class="num">Score</th><th>Action needed</th><th style="min-width:130px;">Owner</th><th style="min-width:140px;">Target date</th><th style="min-width:130px;">Status</th></tr></thead>
+  <tbody>${qs.map(q => { const a = D.actions[q.id] || {}; return `<tr data-q="${q.id}"><td><b>${q.id}</b> ${esc(q.name)}</td><td class="num">${fmt(finalScore(q))}</td><td class="small">${esc(recommendation(q))}<br><span class="muted">First step: ${esc(nextStep(q))}</span></td>
+    <td><input type="text" data-f="owner" value="${esc(a.owner)}" aria-label="Owner"></td><td><input type="date" data-f="date" value="${esc(a.date)}" aria-label="Target date"></td>
+    <td><select data-f="status" aria-label="Status">${['Not started','In progress','Done','Deferred'].map(s => `<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`; }).join('') || '<tr><td colspan="6" class="muted">No questions below 4.0 yet.</td></tr>'}</tbody></table></div></div>`;
+  document.querySelectorAll('tr[data-q] [data-f]').forEach(inp => inp.oninput = inp.onchange = () => {
+    const id = inp.closest('tr').dataset.q; D.actions[id] = D.actions[id] || {}; D.actions[id][inp.dataset.f] = inp.value; save(); });
+  $('#csv').onclick = () => {
+    const rows = [['Question','Name','Score','Action needed','Owner','Target date','Status']].concat(qs.map(q => { const a = D.actions[q.id]||{}; return [q.id,q.name,fmt(finalScore(q)),recommendation(q),a.owner||'',a.date||'',a.status||'Not started']; }));
+    download('action-plan.csv', rows.map(r => r.map(c => '"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n'), 'text/csv');
+  };
+}
+
+function vTrend(){
+  const ps = pillarStats(); const ov = overall(ps);
+  const rows = D.snapshots.concat([{period:'Current (not saved)', date:'', overall:ov, pillars:ps.map(x=>x.avg)}]);
+  $('#view').innerHTML = `<div class="card"><h2>Year on year</h2>
+  <p class="muted small">Save a snapshot when you finish each year's assessment. Next year, start fresh and compare.</p>
+  <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+    <input type="text" id="snapname" placeholder="Label, e.g. FY 2026–27" value="${esc(D.period)}" style="max-width:260px;">
+    <button class="btn" id="snap">Save this assessment as a snapshot</button>
+    <button class="btn secondary" id="fresh">Start a new year's assessment</button>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>Period</th><th class="num">Overall</th>${C.pillars.map(p => `<th class="num" title="${esc(p.name)}">P${p.n}</th>`).join('')}<th></th></tr></thead>
+  <tbody>${rows.map((r,i) => `<tr><td>${esc(r.period)}${r.date?`<br><span class="muted small">${esc(r.date)}</span>`:''}</td><td class="num"><b>${fmt(r.overall)}</b></td>${r.pillars.map(v => `<td class="num">${fmt(v)}</td>`).join('')}<td>${i<D.snapshots.length?`<button class="linkbtn" data-del="${i}">Delete</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted">${C.pillars.map(p => `P${p.n} ${esc(p.name)}`).join(' · ')}</p></div>`;
+  $('#snap').onclick = () => { D.snapshots.push({period: $('#snapname').value || D.period || 'Assessment', date: new Date().toISOString().slice(0,10), overall: ov, pillars: ps.map(x=>x.avg)}); save(); vTrend(); };
+  $('#fresh').onclick = () => { if (!confirm('Clear the current answers and action plan to start a new assessment? Save a snapshot first if you have not.')) return; D.answers = {}; D.actions = {}; D.period = ''; save(); go('start'); };
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { D.snapshots.splice(+b.dataset.del,1); save(); vTrend(); });
+}
+
+/* ---------- Registers ---------- */
+let curReg = 'kf';
+const FREQ_DAYS = {Monthly:31, Quarterly:92, 'Half-yearly':183, Annual:366};
+const st = (t, cls) => `<span class="st ${cls}">${esc(t)}</span>`;
+const inr = v => (v===''||v===null||v===undefined||isNaN(+v)) ? '' : '₹'+Math.round(+v).toLocaleString('en-IN');
+const num = v => +v || 0;
+const pl = (n, one, many) => n+' '+(n===1 ? one : many);
+const REGS = {
+  kf: {title:'Key functionaries', intro:'Rule 2(1)(ca) as amended in 2026 widens "key functionary". List every one, with the FC-6 intimation for each change (45 days) and a quarterly review of declarations.',
+    cols: () => [
+      {k:'name', label:'Name', w:150}, {k:'cat', label:'Rule 2(1)(ca) category', type:'select', opts:['(i) Director of company','(ii) Partner in firm','(iii) Trustee','(iv) Karta of HUF','(v) Office bearer / governing body / managing committee member','(vi) Other person in control of management']},
+      {k:'role', label:'Designation', w:130}, {k:'nat', label:'Nationality', w:100}, {k:'pio', label:'Person of Indian origin (if foreign)', type:'select', opts:['Yes','No','N-A']},
+      {k:'id', label:'Identity held and verified', w:150}, {k:'date', label:'Date of appointment or change', type:'date'},
+      {k:'chg', label:'Nature of change', type:'select', opts:['Appointment','Resignation / cessation','Role change','Change in particulars']},
+      {k:'due', label:'FC-6 due (45 days)', calc: r => { const d = addDays(r.date,45); return d ? fmtD(d) : ''; }},
+      {k:'filed', label:'FC-6 filed on', type:'date'},
+      {k:'fst', label:'Intimation', calc: r => { if (!r.date) return ''; if (r.filed) return new Date(r.filed) > addDays(r.date,45) ? st('Filed late','Amber') : st('Filed','Green'); return Date.now() > addDays(r.date,45) ? st('Overdue','Red') : st('Pending','Amber'); }},
+      {k:'decl', label:'Eligibility declaration (s.3) date', type:'date'}, {k:'coi', label:'Conflict of interest declaration date', type:'date'},
+      {k:'pub', label:'Publications this year (FC-4 item 8A)', type:'select', opts:['Yes','No']},
+      {k:'rev', label:'Last reviewed', type:'date'},
+      {k:'rst', label:'Review', calc: r => !r.name ? '' : !r.rev ? st('Never reviewed','Red') : Date.now() > addDays(r.rev,91) ? st('Review due','Amber') : st('Current','Green')},
+      {k:'note', label:'Notes', w:160}]},
+  ud: {title:'Ultimate donors', intro:'FC-4 asks for the ultimate donor\'s name, address, email and amount where funds come through a Donor Advised Fund or another intermediary. Capture these when the money arrives, not in December.',
+    cols: () => [
+      {k:'date', label:'Receipt date', type:'date'}, {k:'ref', label:'Bank ref / receipt no.', w:130}, {k:'imm', label:'Immediate donor / intermediary', w:170},
+      {k:'nat', label:'Nature (FC-4 classification)', type:'select', opts:['Institutional','Individual','Donor Advised Fund','Other intermediary remittance vehicle']},
+      {k:'cty', label:'Country', w:110}, {k:'uname', label:'Ultimate donor name', w:150}, {k:'uaddr', label:'Ultimate donor address', w:170}, {k:'umail', label:'Ultimate donor email', w:160},
+      {k:'amt', label:'Amount (₹)', type:'number'}, {k:'purp', label:'Purpose (Schedule)', w:140}, {k:'proj', label:'Project / grant', w:140},
+      {k:'cmp', label:'Complete?', calc: r => { if (!r.nat) return ''; const need = /Advised|intermediary/.test(r.nat); if (!need) return st('Not needed','Green'); return (r.uname && r.uaddr && r.umail && r.amt) ? st('Complete','Green') : st('Incomplete','Red'); }},
+      {k:'rec', label:'Reconciled to FC-4', type:'select', opts:['Yes','No']}, {k:'note', label:'Notes', w:140}],
+    totals: {amt: rows => inr(rows.reduce((t,r) => t+num(r.amt),0))}},
+  rc: {title:'FC receipts', intro:'One line for every credit to the designated FC account. Quarterly disclosure of receipts is due within 15 days after each quarter (Rule 13(b)).',
+    cols: () => [
+      {k:'date', label:'Date credited', type:'date'}, {k:'donor', label:'Donor', w:160}, {k:'cty', label:'Country', w:100},
+      {k:'cat', label:'Donor category', type:'select', opts:['Institutional','Individual','Donor Advised Fund','Other intermediary remittance vehicle']},
+      {k:'purp', label:'Purpose (Schedule)', w:130}, {k:'proj', label:'Project', w:130}, {k:'ccy', label:'Currency', w:70},
+      {k:'fx', label:'Amount (foreign currency)', type:'number'}, {k:'rate', label:'Exchange rate', type:'number'}, {k:'inr', label:'Amount (₹)', type:'number'},
+      {k:'firc', label:'Bank ref / FIRC', w:120}, {k:'desig', label:'In designated account?', type:'select', opts:['Yes','No']},
+      {k:'q', label:'FY and quarter', calc: r => { if (!r.date) return ''; const d = new Date(r.date); if (isNaN(d)) return ''; const y = d.getMonth()>=3 ? d.getFullYear() : d.getFullYear()-1; return 'FY '+y+'-'+String(y+1).slice(2)+' Q'+(Math.floor(((d.getMonth()+9)%12)/3)+1); }},
+      {k:'disc', label:'In quarterly disclosure?', type:'select', opts:['Yes','No']},
+      {k:'used', label:'Utilised to date (₹)', type:'number'},
+      {k:'bal', label:'Unutilised (₹)', calc: r => { const a = num(r.inr) || num(r.fx)*num(r.rate); return a ? inr(a - num(r.used)) : ''; }},
+      {k:'flag', label:'Check', calc: r => r.desig==='No' ? st('Not in designated account','Red') : r.date && r.disc!=='Yes' ? st('Disclosure pending','Amber') : r.date ? st('OK','Green') : ''}],
+    totals: {inr: rows => inr(rows.reduce((t,r) => t+(num(r.inr) || num(r.fx)*num(r.rate)),0))}},
+  mr: {title:'Monthly reconciliation', intro:'Reconcile the designated FC account by the 10th of each month. Closing per books must equal closing per bank, and no non-FC money may be credited to it.',
+    cols: () => [
+      {k:'mon', label:'Month', w:110}, {k:'open', label:'Opening (books)', type:'number'}, {k:'rec', label:'FC received', type:'number'}, {k:'int', label:'Interest', type:'number'},
+      {k:'tr', label:'To utilisation account', type:'number'}, {k:'dir', label:'Direct payments', type:'number'}, {k:'chg', label:'Bank charges / other', type:'number'},
+      {k:'close', label:'Closing (books)', calc: r => r.mon ? inr(num(r.open)+num(r.rec)+num(r.int)-num(r.tr)-num(r.dir)-num(r.chg)) : ''},
+      {k:'bank', label:'Closing per bank', type:'number'},
+      {k:'diff', label:'Status', calc: r => { if (!r.mon) return ''; if (r.bank==='' || r.bank===undefined) return st('Pending','Amber'); const d = num(r.open)+num(r.rec)+num(r.int)-num(r.tr)-num(r.dir)-num(r.chg)-num(r.bank); return Math.abs(d)<1 ? st('Agrees','Green') : st('Difference '+inr(d),'Red'); }},
+      {k:'nonfc', label:'Non-FC credits found?', type:'select', opts:['No','Yes']}, {k:'by', label:'Reviewed by', w:120}, {k:'on', label:'Review date', type:'date'}],
+    seed: () => { const now = new Date(); const y = now.getMonth()>=3 ? now.getFullYear() : now.getFullYear()-1; const M = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar']; return M.map((m,i) => ({mon: m+' '+(i<9?y:y+1)})); }},
+  cc: {title:'CFO control calendar', intro:'Twenty-five year-round controls, so FC-4 becomes a by-product rather than a December project. Enter the date each control was last done; the next due date follows from its frequency.',
+    cols: () => [
+      {k:'ctl', label:'Control', ro:true, w:200}, {k:'q', label:'Key question', ro:true, w:220}, {k:'owner', label:'Owner', w:120}, {k:'freq', label:'Frequency', type:'select', opts:['Monthly','Quarterly','Half-yearly','Annual','Event-driven']},
+      {k:'ev', label:'Evidence', ro:true, w:170}, {k:'link', label:'Question', ro:true},
+      {k:'last', label:'Last done', type:'date'},
+      {k:'next', label:'Next due', calc: r => r.freq==='Event-driven' ? 'Each time' : r.last ? fmtD(addDays(r.last, FREQ_DAYS[r.freq]||31)) : ''},
+      {k:'st', label:'Status', calc: r => r.freq==='Event-driven' ? st('Evidence each time','Amber') : !r.last ? st('Not yet done','Red') : Date.now() > addDays(r.last, FREQ_DAYS[r.freq]||31).getTime() ? st('Overdue','Red') : st('On track','Green')},
+      {k:'note', label:'Notes', w:140}],
+    seed: () => C.controls.map(c => ({ctl:c.ctl, q:c.q, owner:c.owner, freq:c.freq, ev:c.ev, link:c.link}))},
+  cal: {title:'Compliance calendar', intro:'Statutory and internal deadlines. Enter the actual due date for your organisation and keep the status current. Confirm each rule and date on the FCRA portal.',
+    cols: () => [
+      {k:'item', label:'Item', ro:true, w:260}, {k:'freq', label:'Frequency', ro:true}, {k:'basis', label:'Basis', ro:true, w:110}, {k:'timing', label:'Usual timing', ro:true, w:150},
+      {k:'due', label:'Due date', type:'date'},
+      {k:'left', label:'Days left', calc: r => { if (!r.due || r.status==='Done' || r.status==='Not applicable') return ''; const n = daysTo(new Date(r.due)); return n<0 ? st(-n+' days overdue','Red') : n<=30 ? st(n+' days','Amber') : n+' days'; }},
+      {k:'owner', label:'Owner', w:120}, {k:'status', label:'Status', type:'select', opts:['Pending','In progress','Done','Not applicable']}, {k:'done', label:'Date completed', type:'date'}, {k:'ev', label:'Evidence ref', w:120}],
+    seed: () => C.calendar.map(c => ({item:c.item, freq:c.freq, basis:c.basis, timing:c.timing}))},
+  af: {title:'Inspection file', intro:'The documents to hold ready, indexed, for an MHA inspection, audit or renewal. Mark what you have and where it is.',
+    cols: () => [
+      {k:'cat', label:'Category', ro:true}, {k:'doc', label:'Document', ro:true, w:320}, {k:'owner', label:'Typical owner', w:120},
+      {k:'have', label:'Available?', type:'select', opts:['Yes','Partly','No']}, {k:'loc', label:'Location / folder', w:160}, {k:'upd', label:'Last updated', type:'date'}, {k:'exp', label:'Next review / expiry', type:'date'},
+      {k:'st', label:'Status', calc: r => r.have==='Yes' ? (r.exp && Date.now() > new Date(r.exp).getTime() ? st('Review due','Amber') : st('Ready','Green')) : r.have==='Partly' ? st('Partly','Amber') : st('Missing','Red')},
+      {k:'note', label:'Remarks', w:140}],
+    seed: () => C.docs.map(d => ({cat:d.cat, doc:d.doc, owner:d.owner}))}
+};
+function regRows(name){ D.regs = D.regs || {}; if (!Array.isArray(D.regs[name])){ D.regs[name] = REGS[name].seed ? REGS[name].seed() : [{},{},{}]; save(); } return D.regs[name]; }
+function tableEditor(el, name){
+  const R = REGS[name]; const cols = R.cols(); const rows = regRows(name); const fixed = !!R.seed && name!=='mr';
+  const draw = () => {
+    el.innerHTML = `<div class="tablewrap"><table class="edit"><thead><tr>${cols.map(c => `<th class="${c.type==='number'?'num':''}" style="${c.w?'min-width:'+c.w+'px':''}">${esc(c.label)}</th>`).join('')}<th></th></tr></thead>
+      <tbody>${rows.map((r, i) => `<tr>${cols.map(c => {
+        if (c.calc) return `<td class="calc">${c.calc(r)}</td>`;
+        const v = r[c.k] ?? '';
+        if (c.ro && r._fixed !== false && v) return `<td class="ro">${esc(v)}</td>`;
+        if (c.type === 'select') return `<td><select data-i="${i}" data-k="${c.k}" aria-label="${esc(c.label)}"><option value=""></option>${c.opts.map(o => `<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></td>`;
+        return `<td><input type="${c.type==='date'?'date':c.type==='number'?'number':'text'}" ${c.type==='number'?'step="any" inputmode="decimal"':''} data-i="${i}" data-k="${c.k}" value="${esc(v)}" aria-label="${esc(c.label)}"></td>`;
+      }).join('')}<td><button class="del" data-del="${i}" title="Remove row" aria-label="Remove row">×</button></td></tr>`).join('')}
+      ${R.totals ? `<tr>${cols.map((c, ci) => `<td class="num"><b>${ci===0?'Total':(R.totals[c.k] ? R.totals[c.k](rows) : '')}</b></td>`).join('')}<td></td></tr>` : ''}
+      </tbody></table></div>
+      <div class="noprint" style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;"><button class="btn secondary" data-add>+ Add a row</button><button class="btn secondary" data-csv>Download as spreadsheet (CSV)</button></div>`;
+    el.querySelectorAll('input,select').forEach(inp => {
+      const upd = () => { rows[+inp.dataset.i][inp.dataset.k] = inp.value; save(); };
+      inp.oninput = upd;
+      inp.onchange = () => { upd(); setTimeout(() => { const a = document.activeElement; const ai = a && a.dataset ? a.dataset.i : null, ak = a && a.dataset ? a.dataset.k : null;
+          draw(); if (ai != null){ const t = el.querySelector(`[data-i="${ai}"][data-k="${ak}"]`); if (t) t.focus(); } }, 0); };
+    });
+    el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const r = rows[+b.dataset.del];
+      if (!Object.entries(r||{}).some(([k,v]) => k!=='_fixed' && String(v).trim()) || window.confirm('Remove this row?')){ rows.splice(+b.dataset.del, 1); save(); draw(); } });
+    el.querySelector('[data-add]').onclick = () => { rows.push(fixed ? {_fixed:false} : {}); save(); draw(); const tr = el.querySelectorAll('tbody tr')[rows.length-1]; if (tr){ const f = tr.querySelector('input,select'); if (f) f.focus(); } };
+    el.querySelector('[data-csv]').onclick = () => {
+      const strip = s => String(s).replace(/<[^>]+>/g,'');
+      const out = [cols.map(c => c.label)].concat(rows.map(r => cols.map(c => c.calc ? strip(c.calc(r)) : (r[c.k] ?? ''))));
+      download(name+'-register.csv', out.map(r => r.map(c => '"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n'), 'text/csv');
+    };
+  };
+  draw();
+}
+function vRegisters(){
+  $('#view').innerHTML = renewBanner() + `<div class="card"><h2>Registers</h2>
+  <p class="muted small">Working registers that keep you inspection-ready all year. Saved in this browser with your assessment; include them in your backup. Each downloads as a CSV for Excel.</p>
+  <div class="regtabs noprint">${Object.entries(REGS).map(([k,r]) => `<button data-r="${k}" aria-current="${k===curReg}">${esc(r.title)}</button>`).join('')}</div>
+  <h3 style="margin-top:14px;">${esc(REGS[curReg].title)}</h3><p class="small">${esc(REGS[curReg].intro)}</p>
+  ${curReg==='kf'||curReg==='ud'||curReg==='rc' ? '' : ''}<div id="reg"></div></div>
+  <div class="card small"><h3>Purposes and States/UTs</h3><p>To decide and record the purposes and States/UTs you keep under the 2026 Rules, and to draft the FC-6F resolution, use the <a href="/fc6f-purposes-states/">FC-6F Purposes and States Pack</a>. The <a href="/fc4-readiness/">FC-4 Readiness Pack</a> covers the annual return checks, the 20% administrative-expense test and the activity table.</p></div>`;
+  document.querySelectorAll('.regtabs button').forEach(b => b.onclick = () => { curReg = b.dataset.r; vRegisters(); });
+  tableEditor($('#reg'), curReg);
+}
+function regSummary(){
+  const out = []; const R = D.regs || {};
+  const kf = (R.kf||[]).filter(r => r.name);
+  if (kf.length){ const od = kf.filter(r => r.date && !r.filed && Date.now() > addDays(r.date,45)).length; out.push(pl(kf.length,'key functionary','key functionaries')+' on the register; '+(od ? od+' FC-6 intimation'+(od===1?' is':'s are')+' overdue.' : 'no FC-6 intimation overdue.')); }
+  const ud = (R.ud||[]).filter(r => /Advised|intermediary/.test(r.nat||''));
+  if (ud.length){ const inc = ud.filter(r => !(r.uname && r.uaddr && r.umail && r.amt)).length; out.push(pl(ud.length,'receipt','receipts')+' through a Donor Advised Fund or intermediary; '+(inc ? pl(inc,'still lacks','still lack')+' full ultimate-donor details for FC-4.' : 'all have full ultimate-donor details.')); }
+  const rc = (R.rc||[]).filter(r => r.date);
+  if (rc.length){ const nd = rc.filter(r => r.desig==='No').length, np = rc.filter(r => r.disc!=='Yes').length; out.push(pl(rc.length,'FC receipt','FC receipts')+' recorded'+(nd ? '; '+nd+' NOT credited to the designated account' : '')+(np ? '; '+np+' not yet in the quarterly disclosure' : '')+'.'); }
+  const mr = (R.mr||[]).filter(r => r.bank!==undefined && r.bank!=='');
+  if (mr.length){ const bad = mr.filter(r => Math.abs(num(r.open)+num(r.rec)+num(r.int)-num(r.tr)-num(r.dir)-num(r.chg)-num(r.bank))>=1).length; const nfc = (R.mr||[]).filter(r => r.nonfc==='Yes').length; out.push(pl(mr.length,'monthly reconciliation','monthly reconciliations')+' done'+(bad ? '; '+bad+' with unexplained differences' : mr.length===1 ? '; it agrees' : '; all agree')+(nfc ? '; non-FC credits found in '+nfc+' month'+(nfc===1?'':'s') : '')+'.'); }
+  const cc = (R.cc||[]).filter(r => r.freq && r.freq!=='Event-driven');
+  if (cc.some(r => r.last)){ const od = cc.filter(r => !r.last || Date.now() > addDays(r.last, FREQ_DAYS[r.freq]||31).getTime()).length; out.push(od ? od+' of '+cc.length+' periodic controls are overdue or not yet done.' : 'All '+cc.length+' periodic controls are on track.'); }
+  const af = (R.af||[]); if (af.some(r => r.have)){ const ready = af.filter(r => r.have==='Yes').length; out.push('Inspection file: '+ready+' of '+af.length+' documents ready.'); }
+  return out;
+}
+function vChanges(){
+  D.chg = D.chg || {};
+  $('#view').innerHTML = renewBanner() + `<div class="card"><h2>FCRA 2026 changes</h2>
+  <p class="muted small">What changed with the FC(R) Amendment Rules, 2026 (in force from 22 June 2026), and what is only proposed in the FCRA Amendment Bill, 2026. Mark where your organisation stands on each. The linked questions are in the Assess tab.</p>
+  <div class="tablewrap"><table><thead><tr><th>#</th><th style="min-width:220px;">Change</th><th style="min-width:280px;">What it means</th><th>Status in law</th><th>Questions</th><th style="min-width:150px;">Your status</th></tr></thead>
+  <tbody>${C.changes.map(c => `<tr><td>${c.n}</td><td><b>${esc(c.title)}</b><br><span class="small muted">${esc(c.ref)} · ${esc(c.when)}</span></td><td class="small">${esc(c.mean)}</td><td class="small">${/PROPOSED/.test(c.status)?st('Proposed, not law','Amber'):esc(c.status)}</td><td class="small">${esc(c.qs)}</td>
+    <td><select data-c="${c.n}" aria-label="Your status">${['','Not started','In progress','Done','Not applicable'].map(s => `<option ${D.chg[c.n]===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`;
+  document.querySelectorAll('[data-c]').forEach(s => s.onchange = () => { D.chg[s.dataset.c] = s.value; save(); });
+}
+
+function download(name, text, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+function vData(){
+  $('#view').innerHTML = `<div class="card"><h2>Your data</h2>
+  <p>Your answers, notes, action plan, registers and snapshots are kept only in this browser on this device. We cannot see them and cannot recover them for you.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button class="btn" id="bk">Download a backup</button>
+    <label class="btn secondary" for="restore" style="cursor:pointer;">Load a backup</label><input type="file" id="restore" accept=".json,application/json" class="hidden">
+  </div>
+  <p class="small muted" style="margin-top:10px;">Use a backup to move to another computer (up to 3 devices per licence) or to keep a copy before clearing your browser.</p>
+  <div class="err" id="rerr"></div></div>
+  ${shareCard(answeredCount())}
+  <div class="card small"><h3>Licence</h3><p>${esc(licenceLine())}</p>
+  <p>Single-organisation licence for 12 months, including updates. Sharing the licence key or reviewer link outside your organisation, or reselling access, is not permitted.</p>
+  <button class="btn secondary" id="signout">Remove the licence from this browser</button> <span class="muted">Your answers stay unless you clear them below.</span>
+  <p style="margin-top:14px;"><button class="linkbtn" id="wipe">Delete all my answers from this browser</button></p></div>`;
+  bindShare();
+  $('#bk').onclick = () => download('fcra-compliance-backup-'+new Date().toISOString().slice(0,10)+'.json', JSON.stringify({format:'fcc-web-backup', v:1, data:D}, null, 1), 'application/json');
+  $('#restore').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try{ const j = JSON.parse(await f.text()); if (j.format!=='fcc-web-backup' || !j.data) throw 0; D = Object.assign(blankData(), j.data); save(); go('start'); }
+    catch(_){ $('#rerr').textContent = 'That file is not a backup from this toolkit.'; }
+  };
+  $('#signout').onclick = () => { if (!confirm('Remove the licence from this browser? You will need your key or link to open the toolkit again.')) return; store.del(LIC_KEY); location.reload(); };
+  $('#wipe').onclick = () => { if (!confirm('Delete all answers, notes, actions and snapshots from this browser? This cannot be undone unless you have a backup.')) return; D = blankData(); save(); go('start'); };
+}
+
+/* ---------- Optional anonymous benchmark contribution ---------- */
+const SECTORS = ['','Charitable trust','Society or association','Non-profit company (e.g. Section 8)','Foundation / grant-maker','Other'];
+const SIZES = ['','Under US$100k (about ₹1 crore)','US$100k–1 million (about ₹1–10 crore)','US$1–5 million (about ₹10–50 crore)','Over US$5 million (about ₹50 crore)'];
+// Answers saved before the wording went country-neutral (Oct 2026) map to the new options.
+const OLD_SECTOR = {'Trust':SECTORS[1],'Society':SECTORS[2],'Section 8 company':SECTORS[3]};
+const OLD_SIZE = {'Under ₹1 crore':SIZES[1],'₹1–10 crore':SIZES[2],'₹10–50 crore':SIZES[3],'Over ₹50 crore':SIZES[4]};
+const sharedSector = () => OLD_SECTOR[D.sector] || D.sector;
+const sharedSize = () => OLD_SIZE[D.size] || D.size;
+function shareCard(n){ return ''; }
+
+function bindShare(){
+  const sec = $('#sec'), siz = $('#siz'), b = $('#sharego'); if (!b) return;
+  sec.onchange = () => { D.sector = sec.value; save(); }; siz.onchange = () => { D.size = siz.value; save(); };
+  $('#cty').oninput = e => { D.country = e.target.value.trim(); save(); };
+  b.onclick = async () => {
+    const scores = {}; C.questions.forEach(q => { const s = finalScore(q); if (s!==null) scores[q.id] = r2(s); });
+    b.disabled = true; $('#sharemsg').textContent = 'Sending…';
+    try{ const r = await callLicence('/share', {v:1, scores, sector:sharedSector(), size:sharedSize(), country:D.country||''});
+      if (!r.ok) throw 0; D.sharedOn = new Date().toISOString().slice(0,10); save(); $('#sharemsg').textContent = 'Thank you. Your anonymous scores were shared.'; }
+    catch(_){ $('#sharemsg').textContent = 'Could not send right now. Please try again later.'; b.disabled = false; }
+  };
+}
+
+boot();
+</script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>
