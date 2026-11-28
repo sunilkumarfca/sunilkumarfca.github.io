@@ -159,6 +159,7 @@ V.activity = () => {
   Pack.tableEditor($('#tbl'), 'act', [
     {k:'grant', label:'Grant / donor', w:140}, {k:'project', label:'Project', w:130}, {k:'activity', label:'Activity', w:150},
     {k:'state', label:'State / UT', w:110}, {k:'loc', label:'District / location', w:130}, {k:'purpose', label:'Registered FCRA purpose', w:150},
+    {k:'period', label:'Period (from - to)', w:120}, {k:'outputs', label:'Outputs and outcomes', w:180}, {k:'benef', label:'Beneficiaries (no.)', type:'number', w:110},
     {k:'amount', label:'Amount utilised', type:'number', w:120}, {k:'assets', label:'Fresh assets', type:'number', w:110}, {k:'admin', label:'Admin expenses', type:'number', w:110},
     {k:'donor', label:'Amount in donor report', type:'number', w:130}, {k:'_diff', label:'Difference', calc: diff},
     {k:'expl', label:'Explanation of difference', w:170}, {k:'ev', label:'Evidence reference', w:130}
@@ -298,7 +299,7 @@ V.board = () => {
 
 PACK.exports = [
   {label:'Download checks (CSV)', file:'fc4-readiness-checks.csv', rows: () => [['ID','Stage','Check','Reference','Owner','Target date','Status','Evidence / notes']].concat(allChecks().map(c => [c.id, c.stage, c.text, c.ref, owner(c), target(c), status(c), (D().checks[c.id]||{}).notes || '']))},
-  {label:'Download activity table (CSV)', file:'fc4-activity-table.csv', rows: () => [['Grant / donor','Project','Activity','State / UT','District / location','FCRA purpose','Amount utilised','Fresh assets','Admin expenses','Amount in donor report','Explanation','Evidence']].concat(D().act.map(r => [r.grant,r.project,r.activity,r.state,r.loc,r.purpose,r.amount,r.assets,r.admin,r.donor,r.expl,r.ev]))},
+  {label:'Download activity table (CSV)', file:'fc4-activity-table.csv', rows: () => [['Grant / donor','Project','Activity','State / UT','District / location','FCRA purpose','Period','Outputs and outcomes','Beneficiaries','Amount utilised','Fresh assets','Admin expenses','Amount in donor report','Explanation','Evidence']].concat(D().act.map(r => [r.grant,r.project,r.activity,r.state,r.loc,r.purpose,r.period,r.outputs,r.benef,r.amount,r.assets,r.admin,r.donor,r.expl,r.ev]))},
   {label:'Download ultimate donors (CSV)', file:'fc4-ultimate-donors.csv', rows: () => [['Intermediary','Type','Amount received','Date requested','Reminder','Date received','Ultimate donor','Address','Email','Amount for donor','Status','Notes']].concat(D().ud.map(r => [r.inter,r.type,r.amt,r.req,r.rem,r.recd,r.name,r.addr,r.email,r.damt,udStatus(r),r.notes]))}
 ];
 Pack.start();

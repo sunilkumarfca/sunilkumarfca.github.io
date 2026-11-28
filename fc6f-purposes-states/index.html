@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC-6F Purposes and States Pack</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231C2530%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2226%22%20fill%3D%22%23FAF8F4%22%20text-anchor%3D%22middle%22%3EF6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/packs/pack.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">FC-6F Purposes and States Pack</div>
+    <nav class="tabs hidden" id="tabs" aria-label="Sections">
+      <button data-tab="start">Start</button>
+      <button data-tab="checks">Checks</button>
+      <button data-tab="purposes">Purposes</button>
+      <button data-tab="states">States/UTs</button>
+      <button data-tab="tie">Link to FC-4</button>
+      <button data-tab="other">Other changes</button>
+      <button data-tab="res">Resolution and fee</button>
+      <button data-tab="board">Board summary</button>
+      <button data-tab="data">Your data</button>
+    </nav>
+  </div>
+</header>
+<main><div class="wrap" id="view"><p class="muted">Loading…</p></div></main>
+<footer>
+  <div class="wrap">
+    Version 1.0 (web), November 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
+    A management working tool for education and internal use. It is not a legal opinion and does not guarantee any filing outcome. Check the current Act, Rules, Schedule of purposes, form version and MHA notices on fcraonline.nic.in before filing. Your entries stay in this browser and are not sent to anyone.
+  </div>
+</footer>
+<script>
+window.PACK = {
+  tool: 'fc6f', slug: 'fc6f-purposes-states', short: 'FC-6F Purposes and States Pack',
+  buyUrl: 'https://sunilfca.gumroad.com/l/fc6f-purposes-states-pack',
+  licKey: 'fc6f-licence', dataKey: 'fc6f-data-v1',
+  blank: () => ({org:'', regno:'', chief:'', comm:'2026-06-22', fc4:'2026-12-31', plan:'2027-01-31', checks:{}, purp:[], states:[], tie:[], other:[], resNo:'', resDate:'', baseFee:'', filed:'', ack:''}),
+  firstTab: D => D.org ? 'checks' : 'start',
+  views: {}
+};
+</script>
+<script src="/packs/pack-core.js"></script>
+<script>
+(function(){
+const {$, esc, num, inr, fmtDate, daysBetween, today, st} = Pack;
+const V = PACK.views;
+const D = () => Pack.D, C = () => Pack.C;
+const STATUSES = ['Done','In progress','Not started','N/A'];
+const CATS = ['Religious','Cultural','Economic','Educational','Social'];
+const ACTIONS = ['Retain','Include','Delete'];
+const STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi (NCT)','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
+const LAKH10 = 1000000;
+
+function addDays(iso, n){ const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); }
+function addYear(iso){ if (!iso) return ''; const d = new Date(iso + 'T00:00:00'); d.setFullYear(d.getFullYear() + 1); d.setDate(d.getDate() - 1); return d.toISOString().slice(0,10); }
+function lastDate(){ return addYear(D().comm || '2026-06-22'); }
+function plan(){ return D().plan || '2027-01-31'; }
+function allChecks(){ return C().stages.flatMap(s => s.items.map(it => Object.assign({stage: s.name, offset: s.offset}, it))); }
+function chk(id){ const d = D(); if (!d.checks[id]) d.checks[id] = {}; return d.checks[id]; }
+function target(c){ const x = D().checks[c.id] || {}; return x.date || addDays(plan(), -c.offset); }
+function owner(c){ const x = D().checks[c.id] || {}; return x.owner ?? c.owner; }
+function status(c){ return (D().checks[c.id] || {}).status || 'Not started'; }
+function overdue(c){ const s = status(c); return s !== 'Done' && s !== 'N/A' && target(c) < today(); }
+function header(title, sub){ return `<h1>${esc(title)}</h1>${sub ? `<p class="muted">${sub}</p>` : ''}`; }
+const norm = s => String(s || '').trim().toLowerCase();
+function pTotal(r){ const a = num(r.y1), b = num(r.y2); return (a === null && b === null) ? null : (a || 0) + (b || 0); }
+function pTest(r){ if (r.action === 'Delete' || !String(r.act || '').trim()) return ''; const t = pTotal(r); if (t === null) return 'Not yet filled'; return t >= LAKH10 ? 'Green' : 'Amber'; }
+function kept(list){ return list.filter(r => (r.action === 'Retain' || r.action === 'Include') && String(r.act || r.state || '').trim()); }
+function keptPurposes(){ return kept(D().purp); }
+function keptStates(){ return D().states.filter(r => (r.action === 'Retain' || r.action === 'Include') && r.state); }
+function tieStatus(r){
+  if (!String(r.act || '').trim()) return '';
+  const pOk = !r.purpose || keptPurposes().some(p => norm(p.act) === norm(r.purpose));
+  const sOk = !r.state || keptStates().some(s => s.state === r.state);
+  if (!r.purpose || !r.state) return 'Not yet filled';
+  if (pOk && sOk) return 'Green';
+  return String(r.expl || '').trim() ? 'Amber' : 'Red';
+}
+
+/* ---------- Metrics ---------- */
+function m(){
+  const d = D(); const cs = allChecks();
+  const applicable = cs.filter(c => status(c) !== 'N/A').length;
+  const done = cs.filter(c => status(c) === 'Done').length;
+  const over = cs.filter(overdue).length;
+  const cnt = (list, a) => list.filter(r => r.action === a && String(r.act || r.state || '').trim()).length;
+  const pR = cnt(d.purp,'Retain'), pI = cnt(d.purp,'Include'), pD = cnt(d.purp,'Delete');
+  const sR = cnt(d.states,'Retain'), sI = cnt(d.states,'Include'), sD = cnt(d.states,'Delete');
+  const below = d.purp.filter(r => pTest(r) === 'Amber').length;
+  const notFilled = d.purp.filter(r => pTest(r) === 'Not yet filled').length;
+  const tieRed = d.tie.filter(r => tieStatus(r) === 'Red').length;
+  const tieAmber = d.tie.filter(r => tieStatus(r) === 'Amber').length;
+  const tieRows = d.tie.filter(r => String(r.act || '').trim()).length;
+  const otherLate = d.other.filter(r => otherStatus(r).startsWith('Late')).length;
+  const fee = 300 * (pI + sI);
+  return {cs, applicable, done, over, pR, pI, pD, sR, sI, sD, below, notFilled, tieRed, tieAmber, tieRows, otherLate, fee};
+}
+function otherStatus(r){
+  if (!r.changed) return '';
+  const lim = num(r.days) || 45;
+  if (!r.filed) return daysBetween(r.changed, today()) > lim ? 'Late, not filed' : 'Pending';
+  return daysBetween(r.changed, r.filed) <= lim ? 'Yes' : 'Late';
+}
+
+/* ---------- Start ---------- */
+V.start = () => {
+  const d = D(), x = m();
+  $('#view').innerHTML = `
+  <div class="card">
+    ${header('Decide your FCRA purposes and States/UTs, then file FC-6F', esc(C().guide.start))}
+    <div class="grid3">
+      <div><label class="f" for="org">Organisation name (shown on the Board summary)</label><input type="text" id="org" value="${esc(d.org)}"></div>
+      <div><label class="f" for="reg">FCRA registration number</label><input type="text" id="reg" value="${esc(d.regno)}"></div>
+      <div><label class="f" for="chief">Chief functionary (name, designation)</label><input type="text" id="chief" value="${esc(d.chief)}"></div>
+      <div><label class="f" for="comm">2026 Rules came into force on</label><input type="date" id="comm" value="${esc(d.comm)}"></div>
+      <div><label class="f">FC-6F last date for existing registrants</label><div style="padding-top:8px;font-weight:600;" id="ld">${fmtDate(lastDate())}</div></div>
+      <div><label class="f" for="fc4">FC-4 due date</label><input type="date" id="fc4" value="${esc(d.fc4)}"></div>
+      <div><label class="f" for="plan">Our planned FC-6F filing date</label><input type="date" id="plan" value="${esc(d.plan)}"></div>
+      <div><label class="f">Days to planned filing</label><div style="font-family:Newsreader,Georgia,serif;font-size:30px;" id="dl">${Math.max(0, daysBetween(today(), plan()))}</div></div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button class="btn" id="go">${x.done ? 'Continue the checks' : 'Start the checks'}</button>
+      <span class="muted small">${x.done} of ${x.applicable} applicable checks done</span>
+    </div>
+  </div>
+  <div class="card small">
+    <h3>How it works</h3>
+    <ol>
+      <li><b>Checks:</b> ${x.cs.length} checks in six stages, each with a suggested owner and a target date set from your planned filing date.</li>
+      <li><b>Purposes and States/UTs:</b> list each one, record retain, include or delete, and test foreign contribution used over the last two years.</li>
+      <li><b>Link to FC-4:</b> copy the rows of your FC-4 activity table. Any row outside your choices shows red, so you fix it before FC-4 is filed.</li>
+      <li><b>Before filing:</b> print the draft resolution for the governing body and the Board summary.</li>
+    </ol>
+    <p><b>Order:</b> decide purposes and States/UTs before FC-4 is filed, so both forms tell the same story; file FC-6F soon after FC-4.</p>
+    <p class="muted">Your entries are saved in this browser only. To move to another computer or share with a colleague, use Your data → Download a backup. ${esc(Pack.licenceLine())}</p>
+  </div>`;
+  const bind = (id, k, ev='oninput', after) => { $('#'+id)[ev] = e => { d[k] = e.target.value; Pack.save(); if (after) after(); }; };
+  bind('org','org'); bind('reg','regno'); bind('chief','chief');
+  bind('comm','comm','onchange', () => { $('#ld').textContent = fmtDate(lastDate()); });
+  bind('fc4','fc4','onchange');
+  bind('plan','plan','onchange', () => { $('#dl').textContent = Math.max(0, daysBetween(today(), plan())); });
+  $('#go').onclick = () => Pack.go('checks');
+};
+
+/* ---------- Checks ---------- */
+V.checks = () => {
+  const x = m();
+  $('#view').innerHTML = header('Readiness checks', `Set a status for each check. <b>Done</b> means complete, with evidence on file. <b>N/A</b> means it genuinely does not apply.`) + `
+  <div class="card" style="padding:14px 20px;">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;"><span><b>${x.done}</b> of ${x.applicable} applicable checks done</span><span>${x.over ? st('Overdue') + ' ' + x.over : '<span class="muted">Nothing overdue</span>'}</span></div>
+    <div class="progress" style="margin-top:8px;"><span style="width:${x.applicable ? x.done / x.applicable * 100 : 0}%"></span></div>
+  </div>
+  ${C().stages.map(s => `<div class="card stage"><h2>${esc(s.name)}</h2><p class="small muted">Suggested target: ${fmtDate(addDays(plan(), -s.offset))}</p>
+    ${s.items.map(it => { const c = Object.assign({stage:s.name, offset:s.offset}, it); const cur = status(c); return `
+    <div class="chk" id="c-${c.id}">
+      <div class="id">${c.id}</div>
+      <div>${esc(c.text)}<div class="ref">${esc(c.ref)}</div>${overdue(c) ? '<div style="margin-top:4px;">' + st('Overdue') + '</div>' : ''}</div>
+      <div><label class="f" style="margin-top:0;">Status</label><div class="seg">${STATUSES.map(o => `<button data-id="${c.id}" data-s="${o}" aria-pressed="${o===cur}">${o}</button>`).join('')}</div></div>
+      <div><label class="f" style="margin-top:0;" for="o-${c.id}">Owner</label><input type="text" id="o-${c.id}" data-own="${c.id}" value="${esc(owner(c))}"></div>
+      <div><label class="f" style="margin-top:0;" for="t-${c.id}">Target date</label><input type="date" id="t-${c.id}" data-date="${c.id}" value="${esc(target(c))}"></div>
+      <div class="notes"><input type="text" data-note="${c.id}" placeholder="Evidence / notes" value="${esc((D().checks[c.id]||{}).notes || '')}" aria-label="Evidence or notes for ${c.id}"></div>
+    </div>`; }).join('')}</div>`).join('')}`;
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { chk(b.dataset.id).status = b.dataset.s; Pack.save(); const y = window.scrollY; V.checks(); window.scrollTo(0, y); });
+  document.querySelectorAll('[data-own]').forEach(i => i.oninput = () => { chk(i.dataset.own).owner = i.value; Pack.save(); });
+  document.querySelectorAll('[data-date]').forEach(i => i.onchange = () => { chk(i.dataset.date).date = i.value; Pack.save(); });
+  document.querySelectorAll('[data-note]').forEach(i => i.oninput = () => { chk(i.dataset.note).notes = i.value; Pack.save(); });
+};
+
+/* ---------- Purposes ---------- */
+V.purposes = () => {
+  $('#view').innerHTML = header('Purposes', esc(C().guide.purposes)) + `<div class="card" id="tbl"></div><div class="card small" id="sum"></div>`;
+  const draw = () => { const x = m(); $('#sum').innerHTML = `<b>${x.pR}</b> retain · <b>${x.pI}</b> include · <b>${x.pD}</b> delete · ${x.below ? st('Amber') + ' ' + x.below + ' below the Rs 10 lakh level, for Board discussion' : '<span class="muted">No purpose flagged below the level</span>'}`; };
+  Pack.tableEditor($('#tbl'), 'purp', [
+    {k:'act', label:'Schedule activity (exact wording from the portal)', w:240}, {k:'cat', label:'Category', type:'select', opts:CATS, w:120},
+    {k:'action', label:'Decision', type:'select', opts:ACTIONS, w:100}, {k:'why', label:'Reason for the decision', w:180},
+    {k:'y1', label:'FC used, earlier year (₹)', type:'number', w:120}, {k:'y2', label:'FC used, latest year (₹)', type:'number', w:120},
+    {k:'_t', label:'Two-year total', calc: r => { const t = pTotal(r); return t === null ? '—' : inr(t); }},
+    {k:'_s', label:'Rs 10 lakh check', calc: r => st(pTest(r))}, {k:'prog', label:'Programmes covered', w:180}
+  ], {startRows: 4, onChange: draw});
+  draw();
+};
+
+/* ---------- States ---------- */
+V.states = () => {
+  $('#view').innerHTML = header('States and Union Territories', esc(C().guide.states)) + `<div class="card" id="tbl"></div><div class="card small" id="sum"></div>`;
+  const draw = () => { const x = m(); $('#sum').innerHTML = `<b>${x.sR}</b> retain · <b>${x.sI}</b> include · <b>${x.sD}</b> delete`; };
+  Pack.tableEditor($('#tbl'), 'states', [
+    {k:'state', label:'State / UT', type:'select', opts:STATES, w:190}, {k:'action', label:'Decision', type:'select', opts:ACTIONS, w:100},
+    {k:'used', label:'FC used, last two years (₹)', type:'number', w:140}, {k:'dist', label:'Districts / projects', w:200},
+    {k:'plan', label:'Planned work, next two years', w:200}, {k:'why', label:'Reason for the decision', w:180}
+  ], {startRows: 3, onChange: draw});
+  draw();
+};
+
+/* ---------- Link to FC-4 ---------- */
+V.tie = () => {
+  $('#view').innerHTML = header('Link to FC-4', esc(C().guide.tie)) + `<div class="card" id="tbl"></div><div class="card small" id="sum"></div>`;
+  const draw = () => { const x = m(); $('#sum').innerHTML = `${x.tieRows} rows · ${x.tieRed ? st('Red') + ' ' + x.tieRed + ' outside your choices with no explanation' : '<span class="muted">No unexplained rows</span>'}${x.tieAmber ? ' · ' + st('Amber') + ' ' + x.tieAmber + ' explained' : ''}`; };
+  Pack.tableEditor($('#tbl'), 'tie', [
+    {k:'act', label:'FC-4 activity / project', w:200}, {k:'purpose', label:'Purpose (same wording as Purposes page)', w:220},
+    {k:'state', label:'State / UT', type:'select', opts:STATES, w:170}, {k:'amt', label:'FC utilised (₹)', type:'number', w:120},
+    {k:'_s', label:'Matches FC-6F?', calc: r => st(tieStatus(r))}, {k:'expl', label:'Explanation or action', w:200}
+  ], {startRows: 4, onChange: draw});
+  draw();
+};
+
+/* ---------- Other changes ---------- */
+V.other = () => {
+  $('#view').innerHTML = header('Other changes during the year', 'Changes such as aims and objects, name, address, bank account or key functionaries have their own FC-6 form and time limit. Record each change, the form, and when it was filed. Confirm the form and time limit on the portal.') + `<div class="card" id="tbl"></div>`;
+  Pack.tableEditor($('#tbl'), 'other', [
+    {k:'what', label:'What changed', type:'select', opts:['Aims and objects / nature (FC-6B)','Name or address','Bank account','Key functionaries','Other'], w:220},
+    {k:'form', label:'Form (as shown on portal)', w:130}, {k:'changed', label:'Date of change', type:'date'}, {k:'days', label:'Time limit (days)', type:'number', w:90},
+    {k:'filed', label:'Date filed', type:'date'}, {k:'_s', label:'In time?', calc: r => st(otherStatus(r))},
+    {k:'fc6f', label:'Affects FC-6F purposes or States?', type:'select', opts:['Yes','No'], w:120}
+  ], {startRows: 2});
+};
+
+/* ---------- Resolution and fee ---------- */
+function listOf(rows, a, k){ const v = rows.filter(r => r.action === a && String(r[k] || '').trim()).map(r => r[k]); return v.length ? v.join('; ') : 'None'; }
+function resolutionText(){
+  const d = D();
+  return C().resolution.join('\n\n')
+    .replace('[organisation name]', d.org || '[organisation name]')
+    .replace('[retain purposes]', listOf(d.purp,'Retain','act')).replace('[include purposes]', listOf(d.purp,'Include','act')).replace('[delete purposes]', listOf(d.purp,'Delete','act'))
+    .replace('[retain states]', listOf(d.states,'Retain','state')).replace('[include states]', listOf(d.states,'Include','state')).replace('[delete states]', listOf(d.states,'Delete','state'))
+    .replace('[chief functionary]', d.chief || '[name, designation]');
+}
+V.res = () => {
+  const d = D(), x = m();
+  $('#view').innerHTML = header('Governing body resolution and fee', 'The draft fills itself from your Purposes and States/UTs pages. Have it checked by your legal adviser and pass it before filing.') + `
+  <div class="card"><div class="letter" id="letter"></div>
+    <button class="btn secondary small noprint" id="copy" style="margin-top:10px;">Copy the resolution</button> <span class="small muted" id="cmsg"></span>
+    <div class="grid3" style="margin-top:12px;">
+      <div><label class="f" for="rn">Resolution number</label><input type="text" id="rn" value="${esc(d.resNo)}"></div>
+      <div><label class="f" for="rd">Resolution date</label><input type="date" id="rd" value="${esc(d.resDate)}"></div>
+    </div></div>
+  <div class="card"><h3>Fee estimate</h3><p class="small muted">${esc(C().guide.fee)}</p>
+    <div class="kpis"><div class="kpi"><div class="v">${x.pI + x.sI}</div><div class="l">Purposes and States/UTs to include</div></div>
+    <div class="kpi"><div class="v">${inr(x.fee)}</div><div class="l">Estimated fee for inclusions</div></div></div>
+    <div class="grid3" style="margin-top:12px;">
+      <div><label class="f" for="fd">Date FC-6F filed</label><input type="date" id="fd" value="${esc(d.filed)}"></div>
+      <div><label class="f" for="ak">Acknowledgement number</label><input type="text" id="ak" value="${esc(d.ack)}"></div>
+    </div></div>`;
+  const text = resolutionText();
+  $('#letter').textContent = text;
+  $('#copy').onclick = async () => { try{ await navigator.clipboard.writeText(text); $('#cmsg').textContent = 'Copied.'; }catch(e){ $('#cmsg').textContent = 'Select the text above and copy it.'; } };
+  [['rn','resNo'],['rd','resDate'],['fd','filed'],['ak','ack']].forEach(([id,k]) => { const h = e => { d[k] = e.target.value; Pack.save(); }; $('#'+id).oninput = h; $('#'+id).onchange = h; });
+};
+
+/* ---------- Board summary ---------- */
+V.board = () => {
+  const d = D(), x = m();
+  const dl = daysBetween(today(), lastDate());
+  const rows = [
+    ['Planned FC-6F filing date', fmtDate(plan()), plan() <= lastDate() ? 'Green' : 'Red', 'Must be on or before the last date, ' + fmtDate(lastDate()) + '.'],
+    ['FC-4 due date', fmtDate(d.fc4), '', 'Purposes and States/UTs should be decided before FC-4 is filed.'],
+    ['Readiness checks done (of applicable)', x.applicable ? Math.round(x.done / x.applicable * 100) + '%' : '—', !x.applicable ? 'Red' : x.done / x.applicable >= 0.9 ? 'Green' : x.done / x.applicable >= 0.6 ? 'Amber' : 'Red', `${x.done} of ${x.applicable} checks complete, with evidence on file.`],
+    ['Checks past their target date', x.over, x.over === 0 ? 'Green' : x.over <= 3 ? 'Amber' : 'Red', 'Open checks whose target date has passed.'],
+    ['Purposes: retain / include / delete', `${x.pR} / ${x.pI} / ${x.pD}`, (x.pR + x.pI) ? 'Green' : 'Red', 'At least one purpose must be kept.'],
+    ['Purposes below the Rs 10 lakh level', x.below, x.below ? 'Amber' : (x.notFilled ? '' : 'Green'), 'For Board discussion before they are kept.'],
+    ['States/UTs: retain / include / delete', `${x.sR} / ${x.sI} / ${x.sD}`, (x.sR + x.sI) ? 'Green' : 'Red', 'At least one State/UT must be kept.'],
+    ['FC-4 rows outside FC-6F choices, unexplained', x.tieRed, x.tieRows ? (x.tieRed ? 'Red' : 'Green') : '', 'Fix before FC-4 is filed.'],
+    ['Other FC-6 changes filed late', x.otherLate, x.otherLate ? 'Red' : 'Green', 'Each change has its own form and time limit.'],
+    ['Governing body resolution', d.resDate ? fmtDate(d.resDate) : 'Not yet passed', d.resDate ? 'Green' : 'Amber', 'Pass before filing.'],
+    ['Estimated fee for inclusions', inr(x.fee), '', 'Estimate only; pay what the portal computes.']
+  ];
+  const sts = rows.map(r => r[2]).filter(Boolean);
+  const overall = sts.includes('Red') ? 'Red' : sts.includes('Amber') ? 'Amber' : 'Green';
+  const open = x.cs.filter(c => status(c) !== 'Done' && status(c) !== 'N/A').sort((a, b) => target(a).localeCompare(target(b))).slice(0, 8);
+  $('#view').innerHTML = `
+  <div class="noprint" style="display:flex;gap:10px;margin-bottom:14px;"><button class="btn" onclick="window.print()">Print or save as PDF</button></div>
+  <div class="card report">
+    <div class="meta"><span><b>${esc(d.org || '[organisation name]')}</b>${d.regno ? ' · FCRA ' + esc(d.regno) : ''} · FC-6F</span><span>Prepared ${fmtDate(today())}</span></div>
+    <h1>FC-6F purposes and States/UTs: summary for the Board</h1>
+    <p>Overall readiness: ${st(overall)} · ${dl >= 0 ? dl + ' days to the last date' : 'Last date passed'}</p>
+    <div class="tablewrap"><table><thead><tr><th>Measure</th><th class="num">Position</th><th>Status</th><th>What it means</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="num">${esc(r[1])}</td><td>${st(r[2])}</td><td class="small">${esc(r[3])}</td></tr>`).join('')}
+    </tbody></table></div>
+    <h3 style="margin-top:20px;">Purposes and States/UTs proposed</h3>
+    <p class="small"><b>Purposes kept:</b> ${esc(keptPurposes().map(r => r.act).join('; ') || 'None yet')}<br><b>States/UTs kept:</b> ${esc(keptStates().map(r => r.state).join('; ') || 'None yet')}</p>
+    ${open.length ? `<h3 style="margin-top:20px;">Next open checks</h3><div class="tablewrap"><table><thead><tr><th>Check</th><th>Owner</th><th>Target</th><th>Status</th></tr></thead><tbody>
+      ${open.map(c => `<tr><td><b>${c.id}</b> ${esc(c.text)}</td><td>${esc(owner(c))}</td><td style="white-space:nowrap;">${fmtDate(target(c))}${overdue(c) ? ' ' + st('Overdue') : ''}</td><td>${esc(status(c))}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <h3 style="margin-top:20px;">Questions for the Board</h3>
+    <ul>${C().boardQs.map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+    ${d.filed ? `<p class="small">Filed on ${fmtDate(d.filed)}${d.ack ? ', acknowledgement ' + esc(d.ack) : ''}.</p>` : ''}
+    <p class="small muted">A management working tool, not a legal opinion. Check the current Schedule of purposes, form and Rules on fcraonline.nic.in before filing.</p>
+    <div class="watermark">${esc(Pack.licenceLine())} · FC-6F Purposes and States Pack · © CA Sunil Kumar, FCA</div>
+  </div>`;
+};
+
+PACK.exports = [
+  {label:'Download checks (CSV)', file:'fc6f-checks.csv', rows: () => [['ID','Stage','Check','Reference','Owner','Target date','Status','Evidence / notes']].concat(allChecks().map(c => [c.id, c.stage, c.text, c.ref, owner(c), target(c), status(c), (D().checks[c.id]||{}).notes || '']))},
+  {label:'Download purposes (CSV)', file:'fc6f-purposes.csv', rows: () => [['Schedule activity','Category','Decision','Reason','FC used earlier year','FC used latest year','Two-year total','Rs 10 lakh check','Programmes']].concat(D().purp.map(r => [r.act,r.cat,r.action,r.why,r.y1,r.y2,pTotal(r) ?? '',pTest(r),r.prog]))},
+  {label:'Download States/UTs (CSV)', file:'fc6f-states.csv', rows: () => [['State/UT','Decision','FC used last two years','Districts / projects','Planned work','Reason']].concat(D().states.map(r => [r.state,r.action,r.used,r.dist,r.plan,r.why]))}
+];
+Pack.start();
+})();
+</script>
+</body>
+</html>
