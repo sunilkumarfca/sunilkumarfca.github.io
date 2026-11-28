@@ -99,8 +99,9 @@ function m(){
   const tieAmber = d.tie.filter(r => tieStatus(r) === 'Amber').length;
   const tieRows = d.tie.filter(r => String(r.act || '').trim()).length;
   const otherLate = d.other.filter(r => otherStatus(r).startsWith('Late')).length;
-  const fee = 300 * (pI + sI);
-  return {cs, applicable, done, over, pR, pI, pD, sR, sI, sD, below, notFilled, tieRed, tieAmber, tieRows, otherLate, fee};
+  const combos = pI * (sR + sI) + pR * sI;
+  const fee = 300 * combos;
+  return {cs, applicable, done, over, pR, pI, pD, sR, sI, sD, below, notFilled, tieRed, tieAmber, tieRows, otherLate, fee, combos};
 }
 function otherStatus(r){
   if (!r.changed) return '';
@@ -178,7 +179,7 @@ V.purposes = () => {
   $('#view').innerHTML = header('Purposes', esc(C().guide.purposes)) + `<div class="card" id="tbl"></div><div class="card small" id="sum"></div>`;
   const draw = () => { const x = m(); $('#sum').innerHTML = `<b>${x.pR}</b> retain · <b>${x.pI}</b> include · <b>${x.pD}</b> delete · ${x.below ? st('Amber') + ' ' + x.below + ' below the Rs 10 lakh level, for Board discussion' : '<span class="muted">No purpose flagged below the level</span>'}`; };
   Pack.tableEditor($('#tbl'), 'purp', [
-    {k:'act', label:'Schedule activity (exact wording from the portal)', w:240}, {k:'cat', label:'Category', type:'select', opts:CATS, w:120},
+    {k:'no', label:'Schedule no.', w:70}, {k:'act', label:'Schedule activity (exact wording from the portal)', w:240}, {k:'cat', label:'Category', type:'select', opts:CATS, w:120},
     {k:'action', label:'Decision', type:'select', opts:ACTIONS, w:100}, {k:'why', label:'Reason for the decision', w:180},
     {k:'y1', label:'FC used, earlier year (₹)', type:'number', w:120}, {k:'y2', label:'FC used, latest year (₹)', type:'number', w:120},
     {k:'_t', label:'Two-year total', calc: r => { const t = pTotal(r); return t === null ? '—' : inr(t); }},
@@ -224,26 +225,41 @@ V.other = () => {
 
 /* ---------- Resolution and fee ---------- */
 function listOf(rows, a, k){ const v = rows.filter(r => r.action === a && String(r[k] || '').trim()).map(r => r[k]); return v.length ? v.join('; ') : 'None'; }
+const UTS = STATES.slice(28);
+function pLine(r){ return '   ' + (String(r.no || '').trim() ? r.no + '. ' : '') + r.act; }
+function annexure(){
+  const d = D();
+  const kp = keptPurposes();
+  const byCat = CATS.map(c => { const rows = kp.filter(r => r.cat === c); return rows.length ? c + ' purposes\n' + rows.map(pLine).join('\n') : ''; }).filter(Boolean);
+  const other = kp.filter(r => !CATS.includes(r.cat));
+  if (other.length) byCat.push('Category not set\n' + other.map(pLine).join('\n'));
+  const ks = keptStates().map(r => r.state);
+  const st = ks.filter(s => !UTS.includes(s)), ut = ks.filter(s => UTS.includes(s));
+  return [C().annexTitle, '',
+    'Organisation: ' + (d.org || '[organisation name]'),
+    'FCRA Registration No.: ' + (d.regno || '[registration number]'),
+    'Purposes:', byCat.length ? byCat.join('\n') : '   [category, Schedule number and wording]',
+    'States: ' + (st.length ? st.join(', ') : '[States]'),
+    'Union Territories: ' + (ut.length ? ut.join(', ') : '[Union Territories, or None]')].join('\n');
+}
 function resolutionText(){
   const d = D();
-  return C().resolution.join('\n\n')
-    .replace('[organisation name]', d.org || '[organisation name]')
-    .replace('[retain purposes]', listOf(d.purp,'Retain','act')).replace('[include purposes]', listOf(d.purp,'Include','act')).replace('[delete purposes]', listOf(d.purp,'Delete','act'))
-    .replace('[retain states]', listOf(d.states,'Retain','state')).replace('[include states]', listOf(d.states,'Include','state')).replace('[delete states]', listOf(d.states,'Delete','state'))
-    .replace('[chief functionary]', d.chief || '[name, designation]');
+  let t = C().resolution.join('\n\n').split('[organisation name]').join(d.org || '[organisation name]');
+  if (String(d.chief || '').trim()) t = t.replace('[name], [designation]', d.chief);
+  return t + '\n\n' + annexure();
 }
 V.res = () => {
   const d = D(), x = m();
-  $('#view').innerHTML = header('Governing body resolution and fee', 'The draft fills itself from your Purposes and States/UTs pages. Have it checked by your legal adviser and pass it before filing.') + `
+  $('#view').innerHTML = header('Resolution by circulation, and fee', 'The resolution and its annexure fill themselves from your Start, Purposes and States/UTs pages. Fill the remaining [brackets], have it checked by your legal adviser and pass it before filing.') + `
   <div class="card"><div class="letter" id="letter"></div>
-    <button class="btn secondary small noprint" id="copy" style="margin-top:10px;">Copy the resolution</button> <span class="small muted" id="cmsg"></span>
+    <button class="btn secondary small noprint" id="copy" style="margin-top:10px;">Copy the resolution and annexure</button> <span class="small muted" id="cmsg"></span>
     <div class="grid3" style="margin-top:12px;">
       <div><label class="f" for="rn">Resolution number</label><input type="text" id="rn" value="${esc(d.resNo)}"></div>
       <div><label class="f" for="rd">Resolution date</label><input type="date" id="rd" value="${esc(d.resDate)}"></div>
     </div></div>
-  <div class="card"><h3>Fee estimate</h3><p class="small muted">${esc(C().guide.fee)}</p>
-    <div class="kpis"><div class="kpi"><div class="v">${x.pI + x.sI}</div><div class="l">Purposes and States/UTs to include</div></div>
-    <div class="kpi"><div class="v">${inr(x.fee)}</div><div class="l">Estimated fee for inclusions</div></div></div>
+  <div class="card"><h3>Fee</h3><p class="small muted">${esc(C().guide.fee)}</p>
+    <div class="kpis"><div class="kpi"><div class="v">${x.combos}</div><div class="l">New purpose and State/UT combinations</div></div>
+    <div class="kpi"><div class="v">${inr(x.fee)}</div><div class="l">Fee at Rs 300 per combination</div></div></div>
     <div class="grid3" style="margin-top:12px;">
       <div><label class="f" for="fd">Date FC-6F filed</label><input type="date" id="fd" value="${esc(d.filed)}"></div>
       <div><label class="f" for="ak">Acknowledgement number</label><input type="text" id="ak" value="${esc(d.ack)}"></div>
@@ -269,7 +285,7 @@ V.board = () => {
     ['FC-4 rows outside FC-6F choices, unexplained', x.tieRed, x.tieRows ? (x.tieRed ? 'Red' : 'Green') : '', 'Fix before FC-4 is filed.'],
     ['Other FC-6 changes filed late', x.otherLate, x.otherLate ? 'Red' : 'Green', 'Each change has its own form and time limit.'],
     ['Governing body resolution', d.resDate ? fmtDate(d.resDate) : 'Not yet passed', d.resDate ? 'Green' : 'Amber', 'Pass before filing.'],
-    ['Estimated fee for inclusions', inr(x.fee), '', 'Estimate only; pay what the portal computes.']
+    ['Fee for new combinations', inr(x.fee), '', x.combos + ' new purpose and State/UT combinations at Rs 300 each.']
   ];
   const sts = rows.map(r => r[2]).filter(Boolean);
   const overall = sts.includes('Red') ? 'Red' : sts.includes('Amber') ? 'Amber' : 'Green';
@@ -297,7 +313,7 @@ V.board = () => {
 
 PACK.exports = [
   {label:'Download checks (CSV)', file:'fc6f-checks.csv', rows: () => [['ID','Stage','Check','Reference','Owner','Target date','Status','Evidence / notes']].concat(allChecks().map(c => [c.id, c.stage, c.text, c.ref, owner(c), target(c), status(c), (D().checks[c.id]||{}).notes || '']))},
-  {label:'Download purposes (CSV)', file:'fc6f-purposes.csv', rows: () => [['Schedule activity','Category','Decision','Reason','FC used earlier year','FC used latest year','Two-year total','Rs 10 lakh check','Programmes']].concat(D().purp.map(r => [r.act,r.cat,r.action,r.why,r.y1,r.y2,pTotal(r) ?? '',pTest(r),r.prog]))},
+  {label:'Download purposes (CSV)', file:'fc6f-purposes.csv', rows: () => [['Schedule no.','Schedule activity','Category','Decision','Reason','FC used earlier year','FC used latest year','Two-year total','Rs 10 lakh check','Programmes']].concat(D().purp.map(r => [r.no,r.act,r.cat,r.action,r.why,r.y1,r.y2,pTotal(r) ?? '',pTest(r),r.prog]))},
   {label:'Download States/UTs (CSV)', file:'fc6f-states.csv', rows: () => [['State/UT','Decision','FC used last two years','Districts / projects','Planned work','Reason']].concat(D().states.map(r => [r.state,r.action,r.used,r.dist,r.plan,r.why]))}
 ];
 Pack.start();
