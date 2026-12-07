@@ -174,7 +174,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = v => (typeof v === 'number' && isFinite(v)) ? v.toFixed(2) : '—';
 const b64d = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
-const LEVELS = ['Vulnerable','Reactive','Defined','Managed','Optimized'];
+const LEVELS = ['Starting','Developing','Established','Advanced','Leading'];
 const LEVEL_DEFS = [
   ['1.0–1.49','Practices are missing or weak, with serious gaps that expose the organisation to risk.'],
   ['1.5–2.49','Some practices exist, but they are informal and mostly used after a problem arises.'],
@@ -615,8 +615,8 @@ function plan(ps){
   const crit = C.questions.filter(q => finalScore(q)!==null && finalScore(q)<1.5);
   const min = scored.reduce((a,b) => b.avg<a.avg?b:a), max = scored.reduce((a,b) => b.avg>a.avg?b:a);
   return {
-    p30: crit.length ? `URGENT: ${crit.length} question${crit.length===1?' is':'s are'} at Level 1 (Vulnerable) and need Board attention now: ${crit.map(q=>q.name).join('; ')}. Assign an owner to each and agree first steps within 30 days.`
-      : min.avg<1.5 ? `URGENT: ${min.p.name} (score ${min.avg.toFixed(2)}) needs immediate Board escalation. See the question list for specific gaps.` : 'No questions or pillars at Level 1. Focus on the Reactive-level gaps below.',
+    p30: crit.length ? `URGENT: ${crit.length} question${crit.length===1?' is':'s are'} at Level 1 (Starting) and need Board attention now: ${crit.map(q=>q.name).join('; ')}. Assign an owner to each and agree first steps within 30 days.`
+      : min.avg<1.5 ? `URGENT: ${min.p.name} (score ${min.avg.toFixed(2)}) needs immediate Board escalation. See the question list for specific gaps.` : 'No questions or pillars at Level 1. Focus on the Developing-level (Level 2) areas below.',
     p90: min.avg<2.5 ? `Address ${min.p.name} and adjacent weak pillars. Assign named owners and aim for 3.0 or higher.` : 'No high-risk (Level 2) pillars. Maintain progress and address Level 3 gaps.',
     p12: `Lift Defined (Level 3) pillars to Managed (Level 4): documentation, monitoring and Board oversight. Pillar needing most attention: ${min.p.name}. Aim for an overall score of at least 4.0 within 12 months, working towards 5.0.`,
     min, max, below3: scored.filter(x => x.avg<3).length
