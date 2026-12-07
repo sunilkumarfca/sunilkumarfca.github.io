@@ -91,6 +91,11 @@ nav.site a:hover, nav.site a.current{border-bottom-color:var(--brass);}
 .maturity-scale .level:last-child .code, .maturity-scale .level:last-child .label{color:var(--paper);}
 .maturity-scale .code{display:block; font-family:'Newsreader', Georgia, serif; font-size:1.2rem; color:var(--brass-dark);}
 .maturity-scale .label{display:block; font-size:0.82rem; color:var(--slate); margin-top:4px;}
+.maturity-scale .info{margin-top:6px; font-size:0.78rem;}
+.maturity-scale .info summary{cursor:pointer; list-style:none; display:inline-block; width:1.3em; height:1.3em; line-height:1.3em; text-align:center; border:1px solid currentColor; border-radius:50%; font-style:italic; font-family:Georgia,serif; color:var(--brass-dark);}
+.maturity-scale .info summary::-webkit-details-marker{display:none;}
+.maturity-scale .info p{margin:6px 0 0; color:var(--slate); line-height:1.4;}
+.maturity-scale .level:last-child .info p, .maturity-scale .level:last-child .info summary{color:var(--paper);}
 .scale-caption{color:var(--slate); font-size:0.85rem; margin-top:12px;}
 
 .stat-strip{margin-top:44px; padding-top:30px; border-top:1px solid var(--line); display:flex; gap:56px; flex-wrap:wrap;}
@@ -591,13 +596,13 @@ footer .disclaimer{margin:0; max-width:80ch;}
 <section>
   <div class="wrap">
     <div class="maturity-scale" aria-label="The Governance Maturity Scale, five levels" style="margin-top:0;">
-      <div class="level"><span class="code">L1</span><span class="label">Vulnerable</span></div>
-      <div class="level"><span class="code">L2</span><span class="label">Reactive</span></div>
-      <div class="level"><span class="code">L3</span><span class="label">Defined</span></div>
-      <div class="level"><span class="code">L4</span><span class="label">Managed</span></div>
-      <div class="level"><span class="code">L5</span><span class="label">Optimised</span></div>
+      <div class="level"><span class="code">L1</span><span class="label">Starting</span><details class="info"><summary aria-label="What Starting means">i</summary><p>Basics are being put in place. Practice depends on a few individuals and is mostly informal.</p></details></div>
+      <div class="level"><span class="code">L2</span><span class="label">Developing</span><details class="info"><summary aria-label="What Developing means">i</summary><p>Key practices exist but are applied unevenly, often after an issue has come up.</p></details></div>
+      <div class="level"><span class="code">L3</span><span class="label">Established</span><details class="info"><summary aria-label="What Established means">i</summary><p>Written policies are followed consistently, and records show it.</p></details></div>
+      <div class="level"><span class="code">L4</span><span class="label">Advanced</span><details class="info"><summary aria-label="What Advanced means">i</summary><p>Practices are monitored, reported to the Board and reviewed regularly.</p></details></div>
+      <div class="level"><span class="code">L5</span><span class="label">Leading</span><details class="info"><summary aria-label="What Leading means">i</summary><p>Practices are part of how the organisation works, improve every year, and can serve as a model for peers.</p></details></div>
     </div>
-    <p class="scale-caption">The Governance Maturity Scale — five levels, from vulnerable to fully optimised governance. In three decades of audits and finance leadership in the sector, many organisations we have seen were operating at L1 or L2 without fully recognising it.</p>
+    <p class="scale-caption">The Governance Maturity Scale — five levels, from 1 Starting to 5 Leading. In three decades of audits and finance leadership in the sector, many organisations we have seen were operating at L1 or L2 without fully recognising it.</p>
 
     <div class="stat-strip" style="gap:28px 40px;">
       <div class="stat"><b>30+</b><span>years in finance, audit &amp; governance</span></div>

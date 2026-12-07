@@ -90,6 +90,11 @@ nav.site a:hover, nav.site a.current{border-bottom-color:var(--brass);}
 .maturity-scale .level:last-child .code, .maturity-scale .level:last-child .label{color:var(--paper);}
 .maturity-scale .code{display:block; font-family:'Newsreader', Georgia, serif; font-size:1.2rem; color:var(--brass-dark);}
 .maturity-scale .label{display:block; font-size:0.82rem; color:var(--slate); margin-top:4px;}
+.maturity-scale .info{margin-top:6px; font-size:0.78rem;}
+.maturity-scale .info summary{cursor:pointer; list-style:none; display:inline-block; width:1.3em; height:1.3em; line-height:1.3em; text-align:center; border:1px solid currentColor; border-radius:50%; font-style:italic; font-family:Georgia,serif; color:var(--brass-dark);}
+.maturity-scale .info summary::-webkit-details-marker{display:none;}
+.maturity-scale .info p{margin:6px 0 0; color:var(--slate); line-height:1.4;}
+.maturity-scale .level:last-child .info p, .maturity-scale .level:last-child .info summary{color:var(--paper);}
 .scale-caption{color:var(--slate); font-size:0.85rem; margin-top:12px;}
 
 .stat-strip{margin-top:44px; padding-top:30px; border-top:1px solid var(--line); display:flex; gap:56px; flex-wrap:wrap;}
@@ -435,7 +440,7 @@ footer .disclaimer{margin:0; max-width:80ch;}
    "name": "How is maturity scored?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Every question starts at 1.0 and gains up to 1 point for each of Levels 2–5, in proportion to how many of that level's criteria you meet. Scores map to five maturity levels: Score | Maturity level | Risk rating | 4.50–5.00 | Level 5 – Optimised | Very low | 3.50–4.49 | Level 4 – Managed | Low | 2.50–3.49 | Level 3 – Defined | Moderate | 1.50–2.49 | Level 2 – Reactive | High | 1.00–1.49 | Level 1 – Vulnerable | Critical |"
+    "text": "Every question starts at 1.0 and gains up to 1 point for each of Levels 2–5, in proportion to how many of that level's criteria you meet. Scores map to five maturity levels: Score | Maturity level | Risk rating | 4.50–5.00 | Level 5 – Leading | Very low | 3.50–4.49 | Level 4 – Advanced | Low | 2.50–3.49 | Level 3 – Established | Moderate | 1.50–2.49 | Level 2 – Developing | High | 1.00–1.49 | Level 1 – Starting | Critical |"
    }
   },
   {
@@ -1334,11 +1339,11 @@ footer .disclaimer{margin:0; max-width:80ch;}
 <section>
   <div class="wrap">
     <div class="maturity-scale" aria-label="The Governance Maturity Scale, five levels" style="margin-top:0;">
-      <div class="level"><span class="code">L1</span><span class="label">Vulnerable</span></div>
-      <div class="level"><span class="code">L2</span><span class="label">Reactive</span></div>
-      <div class="level"><span class="code">L3</span><span class="label">Defined</span></div>
-      <div class="level"><span class="code">L4</span><span class="label">Managed</span></div>
-      <div class="level"><span class="code">L5</span><span class="label">Optimised</span></div>
+      <div class="level"><span class="code">L1</span><span class="label">Starting</span><details class="info"><summary aria-label="What Starting means">i</summary><p>Basics are being put in place. Practice depends on a few individuals and is mostly informal.</p></details></div>
+      <div class="level"><span class="code">L2</span><span class="label">Developing</span><details class="info"><summary aria-label="What Developing means">i</summary><p>Key practices exist but are applied unevenly, often after an issue has come up.</p></details></div>
+      <div class="level"><span class="code">L3</span><span class="label">Established</span><details class="info"><summary aria-label="What Established means">i</summary><p>Written policies are followed consistently, and records show it.</p></details></div>
+      <div class="level"><span class="code">L4</span><span class="label">Advanced</span><details class="info"><summary aria-label="What Advanced means">i</summary><p>Practices are monitored, reported to the Board and reviewed regularly.</p></details></div>
+      <div class="level"><span class="code">L5</span><span class="label">Leading</span><details class="info"><summary aria-label="What Leading means">i</summary><p>Practices are part of how the organisation works, improve every year, and can serve as a model for peers.</p></details></div>
     </div>
     <p class="scale-caption">Every assessment scores your organisation against this scale, then gives your board a dashboard and a prioritised action list to move up a level. Not sure which level you're at? <a href="https://sunilfca.gumroad.com/l/jptyr?utm_source=website&amp;utm_medium=site&amp;utm_campaign=toolkits">The free briefing</a> is a good starting read before you commit to a full assessment.</p>
   </div>
@@ -1417,7 +1422,7 @@ footer .disclaimer{margin:0; max-width:80ch;}
           <span class="pending">Format: 60 questions across 8 pillars, 646 evidence-based criteria, Board-ready outputs; 14-tab Excel workbook (Excel 2016+, no macros). <a href="#faq">Read the FAQ</a>.</span>
           <details class="more">
             <summary>What's inside</summary>
-            <div class="more-body">Most governance reviews stop at "do you have a policy?" This toolkit goes further: it scores your entire institution — board oversight, financial sustainability, donor confidence, operational resilience — against the five-level Governance Maturity Scale (L1 Vulnerable to L5 Optimised), and returns an executive dashboard your board can actually act on, with a prioritised list of what to fix first. It's the full-institution counterpart to the narrower FCRA and DPDP assessments, for boards who want one clear, evidence-based read on where they stand rather than a patchwork of compliance checks.</div>
+            <div class="more-body">Most governance reviews stop at "do you have a policy?" This toolkit goes further: it scores your entire institution — board oversight, financial sustainability, donor confidence, operational resilience — against the five-level Governance Maturity Scale (L1 Starting to L5 Leading), and returns an executive dashboard your board can actually act on, with a prioritised list of what to fix first. It's the full-institution counterpart to the narrower FCRA and DPDP assessments, for boards who want one clear, evidence-based read on where they stand rather than a patchwork of compliance checks.</div>
           </details>
         </div>
         <div class="buy"><span class="price">$149</span><a href="https://sunilfca.gumroad.com/l/Institutional-governance-toolkit?utm_source=website&amp;utm_medium=site&amp;utm_campaign=toolkits">Buy on Gumroad</a><a class="alt-link" href="ngo-governance-assessment-tool.html">Full details</a><a class="alt-link" href="/institutional-governance-sample-report.pdf">Sample report</a></div>
@@ -1619,7 +1624,7 @@ footer .disclaimer{margin:0; max-width:80ch;}
     </div>
     <h3 class="faq-group">Results</h3>
     <div class="faq-list">
-      <details class="faq-q"><summary>How is maturity scored?</summary><div class="faq-a"><p>Every question starts at 1.0 and gains up to 1 point for each of Levels 2–5, in proportion to how many of that level's criteria you meet. Scores map to five maturity levels:</p><table class="faq-table"><thead><tr><th>Score</th><th>Maturity level</th><th>Risk rating</th></tr></thead><tbody><tr><td>4.50–5.00</td><td>Level 5 – Optimised</td><td>Very low</td></tr><tr><td>3.50–4.49</td><td>Level 4 – Managed</td><td>Low</td></tr><tr><td>2.50–3.49</td><td>Level 3 – Defined</td><td>Moderate</td></tr><tr><td>1.50–2.49</td><td>Level 2 – Reactive</td><td>High</td></tr><tr><td>1.00–1.49</td><td>Level 1 – Vulnerable</td><td>Critical</td></tr></tbody></table></div></details>
+      <details class="faq-q"><summary>How is maturity scored?</summary><div class="faq-a"><p>Every question starts at 1.0 and gains up to 1 point for each of Levels 2–5, in proportion to how many of that level's criteria you meet. Scores map to five maturity levels:</p><table class="faq-table"><thead><tr><th>Score</th><th>Maturity level</th><th>Risk rating</th></tr></thead><tbody><tr><td>4.50–5.00</td><td>Level 5 – Leading</td><td>Very low</td></tr><tr><td>3.50–4.49</td><td>Level 4 – Advanced</td><td>Low</td></tr><tr><td>2.50–3.49</td><td>Level 3 – Established</td><td>Moderate</td></tr><tr><td>1.50–2.49</td><td>Level 2 – Developing</td><td>High</td></tr><tr><td>1.00–1.49</td><td>Level 1 – Starting</td><td>Critical</td></tr></tbody></table></div></details>
       <details class="faq-q"><summary>What reports does it produce?</summary><div class="faq-a"><p>All outputs update automatically from your answers:</p><ul><li><strong>Results Dashboard</strong> — overall score, maturity level, pillar breakdown and 12 key governance risk indicators rated Green/Amber/Red</li><li><strong>Board Summary</strong> — an executive one-pager with a pillar chart, 30-60-90 day plan and narrative</li><li><strong>Print View</strong> — a print-ready Board and CEO pack, from executive summary down to question-level actions</li><li><strong>Assurance Report</strong> — a question-level tracker for CFO, management and internal audit follow-up</li></ul></div></details>
       <details class="faq-q"><summary>Are the recommendations generic?</summary><div class="faq-a"><p>No. Recommendations are built from your own "No" answers above your current level. Each gap also shows the governance risk if it persists.</p></div></details>
       <details class="faq-q"><summary>How do I turn results into action?</summary><div class="faq-a"><p>Gaps are phased into a roadmap:</p><table class="faq-table"><thead><tr><th>Score</th><th>Timeframe</th></tr></thead><tbody><tr><td>1–2</td><td>Within 0–30 days</td></tr><tr><td>Around 2–3</td><td>Within 31–90 days</td></tr><tr><td>Around 3–4</td><td>Over 3–12 months</td></tr></tbody></table><p>The Action Tracker assigns an owner, target date and status to every question.</p></div></details>
