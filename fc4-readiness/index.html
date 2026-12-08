@@ -21,6 +21,7 @@
       <button data-tab="checks">Checks</button>
       <button data-tab="activity">Activity table</button>
       <button data-tab="admin">20% test</button>
+      <button data-tab="ties">Line-wise ties</button>
       <button data-tab="donors">Ultimate donors</button>
       <button data-tab="disc">Disclosures</button>
       <button data-tab="kf">Key functionaries</button>
@@ -33,7 +34,7 @@
 <main><div class="wrap" id="view"><p class="muted">Loading…</p></div></main>
 <footer>
   <div class="wrap">
-    Version 1.0 (web), October 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
+    Version 1.1 (web), December 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
     A management working tool for education and internal use. It is not a legal opinion and does not guarantee any filing outcome. Check the current Act, Rules, form version and MHA notices on fcraonline.nic.in before filing. Your entries stay in this browser and are not sent to anyone.
   </div>
 </footer>
@@ -261,6 +262,81 @@ V.sign = () => {
   document.querySelectorAll('[data-f]').forEach(inp => { const h = () => { d[inp.dataset.f] = inp.value; Pack.save(); }; inp.oninput = h; inp.onchange = h; });
 };
 
+
+/* ---------- Line-wise ties (added Dec 2026) ---------- */
+const TIE_FIELDS = {
+  open: [['openDes','Designated FC account (SBI, New Delhi Main Branch)'],['openUtil','FC utilisation account(s)'],['openFd','FC fixed deposits / other FC investments'],['openCash','FC cash in hand']],
+  close: [['closeDes','Designated FC account'],['closeUtil','FC utilisation account(s)'],['closeFd','FC fixed deposits / other FC investments'],['closeCash','FC cash in hand']],
+  qtr: [['q1','April to June'],['q2','July to September'],['q3','October to December'],['q4','January to March']],
+  dtype: [['dInst','Institutional donors'],['dInd','Individual donors'],['dInter','Donor-advised funds, online platforms and other intermediaries']],
+  inc: [['interest','Interest earned on FC accounts and deposits'],['otherInc','Other income from FC or FC assets (rent, sale of FC assets)']],
+  util: [['uProg','Programme / project expenses'],['uAdmin','Administrative expenses'],['uCap','Capital expenditure (fresh assets bought from FC)']],
+  misc: [['bankRecd','FC received as per the designated account bank statement'],['transfers','FC transferred to any other person or organisation'],['prevUtil','FC utilised in the previous year (2024-25)']]
+};
+function T(){ const d = D(); if (!d.ties) d.ties = {}; return d.ties; }
+const tn = k => num(T()[k]);
+const tsum = list => { const v = list.map(([k]) => tn(k)); return v.every(x => x === null) ? null : v.reduce((t, x) => t + (x || 0), 0); };
+const lines = s => String(s || '').split(/\n/).map(x => x.trim().toLowerCase()).filter(Boolean);
+function ties(){
+  const d = D(), x = m(), t = T();
+  const open = tsum(TIE_FIELDS.open), close = tsum(TIE_FIELDS.close), recQ = tsum(TIE_FIELDS.qtr), recD = tsum(TIE_FIELDS.dtype), inc = tsum(TIE_FIELDS.inc), util = tsum(TIE_FIELDS.util);
+  const actAssets = d.act.reduce((s, r) => s + (num(r.assets) || 0), 0), actAdmin = d.act.reduce((s, r) => s + (num(r.admin) || 0), 0);
+  const udTotal = d.ud.reduce((s, r) => s + (num(r.damt) || 0), 0);
+  const regP = lines(t.regPurposes), regS = lines(t.regStates);
+  const actRows = d.act.filter(r => num(r.amount));
+  const badP = regP.length ? actRows.filter(r => !regP.includes(String(r.purpose || '').trim().toLowerCase())).length : null;
+  const badS = regS.length ? actRows.filter(r => !regS.includes(String(r.state || '').trim().toLowerCase())).length : null;
+  const diff = (a, b) => (a === null || b === null) ? null : Math.round(a - b);
+  const R = [];
+  const add = (grp, label, a, b, why) => { const v = diff(a, b); R.push({grp, label, a, b, v, s: v === null ? 'Pending' : v === 0 ? 'OK' : 'Check', why}); };
+  add('Balances', 'Opening balance + receipts + interest and other income − utilisation − transfers = closing balance', (open === null || recQ === null || util === null) ? null : open + recQ + (inc || 0) - util - (tn('transfers') || 0), close, 'The FC fund account must close to the rupee. A gap usually means a missed receipt, a bank charge, or a FD booked in the wrong year.');
+  add('Receipts', 'Receipts by quarter (total) = receipts by donor type (total)', recQ, recD, 'The same money is shown two ways in the return; both totals must agree.');
+  add('Receipts', 'Receipts by quarter (total) = FC received as per the bank statement', recQ, tn('bankRecd'), 'Every foreign receipt must come into the designated account first.');
+  add('Receipts', 'Receipts by quarter (total) = FC received used in the 20% test', recQ, num(d.fcReceived), 'The 20% test must use the same receipts figure as the return.');
+  add('Receipts', 'Intermediary receipts = total of ultimate-donor amounts', tn('dInter'), d.ud.some(r => num(r.damt) !== null) ? udTotal : null, 'From the Ultimate donors tab. Every rupee through an intermediary needs its ultimate donors behind it.');
+  add('Utilisation', 'Programme + administrative + capital = total utilisation in the activity table', util, x.actTotal || null, 'The project-wise activity table must add up to the utilisation shown in the return.');
+  add('Utilisation', 'Total utilisation = FC utilised per audited FC statements', util, x.aud, 'The return must agree with the separately audited FC accounts.');
+  add('Utilisation', 'Administrative expenses = admin column of the activity table', tn('uAdmin'), d.act.some(r => num(r.admin) !== null) ? actAdmin : null, 'Admin cost shown project-wise must add up to the admin head.');
+  add('Utilisation', 'Administrative expenses = total in the 20% test', tn('uAdmin'), x.adminTotal || null, 'The 20% test and the return must use the same admin figure.');
+  add('Utilisation', 'Capital expenditure = fresh assets column of the activity table', tn('uCap'), d.act.some(r => num(r.assets) !== null) ? actAssets : null, 'Fresh assets must also appear in the FC asset register.');
+  R.push({grp:'Registration', label:'Activity rows whose purpose is not in your registered purposes', a: badP, b: 0, v: badP, s: badP === null ? 'Pending' : badP ? 'Check' : 'OK', why:'FC may be used only for registered purposes (and those notified in FC-6F).'});
+  R.push({grp:'Registration', label:'Activity rows whose State / UT is not in your registered States / UTs', a: badS, b: 0, v: badS, s: badS === null ? 'Pending' : badS ? 'Check' : 'OK', why:'FC may be used only in registered States / UTs (and those notified in FC-6F).'});
+  const tr = tn('transfers');
+  R.push({grp:'Other', label:'FC transferred to any other person or organisation', a: tr, b: 0, v: tr, s: tr === null ? 'Pending' : tr ? 'Check' : 'OK', why:'Transfer of FC to another person is not permitted.'});
+  const two = (tn('prevUtil') === null || util === null) ? null : tn('prevUtil') + util;
+  R.push({grp:'Other', label:'FC utilised in the last two years (₹)', a: two, b: null, v: two, s: two === null ? 'Pending' : two >= 1000000 ? 'OK' : 'Check', why:'Low utilisation over two years can be treated as no reasonable activity at renewal.', money: true});
+  return {R, open, close, recQ, recD, inc, util};
+}
+V.ties = () => {
+  const t = T();
+  const fld = ([k, l]) => `<div><label class="f" for="t-${k}">${esc(l)} (₹)</label><input type="number" step="any" id="t-${k}" data-t="${k}" value="${esc(t[k] || '')}"></div>`;
+  const block = (title, key, note) => `<div class="card"><h3 style="margin-top:0;">${title}</h3>${note ? `<p class="small muted">${note}</p>` : ''}<div class="grid3">${TIE_FIELDS[key].map(fld).join('')}</div><p class="small" id="tot-${key}"></p></div>`;
+  $('#view').innerHTML = header('Line-wise ties across the return', 'Enter each figure once from your books. The tool ties every line of the return to the others, to the activity table, the 20% test, the ultimate-donor list and your registered purposes and States. Every tie should show OK before you file. Amounts in ₹.') +
+    `<div id="tieres"></div>` +
+    block('1. Opening balances (1 April 2025)', 'open') +
+    block('2. Receipts by quarter', 'qtr', 'Foreign contribution received in the designated account, by the quarter it arrived.') +
+    block('3. Receipts by type of donor', 'dtype', 'The same receipts, split by who gave them. Must add up to the quarterly total.') +
+    block('4. Interest and other income', 'inc') +
+    block('5. Utilisation by head', 'util', 'Programme, administrative and capital. Must add up to the activity table total.') +
+    block('6. Closing balances (31 March 2026)', 'close') +
+    block('7. Other figures', 'misc') +
+    `<div class="card"><h3 style="margin-top:0;">8. Registered purposes and States / UTs</h3><p class="small muted">One per line, exactly as written in the activity table's purpose and State / UT columns (and as on your registration or FC-6F).</p><div class="grid2">
+      <div><label class="f" for="t-regP">Registered purposes</label><textarea id="t-regP" rows="6" data-tx="regPurposes">${esc(t.regPurposes || '')}</textarea></div>
+      <div><label class="f" for="t-regS">Registered States / UTs</label><textarea id="t-regS" rows="6" data-tx="regStates">${esc(t.regStates || '')}</textarea></div></div></div>`;
+  const draw = () => {
+    const y = ties();
+    Object.keys(TIE_FIELDS).forEach(k => { const s = tsum(TIE_FIELDS[k]); const el = $('#tot-' + k); if (el) el.innerHTML = s === null ? '' : '<b>Total: ' + inr(s) + '</b>'; });
+    const ok = y.R.filter(r => r.s === 'OK').length, chk = y.R.filter(r => r.s === 'Check').length;
+    $('#tieres').innerHTML = `<div class="card"><div class="kpis"><div class="kpi"><div class="v">${ok} / ${y.R.length}</div><div class="l">Ties showing OK</div></div><div class="kpi"><div class="v">${chk}</div><div class="l">Ties to check</div></div></div>
+    <div class="tablewrap"><table><thead><tr><th>Area</th><th>Tie</th><th class="num">Line</th><th class="num">Should agree with</th><th class="num">Difference</th><th>Status</th><th>Why it matters</th></tr></thead><tbody>
+    ${y.R.map(r => { const money = r.grp !== 'Registration'; const f = v => v === null || v === undefined ? '—' : money ? inr(v) : v; return `<tr><td>${esc(r.grp)}</td><td><b>${esc(r.label)}</b></td><td class="num">${f(r.a)}</td><td class="num">${r.b === null ? '—' : f(r.b)}</td><td class="num">${r.money ? '' : f(r.v)}</td><td>${st(r.s === 'OK' ? 'Green' : r.s === 'Check' ? 'Red' : '')} ${r.s === 'Pending' ? '<span class="small muted">Pending input</span>' : ''}</td><td class="small">${esc(r.why)}</td></tr>`; }).join('')}
+    </tbody></table></div></div>`;
+  };
+  document.querySelectorAll('[data-t]').forEach(i => { i.oninput = () => { T()[i.dataset.t] = i.value; Pack.save(); draw(); }; });
+  document.querySelectorAll('[data-tx]').forEach(i => { i.oninput = () => { T()[i.dataset.tx] = i.value; Pack.save(); draw(); }; });
+  draw();
+};
+
 /* ---------- Board summary ---------- */
 V.board = () => {
   const d = D(), x = m(), dl = daysLeft();
@@ -273,6 +349,7 @@ V.board = () => {
     ['Unexplained differences from donor reports', x.unexplained, x.unexplained ? 'Red' : 'Green', 'Rows where the activity table and the donor report differ with no explanation.'],
     ['Ultimate-donor requests outstanding', x.udOpen, x.udOpen === 0 ? 'Green' : dl > 30 ? 'Amber' : 'Red', 'Intermediaries that have not yet sent details.'],
     ['Key functionary changes intimated late', x.kfLate, x.kfLate ? 'Red' : 'Green', 'Changes not intimated within 45 days.'],
+    (() => { const y = ties(), c = y.R.filter(r => r.s === 'Check').length, p = y.R.filter(r => r.s === 'Pending').length; return ['Line-wise ties not agreeing', c + (p ? ` (${p} pending)` : ''), c ? 'Red' : p ? 'Amber' : 'Green', 'Every line of the return should tie to the others and to the audited FC accounts.']; })(),
     ['Review chain steps signed off (of 7)', x.signed, x.signed === 7 ? 'Green' : x.signed >= 4 ? 'Amber' : 'Red', 'Every step should sign off before filing.']
   ];
   const sts = rows.map(r => r[2]).filter(Boolean);
