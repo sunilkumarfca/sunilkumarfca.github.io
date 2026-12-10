@@ -210,12 +210,6 @@ const QFIX = {
          'Skills gaps are known but not formally assessed.':'Skills gaps are known, even if not yet formally assessed.',
          'Recruitment is opportunistic rather than strategic.':'Some recruitment fills known skills gaps, though not through a planned process.',
          'Skills gaps are identified and discussed.':'Skills gaps are identified and discussed (answer Yes even if no action has followed yet; acting on the gaps is tested at Level 4).'}},
-  Q28:{cover:'Covers: registrations and statutory filings under the laws your organisation is set up under, any rules on receiving foreign funds, labour and other laws. In India: FCRA and the Trusts, Societies or Companies Act. Tax-exemption registrations are in Q29; contracts, disputes and other legal risks are in Q33.'},
-  Q29:{cover:'Covers: tax-exemption registrations and donor tax-deduction approvals, their renewals, and the conditions that protect them (how income is applied, annual tax filings, donor receipts). In India: 12A/12AB, 80G and Form 10B/10BD. Other statutory filings are in Q28; disputes and wider legal risks are in Q33.'},
-  Q33:{cover:'Covers: legal risks beyond routine filings, such as contracts, litigation and disputes, intellectual property, data protection, and how external counsel is used. Statutory filings are in Q28; tax-exemption status is in Q29.'},
-  Q42:{cover:'Covers: how goods and services are bought: procurement policy, quotes or tenders, approval thresholds and documenting the purchase decision. Managing suppliers after the contract is signed is in Q43.'},
-  Q43:{cover:'Covers: suppliers after they are selected: contracts, performance reviews, and dependence on a few key vendors. The buying process itself (quotes, tenders, approvals) is in Q42.'},
-  Q45:{cover:'Example: a health programme uses treatment protocols, periodic clinical audits and patient feedback; an education programme uses classroom observation and learning assessments; a grant-maker checks the quality of grantee reports and site visits.'}
 };
 function applyFixes(){
   C.questions.forEach(q => { const f = QFIX[q.id]; if (!f) return;
@@ -380,8 +374,8 @@ async function boot(){
     history.replaceState(null, '', location.pathname);
   }
   if (!LIC || !LIC.k){ return showGate(); }
-  // Paid licences are re-checked weekly so refunds and expiry take effect.
-  if (LIC.mode==='licence' && LICENCE_URL && navigator.onLine && (!LIC.checked || Date.now()-LIC.checked > 7*864e5)){
+  // Paid licences are re-checked daily so refunds and expiry take effect.
+  if (LIC.mode==='licence' && LICENCE_URL && navigator.onLine && (!LIC.checked || Date.now()-LIC.checked > 864e5)){
     try{
       const r = await callLicence('/check', {key: LIC.key, device: deviceId()});
       if (!r.ok){ store.del(LIC_KEY); LIC = null; return showGate(r.message || 'Your licence could not be confirmed.'); }
