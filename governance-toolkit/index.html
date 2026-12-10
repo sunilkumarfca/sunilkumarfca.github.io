@@ -358,8 +358,8 @@ async function boot(){
     history.replaceState(null, '', location.pathname);
   }
   if (!LIC || !LIC.k){ return showGate(); }
-  // Paid licences are re-checked weekly so refunds and expiry take effect.
-  if (LIC.mode==='licence' && LICENCE_URL && navigator.onLine && (!LIC.checked || Date.now()-LIC.checked > 7*864e5)){
+  // Paid licences are re-checked daily so refunds and expiry take effect.
+  if (LIC.mode==='licence' && LICENCE_URL && navigator.onLine && (!LIC.checked || Date.now()-LIC.checked > 864e5)){
     try{
       const r = await callLicence('/check', {key: LIC.key, device: deviceId()});
       if (!r.ok){ store.del(LIC_KEY); LIC = null; return showGate(r.message || 'Your licence could not be confirmed.'); }
