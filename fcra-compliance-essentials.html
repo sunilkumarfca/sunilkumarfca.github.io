@@ -395,7 +395,7 @@ footer .disclaimer{margin:0; max-width:80ch;}
     <div class="fe-next">
       <div><h4>Deeper toolkits</h4><ul>
         <li><a href="/fcra-compliance-toolkit.html">FCRA Compliance Assessment Toolkit</a><small>180 questions, 1,800 criteria, FC-6F and donor registers</small></li>
-        <li><a href="/fcra-governance-assessment-toolkit.html">FCRA Board Oversight Toolkit</a><small>Board-level FCRA oversight</small></li>
+        <li><a href="/fcra-governance-assessment-toolkit.html">FCRA Compliance Oversight for Boards</a><small>Board-level FCRA oversight</small></li>
         <li><a href="/ngo-governance-assessment-tool.html">Institutional Governance Maturity Assessment</a><small>60 questions, 8 pillars, any country</small></li>
         <li><a href="/dpdp-compliance-ngos.html">DPDP Compliance Assessment Toolkit for NGOs</a><small>Donor, beneficiary and staff data</small></li>
         <li><a href="/toolkits.html">All toolkits</a></li></ul></div>
@@ -544,12 +544,12 @@ function nextStep(){
   if(!g.length){
     o={k:'fcra-governance',h:'Your essentials are in place. The next question is Board oversight.',
       why:'None of the checks you answered shows a gap. What a funder or inspector tests next is whether your Board can show it oversees FCRA: approvals, controls and evidence in the minutes.',
-      name:'FCRA Board Oversight Toolkit',price:'$99',page:'/fcra-governance-assessment-toolkit.html',sample:'/fcra-governance-sample-report.pdf',
+      name:'FCRA Compliance Oversight for Boards',price:'$99',page:'/fcra-governance-assessment-toolkit.html',sample:'/fcra-governance-sample-report.pdf',
       who:'For Board members, CEOs and CFOs of FCRA-registered organisations who need to show, not just say, that the Board oversees foreign contribution.'};
   } else if(gov>0 && gov/8>=comp/42){
     o={k:'fcra-governance',h:'Your gaps are mostly in oversight.',
-      why:'Your result shows '+gc(g.length)+', most in '+top.join(' and ')+'. These 50 checks only touch Board oversight. The FCRA Board Oversight Toolkit tests it properly: 6 pillars, 40 questions and 411 evidence criteria, with a Board report.',
-      name:'FCRA Board Oversight Toolkit',price:'$99',page:'/fcra-governance-assessment-toolkit.html',sample:'/fcra-governance-sample-report.pdf',
+      why:'Your result shows '+gc(g.length)+', most in '+top.join(' and ')+'. These 50 checks only touch Board oversight. The FCRA Compliance Oversight for Boards tests it properly: 6 pillars, 40 questions and 411 evidence criteria, with a Board report.',
+      name:'FCRA Compliance Oversight for Boards',price:'$99',page:'/fcra-governance-assessment-toolkit.html',sample:'/fcra-governance-sample-report.pdf',
       who:'For Board members, CEOs and CFOs of FCRA-registered organisations who need to show, not just say, that the Board oversees foreign contribution.'};
   } else {
     o={k:'fcra-compliance',h:'Close the gaps this check found, with evidence behind each one.',
@@ -559,7 +559,7 @@ function nextStep(){
   }
   var h='<p class="ns-k">Your next step</p><h3>'+o.h+'</h3><p>'+o.why+'</p><p class="ns-for">'+o.who+'</p>'+
     '<div class="ns-row"><a class="btn primary" href="'+o.page+'">See the '+o.name+'<small>'+o.price+'</small></a><a href="'+o.sample+'">See a sample report first (free PDF)</a></div>';
-  if(comp>0&&gov>0)h+='<p class="ns-alt">Gaps in both compliance and oversight? The <a href="/toolkits.html#bundle">FCRA and Data Protection Compliance Bundle</a> has the Compliance Toolkit, the Board Oversight Toolkit and the DPDP Toolkit for $399.</p>';
+  if(comp>0&&gov>0)h+='<p class="ns-alt">Gaps in both compliance and oversight? The <a href="/toolkits.html#bundle">FCRA and Data Protection Compliance Bundle</a> has the Compliance Toolkit, FCRA Compliance Oversight for Boards and the DPDP Toolkit for $399.</p>';
   h+='<p class="ns-alt" style="margin-top:14px; border-top:1px solid var(--line); padding-top:12px;"><b>Free for the first 5 organisations:</b> write two or three lines to <a href="mailto:sunil@sunilkumarfca.com?subject=Feedback%20on%20the%20free%20FCRA%20check" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'proof_offer_click\',{check:\'fcra-check\'})">sunil@sunilkumarfca.com</a> on what this check showed you and whether it helped. The first five get the full '+o.name+' free, in return for a short quote. Quotes are shown by role only (for example, &ldquo;Finance head, NGO in India&rdquo;), never with your name or organisation unless you say so.</p>';
   box.innerHTML=h; box.hidden=false;
   track('next_step_shown',{check:'fcra-essentials',offer:o.k,gaps:g.length});

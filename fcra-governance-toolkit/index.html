@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FCRA Board Oversight Toolkit</title>
+<title>FCRA Compliance Oversight for Boards</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231C2530%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2230%22%20fill%3D%22%23FAF8F4%22%20text-anchor%3D%22middle%22%3EG%3C/text%3E%3C/svg%3E">
@@ -84,6 +84,19 @@ label.f{display:block;font-size:14px;color:var(--slate);margin:10px 0 4px;}
 .warnbox{background:#FBF1DE;border:1px solid #E5CF9F;color:#6B4A0C;border-radius:8px;padding:8px 10px;font-size:14px;margin-top:8px;}
 .note{margin-top:10px;}
 .qcover{margin:-6px 0 12px;font-size:14px;color:var(--slate);border-left:3px solid var(--brass);padding:2px 0 2px 10px;}
+.purpose{font-size:17px;border-left:4px solid var(--brass);padding:4px 0 4px 12px;margin:0 0 14px;}
+.qinfo{display:inline-block;margin-left:6px;vertical-align:middle;}
+.qinfo summary,.lvi{cursor:pointer;list-style:none;display:inline-block;width:1.35em;height:1.35em;line-height:1.35em;text-align:center;border:1px solid var(--brass);border-radius:50%;font-style:italic;font-family:Georgia,serif;font-size:12px;font-weight:normal;color:var(--brass);}
+.qinfo summary::-webkit-details-marker{display:none;}
+.qinfo[open]{display:block;margin:6px 0 10px;}
+.qinfo p{margin:6px 0 0;font-size:14px;color:var(--slate);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 10px;}
+.lvi{margin-left:6px;}
+.lvhint{font-size:13.5px;color:var(--slate);margin:6px 0 0;min-height:0;}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 4px;}
+.roles button{text-align:left;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper);cursor:pointer;font:inherit;}
+.roles button[aria-pressed="true"]{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass) inset;}
+.roles small{display:block;color:var(--slate);margin-top:3px;}
+.qfilter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-size:14px;}
 .crit .ev{grid-column:1 / -1;font-size:13.5px;padding:4px 8px;}
 table.lvdef td:first-child{white-space:nowrap;font-weight:600;}
 /* results */
@@ -127,7 +140,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:13px;color
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand">FCRA Board Oversight Toolkit <span class="muted" style="font-size:15px;">Professional Edition</span></div>
+    <div class="brand">FCRA Compliance Oversight for Boards <span class="muted" style="font-size:15px;">Professional Edition</span></div>
     <nav class="tabs hidden" id="tabs" aria-label="Sections">
       <button data-tab="start">Start</button>
       <button data-tab="assess">Assess</button>
@@ -146,7 +159,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:13px;color
 
 <footer>
   <div class="wrap">
-    Professional Edition, version 1.0 (web), November 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
+    Professional Edition, version 1.1 (web), December 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
     A management self-assessment tool. It is not legal, regulatory, tax or other professional advice, does not certify compliance with the Foreign Contribution (Regulation) Act, 2010 or any other law, and creates no advisory relationship. Your answers stay in this browser and are not sent to anyone.
   </div>
 </footer>
@@ -177,6 +190,13 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const fmt = v => (typeof v === 'number' && isFinite(v)) ? v.toFixed(2) : '—';
 const b64d = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
 const LEVELS = ['Starting','Developing','Established','Advanced','Leading'];
+const PURPOSE = 'For Boards, funders and auditors: in about an hour, see how well an organisation\u2019s Board oversees FCRA compliance, and get a Board-ready report and action plan to keep its registration safe.';
+const ROLES = {
+  board:{label:'Board member, trustee or CEO', sub:'Checking our own organisation', intro:'Answer for your own organisation as it is today. If you are between two levels, choose the lower one.', report:'Board executive summary', core:false},
+  funder:{label:'Donor, funder or CSR team', sub:'Due diligence on a grantee or partner', intro:'Answer for the organisation you are reviewing. Where you are not sure, ask them for the document and note it under \u201cAdd notes and documents\u201d. Core questions are shown first; you can show all.', report:'Funder due diligence summary', core:true},
+  ca:{label:'CA, auditor or reviewer', sub:'Independent review for a client', intro:'Answer from the evidence you have seen. Use \u201cAnswer the detailed criteria\u201d and record the document behind each answer. Core questions are shown first; you can show all.', report:'Independent review summary', core:true}
+};
+function role(){ return ROLES[D.role] || ROLES.board; }
 const LEVEL_DEFS = [
   ['1.0–1.49','Practices are missing or weak, with serious gaps that expose the organisation to risk.'],
   ['1.5–2.49','Some practices exist, but they are informal and mostly used after a problem arises.'],
@@ -427,7 +447,13 @@ function vStart(){
   const n = answeredCount();
   $('#view').innerHTML = renewBanner() + `
   <div class="card">
+    <p class="purpose">${PURPOSE}</p>
     <h1>Welcome</h1>
+    <h3 style="margin-bottom:4px;">I am using this as a</h3>
+    <div class="roles" role="group" aria-label="Who is answering">
+      ${Object.entries(ROLES).map(([k,r]) => `<button data-role="${k}" aria-pressed="${(D.role||'board')===k}"><b>${r.label}</b><small>${r.sub}</small></button>`).join('')}
+    </div>
+    <p class="muted small" id="roleintro">${role().intro}</p>
     <p>This assessment covers <b>${TOTAL()} questions</b> across <b>${C.pillars.length} governance pillars</b>. For each question, pick the level that best describes your organisation today. That takes about an hour. When you want evidence for the Board, open the detailed criteria for any question and answer Yes or No instead.</p>
     <p>The Board report opens with four questions every Board should be able to answer: are we complying with the law, are funds used for their intended purposes and as donors directed, is the Board exercising meaningful oversight, and what must we do now about the most significant risks.</p>
     <p class="muted small">Questions marked <span class="pill core">Core</span> matter most; start there if time is short. <span class="pill">Deep-dive</span> questions add depth. Both count equally in the score.</p>
@@ -459,6 +485,9 @@ function vStart(){
   $('#org').oninput = e => { D.org = e.target.value; save(); };
   $('#period').oninput = e => { D.period = e.target.value; save(); };
   $('#startgo').onclick = () => go('assess');
+  document.querySelectorAll('.roles button').forEach(b => b.onclick = () => { D.role = b.dataset.role; D.coreOnly = role().core; save();
+    document.querySelectorAll('.roles button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.role===D.role)));
+    $('#roleintro').textContent = role().intro; });
 }
 
 function vAssess(){
@@ -477,15 +506,20 @@ function vAssess(){
 }
 function renderPillar(){
   const p = C.pillars[curPillar-1];
-  const qs = C.questions.filter(q => q.p===curPillar);
+  const all = C.questions.filter(q => q.p===curPillar);
+  const coreOnly = D.coreOnly===undefined ? role().core : D.coreOnly;
+  const qs = coreOnly ? all.filter(q => q.tier==='Core') : all;
   $('#qs').innerHTML = `<h2>${p.n}. ${esc(p.name)} <span class="muted small">(weight ${Math.round(p.w*100)}%)</span></h2>
-  <p class="muted small">Pick the level whose statements best describe your organisation today. Level 1 lists the warning signs of a weak position. If you are between two levels, choose the lower one.</p>
+  <p class="muted small">${role().intro} Level 1 lists the warning signs of a weak position. Tap <span class="lvi" aria-hidden="true">i</span> for what a level means or why a question matters for FCRA.</p>
+  <div class="qfilter"><span class="muted">Show:</span><button class="linkbtn" id="fall" aria-pressed="${!coreOnly}">${coreOnly?'':'<b>'}All ${all.length} questions${coreOnly?'':'</b>'}</button><span class="muted">·</span><button class="linkbtn" id="fcore" aria-pressed="${coreOnly}">${coreOnly?'<b>':''}Core only (${all.filter(q=>q.tier==='Core').length})${coreOnly?'</b>':''}</button></div>
   ${qs.map(qHtml).join('')}
   <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;">
     ${curPillar>1?`<button class="btn secondary" id="prevp">← Previous pillar</button>`:'<span></span>'}
     ${curPillar<C.pillars.length?`<button class="btn" id="nextp">Next pillar →</button>`:`<button class="btn" id="tores">See your results →</button>`}
   </div>`;
   qs.forEach(bindQ);
+  $('#fall').onclick = () => { D.coreOnly = false; save(); renderPillar(); };
+  $('#fcore').onclick = () => { D.coreOnly = true; save(); renderPillar(); };
   if ($('#prevp')) $('#prevp').onclick = () => { curPillar--; vAssess(); };
   if ($('#nextp')) $('#nextp').onclick = () => { curPillar++; vAssess(); };
   if ($('#tores')) $('#tores').onclick = () => go('results');
@@ -493,18 +527,22 @@ function renderPillar(){
 function qHtml(q){
   const a = D.answers[q.id] || {};
   return `<div class="q" id="q-${q.id}">
-    <div class="qhead"><span class="qid">${q.id}</span><span class="qname">${esc(q.name)}</span><span class="pill ${q.tier==='Core'?'core':''}">${q.tier==='Core'?'Core':'Deep-dive'}</span>${q.isNew?'<span class="pill">New in v1.2</span>':''}</div>
+    <div class="qhead"><span class="qid">${q.id}</span><span class="qname">${esc(q.name)}</span>${q.risk?`<details class="qinfo"><summary aria-label="Why this matters for FCRA">i</summary><p><b>Why this matters for FCRA:</b> ${esc(q.risk)}</p></details>`:''}<span class="pill ${q.tier==='Core'?'core':''}">${q.tier==='Core'?'Core':'Deep-dive'}</span>${q.isNew?'<span class="pill">New in v1.2</span>':''}</div>
     <div class="qtext">${esc(q.text)}</div>
     ${q.cover ? `<div class="qcover">${esc(q.cover)}</div>` : ''}
     <div class="levels" role="group" aria-label="Quick score for ${esc(q.name)}">
-      ${[1,2,3,4,5].map(l => `<button class="lv" data-l="${l}" aria-pressed="${a.quick===l}"><b>${l} · ${LEVELS[l-1]}</b><ul>${q.c[l-1].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></button>`).join('')}
+      ${[1,2,3,4,5].map(l => `<button class="lv" data-l="${l}" aria-pressed="${a.quick===l}"><b>${l} · ${LEVELS[l-1]}<span class="lvi" role="button" tabindex="0" title="${esc(LEVEL_DEFS[l-1][1])}" aria-label="What ${LEVELS[l-1]} means" data-i="${l}">i</span></b><ul>${q.c[l-1].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></button>`).join('')}
     </div>
+    <p class="lvhint" aria-live="polite"></p>
     <div class="qfoot"></div>
     <div class="crit hidden"></div>
   </div>`;
 }
 function bindQ(q){
   const el = $('#q-'+q.id);
+  el.querySelectorAll('.lvi').forEach(i => { const show = e => { e.stopPropagation(); e.preventDefault(); const l = +i.dataset.i;
+    el.querySelector('.lvhint').innerHTML = `<b>${l} · ${LEVELS[l-1]}:</b> ${esc(LEVEL_DEFS[l-1][1])}`; };
+    i.onclick = show; i.onkeydown = e => { if (e.key==='Enter'||e.key===' ') show(e); }; });
   el.querySelectorAll('.lv').forEach(b => b.onclick = () => {
     const l = +b.dataset.l; const a = ans(q.id); a.quick = (a.quick===l) ? null : l; save();
     el.querySelectorAll('.lv').forEach(x => x.setAttribute('aria-pressed', String(a.quick===+x.dataset.l)));
@@ -625,7 +663,7 @@ function vReport(){
   $('#view').innerHTML = `
   <div class="noprint" style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;"><button class="btn" onclick="window.print()">Print or save as PDF</button><span class="muted small" style="align-self:center;">Use your browser's "Save as PDF" to keep a copy.</span></div>
   <div class="card report">
-    <div class="meta"><span><b>${esc(D.org || 'Organisation name')}</b>${D.period?' · '+esc(D.period):''}</span><span>Board executive summary · ${date}</span></div>
+    <div class="meta"><span><b>${esc(D.org || 'Organisation name')}</b>${D.period?' · '+esc(D.period):''}</span><span>${role().report} · ${date}</span></div>
     ${boardQuestionsHtml()}
     <h2>Governance maturity: ${fmt(ov)} / 5.00</h2>
     <p><b>${esc(levelOf(ov))}</b> · ${esc(riskOf(ov))}. Peer average ${C.bmOverall.avg.toFixed(2)}. ${answeredCount()} of ${TOTAL()} questions assessed.</p>
@@ -643,7 +681,7 @@ function vReport(){
     ${top.length ? `<h2>Further priorities below the 4.0 floor</h2>
     <table><thead><tr><th>Question</th><th class="num">Score</th><th>Governance risk</th></tr></thead>
     <tbody>${top.map(q => `<tr><td><b>${q.id}</b> ${esc(q.name)}</td><td class="num">${fmt(finalScore(q))}</td><td>${esc(riskText(q))}</td></tr>`).join('')}</tbody></table>` : ''}
-    <p class="disclaimer" style="margin-top:18px;">Peer benchmark: anonymised governance assessments of ${BENCH_BAND} NGOs and non-profits, mostly in India, mapped to this toolkit, updated ${BENCH_DATE}; a guide for comparison, not a statistically representative survey. This report was produced with the FCRA Board Oversight Toolkit, a management self-assessment tool. It does not certify compliance with the Foreign Contribution (Regulation) Act, 2010. It reflects only the responses entered, is not legal, regulatory or other professional advice, and does not certify compliance or governance standing.</p>
+    <p class="disclaimer" style="margin-top:18px;">Peer benchmark: anonymised governance assessments of ${BENCH_BAND} NGOs and non-profits, mostly in India, mapped to this toolkit, updated ${BENCH_DATE}; a guide for comparison, not a statistically representative survey. This report was produced with the FCRA Compliance Oversight for Boards, a management self-assessment tool. It does not certify compliance with the Foreign Contribution (Regulation) Act, 2010. It reflects only the responses entered, is not legal, regulatory or other professional advice, and does not certify compliance or governance standing.</p>
     <div class="watermark">${esc(licenceLine())}</div>
   </div>`;
 }
