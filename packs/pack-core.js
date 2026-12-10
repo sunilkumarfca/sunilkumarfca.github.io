@@ -46,7 +46,7 @@ async function boot(){
   const m = location.hash.match(/access=([A-Za-z0-9_\-]+)/);
   if (m){ LIC = {mode:'reviewer', k:m[1], licensee:'Reviewer access', ref:'Reviewer', exp:null}; history.replaceState(null, '', location.pathname); }
   if (!LIC || !LIC.k) return showGate();
-  if (LIC.mode === 'licence' && navigator.onLine && (!LIC.checked || Date.now() - LIC.checked > 7*864e5)){
+  if (LIC.mode === 'licence' && navigator.onLine && (!LIC.checked || Date.now() - LIC.checked > 864e5)){
     try{
       const r = await callLicence('/check', {key: LIC.key, device: deviceId()});
       if (!r.ok){ store.del(P.licKey); LIC = null; return showGate(r.message || 'Your licence could not be confirmed.'); }
