@@ -841,6 +841,7 @@ footer .disclaimer{margin:0; max-width:80ch;}
  ]
 }
 </script>
+<link rel="stylesheet" href="/site-search.css">
 </head>
 <body>
 
@@ -857,6 +858,11 @@ footer .disclaimer{margin:0; max-width:80ch;}
       <a href="/notes.html">Knowledge</a>
       <a href="/about.html">About</a>
     </nav>
+    <form class="site-search" action="/search.html" method="get" role="search">
+      <label for="site-search-q" class="ss-hidden">Search this site</label>
+      <input id="site-search-q" type="search" name="q" placeholder="Search this site" autocomplete="off" enterkeyhint="search">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    </form>
   </div>
 </header>
 
