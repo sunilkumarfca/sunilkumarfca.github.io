@@ -362,7 +362,11 @@ async function callLicence(path, body){
   const r = await fetch(LICENCE_URL.replace(/\/$/,'') + path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign({tool: TOOL}, body))});
   return r.json();
 }
+let PAID = null; // Razorpay payment ID passed back after a rupee payment
 async function boot(){
+  const pk = location.hash.match(/key=(pay_[A-Za-z0-9]+)/);
+  if (pk){ PAID = pk[1]; history.replaceState(null, '', location.pathname); }
+  if (PAID && (!LIC || LIC.key !== PAID)){ showGate(); $('#lk').value = PAID; return activate(); }
   // Reviewer access link: #access=<key>
   const m = location.hash.match(/access=([A-Za-z0-9_\-]+)/);
   if (m){
@@ -390,17 +394,19 @@ function showGate(msg){
   $('#view').innerHTML = `
   <div class="gate card">
     <h1>Open your toolkit</h1>
-    <p class="muted">Enter the licence key from your Gumroad receipt. One licence covers one organisation for 12 months, including updates, on up to 3 devices.</p>
+    <p class="muted">Enter the licence key from your Gumroad receipt, or your Razorpay payment ID (it starts with pay_) if you paid in rupees. One licence covers one organisation for 12 months, including updates, on up to 3 devices.</p>
     <label class="f" for="lk">Licence key</label>
     <input type="text" id="lk" autocomplete="off" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
     <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
       <button class="btn" id="lkgo">Open the toolkit</button>
       <a class="btn secondary" href="${BUY_URL}">Buy a licence</a>
+      <a class="btn secondary" href="#" hidden style="display:none" data-inr-tool="${TOOL}" data-inr-open="${'/fcra-compliance-app/'}" data-inr-label="Pay {p} in rupees (UPI, cards)">Pay in rupees</a>
     </div>
     <div class="err" id="lkerr">${esc(msg||'')}</div>
-    <p class="small muted" style="margin-top:18px;">Lost your key? It is in your Gumroad purchase email and in your Gumroad library. Questions: <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a></p>
+    <p class="small muted" style="margin-top:18px;">Lost your key? It is in your Gumroad purchase email and in your Gumroad library. Paid in rupees? Your key is the payment ID in the email from Razorpay. Questions: <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a></p>
   </div>`;
   $('#lkgo').onclick = activate;
+  if (window.PayINR) PayINR.wire(); else { const sc = document.createElement('script'); sc.src = '/assets/pay-inr.js'; document.head.appendChild(sc); }
   $('#lk').onkeydown = e => { if (e.key==='Enter') activate(); };
 }
 async function activate(){
@@ -412,7 +418,7 @@ async function activate(){
     const r = await callLicence('/activate', {key, device: deviceId()});
     if (!r.ok){ err.textContent = r.message || 'This key could not be confirmed.'; $('#lkgo').disabled = false; return; }
     LIC = {mode:'licence', key, k:r.k, exp:r.exp, licensee:r.licensee, ref:r.ref, checked:Date.now()};
-    store.set(LIC_KEY, LIC); boot();
+    store.set(LIC_KEY, LIC); if (/^pay_/.test(key)) paidNote(key); boot();
   }catch(e){ err.textContent = 'Could not reach the licence check. Please check your connection and try again.'; $('#lkgo').disabled = false; }
 }
 
@@ -426,6 +432,13 @@ function go(tab){
 }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
 
+function paidNote(id){
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c2330;color:#fff;padding:14px 18px;border-radius:8px;z-index:9999;max-width:92%;font:15px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)';
+  d.innerHTML = 'Payment received, thank you. Your licence key is your payment ID <b>' + esc(id) + '</b>. Please keep it; it is also in the email from Razorpay. <button style="margin-left:10px;padding:3px 10px;border-radius:5px;border:0;cursor:pointer">OK</button>';
+  d.querySelector('button').onclick = () => d.remove();
+  document.body.appendChild(d);
+}
 function licenceLine(){
   if (!LIC) return '';
   if (LIC.mode==='reviewer') return 'Reviewer access';
