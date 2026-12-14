@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Governance Board Report</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231C2530%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2226%22%20fill%3D%22%23FAF8F4%22%20text-anchor%3D%22middle%22%3EBR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/packs/pack.css">
+<style>
+.bars{margin:10px 0 4px;}
+.bar{display:grid;grid-template-columns:minmax(150px,280px) 1fr 52px;gap:10px;align-items:center;margin:6px 0;font-size:14px;}
+.bar .t{background:#ECE7DC;height:14px;border-radius:7px;overflow:hidden;}
+.bar .t span{display:block;height:100%;border-radius:7px;}
+.bar .t span.g{background:#6E9F63;} .bar .t span.a{background:#D9A440;} .bar .t span.r{background:#B9573F;}
+.bar.na{color:#8A8F98;} .bar b{text-align:right;}
+.big{font-family:Newsreader,Georgia,serif;font-size:44px;line-height:1;}
+.prio{border-top:1px solid #D9D3C7;padding:12px 0;}
+.prio h3{margin:0 0 4px;}
+.prio ul{margin:6px 0 0 18px;padding:0;}
+.minute p{margin:6px 0;}
+td input[data-own]{min-width:230px;}
+@media print{table.edit input{border:0;background:none;padding:0;} .report{box-shadow:none;border:0;} .prio{break-inside:avoid;} .pg{break-before:page;}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Governance Board Report</div>
+    <nav class="tabs hidden" id="tabs" aria-label="Sections">
+      <button data-tab="start">Start</button>
+      <button data-tab="report">Board report</button>
+      <button data-tab="data">Your data</button>
+    </nav>
+  </div>
+</header>
+<main><div class="wrap" id="view"><p class="muted">Loading…</p></div></main>
+<footer>
+  <div class="wrap">
+    Version 1.0 (web), December 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
+    A self-assessment report for education and internal use. It is not an audit, a certification or professional advice. Your answers and entries stay in this browser and are not sent to anyone.
+  </div>
+</footer>
+<script>
+window.PACK = {
+  tool: 'gbr', slug: 'governance-board-report', short: 'Governance Board Report',
+  buyUrl: 'https://sunilfca.gumroad.com/l/governance-board-report',
+  licKey: 'gbr-licence', dataKey: 'gbr-data-v1',
+  blank: () => ({org:'', by:'', meet:'', country:'', owners:{}, dates:{}}),
+  firstTab: D => D.org ? 'report' : 'start',
+  views: {}
+};
+</script>
+<script src="/packs/pack-core.js"></script>
+<script>
+(function(){
+const {$, esc, fmtDate, today} = Pack;
+const V = PACK.views;
+const D = () => Pack.D, C = () => Pack.C;
+const LVN = ['Level 1 – Starting','Level 2 – Developing','Level 3 – Established','Level 4 – Advanced','Level 5 – Leading'];
+const INT = [[4.5,4,'Your answers point to strong, embedded and evidenced practice. The value now is in keeping it current as rules and people change, and in testing the areas this check does not cover.'],
+  [3.5,3,'Practices appear embedded and largely monitored. Focus on the red and amber areas, and make sure you could show the evidence to a funder, auditor or regulator at short notice.'],
+  [2.5,2,'The basics appear to be in place but are not yet consistently evidenced or monitored. The gap between "we do it" and "we can prove it" is usually where the risk sits.'],
+  [1.5,1,'Practices exist in places but depend on individuals and are applied when problems arise. Gaps at this level tend to surface in an audit, an inspection or a funder review.'],
+  [0,0,'Core practices appear largely missing in the areas tested. This calls for prompt Board attention, starting with the priority areas below.']];
+const lvl = s => INT.find(x => s >= x[0]);
+const rag = s => s < 2.5 ? 'r' : s < 3.5 ? 'a' : 'g';
+const RAGW = {r:'Red', a:'Amber', g:'Green'};
+const QA_PAGE = '/governance-quick-assessment.html';
+
+function answers(){ try{ return JSON.parse(localStorage.getItem(C().qaKey) || '{}'); }catch(e){ return {}; } }
+function addDays(n){ const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); }
+function days(t){ return /3-6/.test(t) ? 90 : /0-90/.test(t) ? 90 : 60; }
+
+/* Same scoring as the free Quick Assessment, from the answers it saved in this browser. */
+function score(){
+  const B = C().bank, A = answers(), per = B.map(() => ({y:[0,0,0,0,0], n:[0,0,0,0,0]}));
+  let count = 0;
+  Object.keys(A).forEach(name => { const m = name.match(/^c(\d+)_(\d)_\d+$/); if (!m) return; const q = +m[1], l = +m[2];
+    if (!per[q]) return; if (A[name] === 'y') { per[q].y[l]++; count++; } else if (A[name] === 'n') { per[q].n[l]++; count++; } else if (A[name] === 'na') count++; });
+  const res = B.map((q, qi) => { const {y, n} = per[qi]; let sum = 0, cnt = 0;
+    for (let l = 0; l < 5; l++){ const a = y[l] + n[l]; if (!a) continue; cnt++; sum += (l === 0 ? n[l] : y[l]) / a; }
+    if (!cnt) return null; let s = 1 + 4 * sum / cnt; if (y[0] > 0) s = Math.min(s, 3.49); s = Math.round(s * 100) / 100;
+    const gaps = []; for (let l = 0; l < 5; l++){ if (l === 0 && y[0]) gaps.push('Weakness confirmed: ' + q.crit[0]); else if (l > 0 && n[l]) gaps.push('Not yet in place: ' + q.crit[l]); }
+    return {q, qi, s, gaps}; });
+  const P = {}; res.forEach(r => { if (r) (P[r.q.pillar] = P[r.q.pillar] || []).push(r.s); });
+  let ws = 0, wt = 0; const pillars = Object.keys(C().weights).map(p => { const w = C().weights[p];
+    if (!P[p]) return {p, w, s:null}; const s = P[p].reduce((a, b) => a + b, 0) / P[p].length; ws += s * w; wt += w; return {p, w, s}; });
+  return {count, res, pillars, nq: res.filter(Boolean).length, overall: wt ? ws / wt : null};
+}
+
+/* ---------- Start ---------- */
+V.start = () => {
+  const d = D(), x = score();
+  const found = x.nq > 0;
+  $('#view').innerHTML = `
+  <div class="card">
+    <h1>Turn your Quick Assessment into a Board report</h1>
+    <p class="muted">This report reads the answers you gave in the free Governance Quick Assessment <b>on this browser</b>. Nothing is sent anywhere.</p>
+    <p>${found ? `<span class="st Green">Answers found</span> ${x.nq} of ${C().bank.length} questions answered.` + (x.nq < C().bank.length ? ' You can <a href="' + QA_PAGE + '">answer the rest</a> first for a complete picture; the report updates itself.' : '')
+      : `<span class="st Amber">No answers found on this browser</span> Please <a href="${QA_PAGE}">take the free Quick Assessment</a> first (about 15 minutes), on this same browser, then come back here.`}</p>
+    <div class="grid3">
+      <div><label class="f" for="org">Organisation name (shown on the report)</label><input type="text" id="org" value="${esc(d.org)}"></div>
+      <div><label class="f" for="by">Prepared by (name and role)</label><input type="text" id="by" value="${esc(d.by)}"></div>
+      <div><label class="f" for="meet">Board meeting date</label><input type="date" id="meet" value="${esc(d.meet)}"></div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn" id="go" ${found ? '' : 'disabled'}>See the Board report</button>
+      <a class="btn secondary" href="${QA_PAGE}">Open the Quick Assessment</a>
+    </div>
+  </div>
+  <div class="card small">
+    <h3>What the report gives you</h3>
+    <ol>
+      <li>Your overall score and maturity level, with what it means in plain words.</li>
+      <li>A red, amber or green bar for each of the 8 governance pillars.</li>
+      <li>Your five priority areas, the specific gaps behind each, and two practical steps for each.</li>
+      <li>A 90-day action plan with a suggested owner and date for each step. You can change both.</li>
+      <li>Questions for the Board and draft wording for the Board minute.</li>
+    </ol>
+    <p class="muted">Print it or save it as a PDF from the Board report tab. To change answers, go back to the Quick Assessment on this browser; the report follows.</p>
+  </div>`;
+  [['org','org'],['by','by'],['meet','meet']].forEach(([id, k]) => { const h = e => { d[k] = e.target.value; Pack.save(); }; $('#'+id).oninput = h; $('#'+id).onchange = h; });
+  $('#go').onclick = () => Pack.go('report');
+};
+
+/* ---------- Report ---------- */
+V.report = () => {
+  const d = D(), x = score();
+  if (!x.nq || x.overall === null){ V.start(); return; }
+  const L = lvl(x.overall), A = C().actions;
+  const prio = x.res.filter(Boolean).sort((a, b) => a.s - b.s).slice(0, 5);
+  const plan = [];
+  prio.forEach(r => { const a = A[r.q.id]; const steps = r.s < 3 ? a.first : a.next; const n = days(r.q.time);
+    steps.forEach((t, i) => { const key = r.q.id + '-' + i; plan.push({key, area: r.q.title, step: t,
+      owner: d.owners[key] ?? a.owner, date: d.dates[key] || addDays(i === 0 ? Math.min(30, n) : n)}); }); });
+  const weak = x.pillars.filter(p => p.s !== null && p.s < 3.5).sort((a, b) => a.s - b.s).map(p => p.p);
+  const fill = s => s.replace('[date]', fmtDate(today())).replace('[name, role]', d.by || '[name, role]').replace('[score]', x.overall.toFixed(2))
+    .replace('[level]', LVN[L[1]]).replace('[areas]', (weak.length ? weak : prio.slice(0, 3).map(r => r.q.title)).join('; '));
+  $('#view').innerHTML = `
+  <div class="noprint" style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;"><button class="btn" onclick="window.print()">Print or save as PDF</button><button class="btn secondary" id="cp">Copy the draft minute</button><span class="small muted" id="cmsg" style="align-self:center;"></span></div>
+  <div class="card report">
+    <div class="meta"><span><b>${esc(d.org || '[organisation name]')}</b> · Governance Quick Assessment</span><span>Prepared ${fmtDate(today())}${d.meet ? ' · for the Board meeting of ' + fmtDate(d.meet) : ''}</span></div>
+    <h1>Governance self-assessment: report to the Board</h1>
+    ${d.by ? `<p class="small muted">Prepared by ${esc(d.by)}</p>` : ''}
+    <div class="kpis">
+      <div class="kpi"><div class="v">${x.overall.toFixed(2)}</div><div class="l">Overall score out of 5</div></div>
+      <div class="kpi"><div class="v" style="font-size:22px;">${LVN[L[1]]}</div><div class="l">Maturity level</div></div>
+      <div class="kpi"><div class="v">${x.nq}/${C().bank.length}</div><div class="l">Questions answered</div></div>
+    </div>
+    <p>${esc(L[2])}</p>
+    ${x.nq < C().bank.length ? `<p class="small muted">Based on ${x.nq} of ${C().bank.length} questions. Pillars not assessed are shown with a dash and left out of the overall score.</p>` : ''}
+    <h2 style="margin-top:22px;">Scores by pillar</h2>
+    <div class="bars">${x.pillars.map(p => p.s === null ? `<div class="bar na"><span>${esc(p.p)} <small>(${Math.round(p.w*100)}%)</small></span><div class="t"></div><b>—</b></div>`
+      : `<div class="bar"><span>${esc(p.p)} <small>(${Math.round(p.w*100)}%)</small></span><div class="t"><span class="${rag(p.s)}" style="width:${Math.round(p.s/5*100)}%"></span></div><b>${p.s.toFixed(2)}</b></div>`).join('')}</div>
+    <p class="small muted">Green 3.5 and above · Amber 2.5 to 3.49 · Red below 2.5. Percentages are each pillar's weight in the overall score.</p>
+
+    <h2 class="pg" style="margin-top:22px;">Five priority areas</h2>
+    ${prio.map((r, i) => { const a = A[r.q.id]; const steps = r.s < 3 ? a.first : a.next; const nl = Math.min(4, lvl(r.s)[1] + 1); return `
+    <div class="prio">
+      <h3>${i + 1}. ${esc(r.q.title)} <span class="st ${RAGW[rag(r.s)]}">${r.s.toFixed(2)} · ${LVN[lvl(r.s)[1]]}</span></h3>
+      <p class="small muted">${esc(r.q.pillar)} · Suggested timeline ${esc(r.q.time)} · Suggested owner: ${esc(a.owner)}</p>
+      ${r.gaps.length ? `<p class="small"><b>What your answers showed</b></p><ul class="small">${r.gaps.slice(0, 3).map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
+      <p class="small"><b>What the next level looks like:</b> ${esc(r.q.crit[nl])}</p>
+      <p class="small"><b>Practical steps</b></p><ul class="small">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+    </div>`; }).join('')}
+
+    <h2 class="pg" style="margin-top:22px;">90-day action plan</h2>
+    <p class="small muted noprint">Owners and dates are suggestions. Change them here before you print; your changes are kept on this browser.</p>
+    <div class="tablewrap"><table class="edit"><thead><tr><th>Area</th><th>Step</th><th>Owner</th><th>Target date</th></tr></thead><tbody>
+      ${plan.map(p => `<tr><td class="small"><b>${esc(p.area)}</b></td><td class="small">${esc(p.step)}</td>
+        <td><input type="text" data-own="${p.key}" value="${esc(p.owner)}" aria-label="Owner"></td>
+        <td><input type="date" data-date="${p.key}" value="${esc(p.date)}" aria-label="Target date"></td></tr>`).join('')}
+    </tbody></table></div>
+
+    <h2 style="margin-top:22px;">Questions for the Board</h2>
+    <ul>${C().boardQs.map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+
+    <h2 style="margin-top:22px;">Draft wording for the Board minute</h2>
+    <div class="letter minute" id="minute">${C().minute.map(s => `<p>${esc(fill(s))}</p>`).join('')}</div>
+
+    <p class="small muted" style="margin-top:18px;">${esc(C().note)}</p>
+    <div class="watermark">${esc(Pack.licenceLine())} · Governance Board Report · © CA Sunil Kumar, FCA</div>
+  </div>
+  <div class="card noprint small">
+    <h3>Want evidence behind every score?</h3>
+    <p>The <a href="/ngo-governance-assessment-tool.html">Institutional Governance Toolkit, Professional Edition</a> ($149) tests the same 8 pillars against 646 evidence criteria, with a peer benchmark and a full Board pack. For a quick Board score on all 60 questions, the <a href="/toolkits.html#governance-61">Executive Edition</a> is $49.</p>
+  </div>`;
+  document.querySelectorAll('[data-own]').forEach(i => i.oninput = () => { D().owners[i.dataset.own] = i.value; Pack.save(); });
+  document.querySelectorAll('[data-date]').forEach(i => i.onchange = () => { D().dates[i.dataset.date] = i.value; Pack.save(); });
+  $('#cp').onclick = async () => { const t = C().minute.map(fill).join('\n\n'); try{ await navigator.clipboard.writeText(t); $('#cmsg').textContent = 'Copied.'; }catch(e){ $('#cmsg').textContent = 'Select the minute text and copy it.'; } };
+};
+
+Pack.start();
+})();
+</script>
+</body>
+</html>
