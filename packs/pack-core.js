@@ -72,7 +72,7 @@ function showGate(msg){
   $('#view').innerHTML = `
   <div class="gate card">
     <h1>Open your ${esc(P.short)}</h1>
-    <p class="muted">Enter the licence key from your Gumroad receipt, or your Razorpay payment ID (it starts with pay_) if you paid in rupees. One licence covers one organisation for 12 months, on up to 3 devices.</p>
+    <p class="muted">Enter the licence key from your Gumroad receipt, or your Razorpay payment ID (it starts with pay_) if you paid in rupees. ${esc(P.gateNote || 'One licence covers one organisation for 12 months, on up to 3 devices.')}</p>
     <label class="f" for="lk">Licence key</label>
     <input type="text" id="lk" autocomplete="off" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
     <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
