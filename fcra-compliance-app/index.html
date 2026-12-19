@@ -763,7 +763,7 @@ const REGS = {
       {k:'cmp', label:'Complete?', calc: r => { if (!r.nat) return ''; const need = /Advised|intermediary/.test(r.nat); if (!need) return st('Not needed','Green'); return (r.uname && r.uaddr && r.umail && r.amt) ? st('Complete','Green') : st('Incomplete','Red'); }},
       {k:'rec', label:'Reconciled to FC-4', type:'select', opts:['Yes','No']}, {k:'note', label:'Notes', w:140}],
     totals: {amt: rows => inr(rows.reduce((t,r) => t+num(r.amt),0))}},
-  rc: {title:'FC receipts', intro:'One line for every credit to the designated FC account. Quarterly disclosure of receipts is due within 15 days after each quarter (Rule 13(b)).',
+  rc: {title:'FC receipts', intro:'One line for every credit to the designated FC account. Each line should trace to the bank statement and the books.',
     cols: () => [
       {k:'date', label:'Date credited', type:'date'}, {k:'donor', label:'Donor', w:160}, {k:'cty', label:'Country', w:100},
       {k:'cat', label:'Donor category', type:'select', opts:['Institutional','Individual','Donor Advised Fund','Other intermediary remittance vehicle']},
@@ -771,10 +771,9 @@ const REGS = {
       {k:'fx', label:'Amount (foreign currency)', type:'number'}, {k:'rate', label:'Exchange rate', type:'number'}, {k:'inr', label:'Amount (₹)', type:'number'},
       {k:'firc', label:'Bank ref / FIRC', w:120}, {k:'desig', label:'In designated account?', type:'select', opts:['Yes','No']},
       {k:'q', label:'FY and quarter', calc: r => { if (!r.date) return ''; const d = new Date(r.date); if (isNaN(d)) return ''; const y = d.getMonth()>=3 ? d.getFullYear() : d.getFullYear()-1; return 'FY '+y+'-'+String(y+1).slice(2)+' Q'+(Math.floor(((d.getMonth()+9)%12)/3)+1); }},
-      {k:'disc', label:'In quarterly disclosure?', type:'select', opts:['Yes','No']},
       {k:'used', label:'Utilised to date (₹)', type:'number'},
       {k:'bal', label:'Unutilised (₹)', calc: r => { const a = num(r.inr) || num(r.fx)*num(r.rate); return a ? inr(a - num(r.used)) : ''; }},
-      {k:'flag', label:'Check', calc: r => r.desig==='No' ? st('Not in designated account','Red') : r.date && r.disc!=='Yes' ? st('Disclosure pending','Amber') : r.date ? st('OK','Green') : ''}],
+      {k:'flag', label:'Check', calc: r => r.desig==='No' ? st('Not in designated account','Red') : r.date ? st('OK','Green') : ''}],
     totals: {inr: rows => inr(rows.reduce((t,r) => t+(num(r.inr) || num(r.fx)*num(r.rate)),0))}},
   mr: {title:'Monthly reconciliation', intro:'Reconcile the designated FC account by the 10th of each month. Closing per books must equal closing per bank, and no non-FC money may be credited to it.',
     cols: () => [
@@ -858,7 +857,7 @@ function regSummary(){
   const ud = (R.ud||[]).filter(r => /Advised|intermediary/.test(r.nat||''));
   if (ud.length){ const inc = ud.filter(r => !(r.uname && r.uaddr && r.umail && r.amt)).length; out.push(pl(ud.length,'receipt','receipts')+' through a Donor Advised Fund or intermediary; '+(inc ? pl(inc,'still lacks','still lack')+' full ultimate-donor details for FC-4.' : 'all have full ultimate-donor details.')); }
   const rc = (R.rc||[]).filter(r => r.date);
-  if (rc.length){ const nd = rc.filter(r => r.desig==='No').length, np = rc.filter(r => r.disc!=='Yes').length; out.push(pl(rc.length,'FC receipt','FC receipts')+' recorded'+(nd ? '; '+nd+' NOT credited to the designated account' : '')+(np ? '; '+np+' not yet in the quarterly disclosure' : '')+'.'); }
+  if (rc.length){ const nd = rc.filter(r => r.desig==='No').length; out.push(pl(rc.length,'FC receipt','FC receipts')+' recorded'+(nd ? '; '+nd+' NOT credited to the designated account' : '')+'.'); }
   const mr = (R.mr||[]).filter(r => r.bank!==undefined && r.bank!=='');
   if (mr.length){ const bad = mr.filter(r => Math.abs(num(r.open)+num(r.rec)+num(r.int)-num(r.tr)-num(r.dir)-num(r.chg)-num(r.bank))>=1).length; const nfc = (R.mr||[]).filter(r => r.nonfc==='Yes').length; out.push(pl(mr.length,'monthly reconciliation','monthly reconciliations')+' done'+(bad ? '; '+bad+' with unexplained differences' : mr.length===1 ? '; it agrees' : '; all agree')+(nfc ? '; non-FC credits found in '+nfc+' month'+(nfc===1?'':'s') : '')+'.'); }
   const cc = (R.cc||[]).filter(r => r.freq && r.freq!=='Event-driven');
