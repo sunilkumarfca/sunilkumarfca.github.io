@@ -18,6 +18,9 @@
 .lesson h3{margin:22px 0 6px;}
 .lesson blockquote.try{margin:22px 0;padding:14px 18px;background:#F2EEE4;border-left:4px solid #8A6A32;border-radius:6px;}
 .lesson blockquote.try p{margin:0;}
+.lesson table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 18px;display:block;overflow-x:auto;}
+.lesson th,.lesson td{border-bottom:1px solid #D9D3C7;padding:7px 9px;text-align:left;vertical-align:top;}
+.lesson th{background:#F2EEE4;}
 .llist{list-style:none;padding:0;margin:10px 0 0;}
 .llist li{display:flex;gap:12px;align-items:center;border-top:1px solid #D9D3C7;padding:10px 0;}
 .llist li .tick{width:26px;text-align:center;font-size:18px;color:#6E9F63;}
@@ -79,7 +82,7 @@ V.start = () => {
   $('#view').innerHTML = `
   <div class="card">
     <h1>FCRA in Five Lessons</h1>
-    <p class="muted">Essentials for Boards and finance teams under the 2026 Rules. Five lessons of about 10 minutes each, then a 15-question quiz. Pass ${C().pass} and download your certificate of completion.</p>
+    <p class="muted">Essentials for Boards and finance teams under the 2026 Rules. Five lessons of about 20 minutes each, including a practical step, then a 15-question quiz. Pass ${C().pass} and download your certificate of completion.</p>
     <div class="progress" style="margin:12px 0 4px;"><span style="width:${n * 20}%"></span></div>
     <p class="small muted">${n} of 5 lessons done${d.passed ? ' · Quiz passed ' + d.passed.score + '/15 on ' + fmtDate(d.passed.date) : d.attempts ? ' · Best quiz score ' + d.best + '/15' : ''}</p>
     <ul class="llist">${L.map(l => `<li><span class="tick">${d.done[l.n] ? '✓' : ''}</span><a data-l="${l.n}">Lesson ${l.n}: ${esc(l.title)}</a></li>`).join('')}</ul>
