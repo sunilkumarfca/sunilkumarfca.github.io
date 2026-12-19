@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1RR9B34D3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Z1RR9B34D3');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCRA in Five Lessons</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231C2530%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2226%22%20fill%3D%22%23FAF8F4%22%20text-anchor%3D%22middle%22%3EF5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/packs/pack.css">
+<style>
+.lesson{max-width:760px;font-size:17px;line-height:1.65;}
+.lesson h3{margin:22px 0 6px;}
+.lesson blockquote.try{margin:22px 0;padding:14px 18px;background:#F2EEE4;border-left:4px solid #8A6A32;border-radius:6px;}
+.lesson blockquote.try p{margin:0;}
+.llist{list-style:none;padding:0;margin:10px 0 0;}
+.llist li{display:flex;gap:12px;align-items:center;border-top:1px solid #D9D3C7;padding:10px 0;}
+.llist li .tick{width:26px;text-align:center;font-size:18px;color:#6E9F63;}
+.llist li a{flex:1;cursor:pointer;}
+.navrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.q{border-top:1px solid #D9D3C7;padding:14px 0;}
+.q p{margin:0 0 8px;font-weight:500;}
+.q label{display:block;padding:5px 0;cursor:pointer;}
+.q.wrong{background:#FBEDE8;} .q .fix{font-size:14px;color:#8A3B26;margin-top:6px;}
+.cert{max-width:900px;margin:0 auto;aspect-ratio:1.414/1;border:10px double #8A6A32;background:#FFFDF8;padding:46px 56px;text-align:center;display:flex;flex-direction:column;justify-content:center;font-family:Newsreader,Georgia,serif;}
+.cert .k{letter-spacing:.18em;text-transform:uppercase;font:600 13px 'IBM Plex Sans',sans-serif;color:#8A6A32;}
+.cert .nm{font-size:44px;margin:18px 0 10px;border-bottom:1px solid #D9D3C7;padding-bottom:8px;}
+.cert .ct{font-size:20px;line-height:1.5;}
+.cert .ft{display:flex;justify-content:space-between;margin-top:34px;font:14px 'IBM Plex Sans',sans-serif;color:#5B6472;text-align:left;}
+.cert .sm{font:12px 'IBM Plex Sans',sans-serif;color:#8A8F98;margin-top:18px;}
+@media print{ @page{size:A4 landscape;margin:10mm;} header,footer,.noprint{display:none!important;} .cert{border-width:8px;width:100%;} body{background:#fff;} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">FCRA in Five Lessons</div>
+    <nav class="tabs hidden" id="tabs" aria-label="Sections">
+      <button data-tab="start">Lessons</button>
+      <button data-tab="quiz">Quiz</button>
+      <button data-tab="cert">Certificate</button>
+      <button data-tab="data">Your data</button>
+    </nav>
+  </div>
+</header>
+<main><div class="wrap" id="view"><p class="muted">Loading…</p></div></main>
+<footer>
+  <div class="wrap">
+    Version 1.0, December 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
+    General information, not legal advice. FCRA rules and forms change; check the current position on fcraonline.nic.in and with your chartered accountant before acting. Your progress stays in this browser and is not sent to anyone.
+  </div>
+</footer>
+<script>
+window.PACK = {
+  tool: 'fmc', slug: 'fcra-course', short: 'FCRA in Five Lessons course',
+  buyUrl: 'https://sunilfca.gumroad.com/l/fcra-in-five-lessons',
+  gateNote: 'One purchase gives one learner 12 months of access, on up to 3 devices.',
+  licKey: 'fmc-licence', dataKey: 'fmc-data-v1',
+  blank: () => ({name:'', cur:1, done:{}, attempts:0, best:0, passed:null, salt:''}),
+  firstTab: D => D.passed ? 'cert' : 'start',
+  views: {}
+};
+</script>
+<script src="/packs/pack-core.js"></script>
+<script>
+(function(){
+const {$, esc, fmtDate, today} = Pack;
+const V = PACK.views, D = () => Pack.D, C = () => Pack.C;
+const ev = (n, p) => { try{ gtag('event', n, p || {}); }catch(e){} };
+const doneCount = () => C().lessons.filter(l => D().done[l.n]).length;
+
+V.start = () => {
+  const d = D(), L = C().lessons, n = doneCount();
+  $('#view').innerHTML = `
+  <div class="card">
+    <h1>FCRA in Five Lessons</h1>
+    <p class="muted">Essentials for Boards and finance teams under the 2026 Rules. Five lessons of about 10 minutes each, then a 15-question quiz. Pass ${C().pass} and download your certificate of completion.</p>
+    <div class="progress" style="margin:12px 0 4px;"><span style="width:${n * 20}%"></span></div>
+    <p class="small muted">${n} of 5 lessons done${d.passed ? ' · Quiz passed ' + d.passed.score + '/15 on ' + fmtDate(d.passed.date) : d.attempts ? ' · Best quiz score ' + d.best + '/15' : ''}</p>
+    <ul class="llist">${L.map(l => `<li><span class="tick">${d.done[l.n] ? '✓' : ''}</span><a data-l="${l.n}">Lesson ${l.n}: ${esc(l.title)}</a></li>`).join('')}</ul>
+    <div class="navrow"><button class="btn" id="cont">${n ? (n === 5 ? 'Take the quiz' : 'Continue') : 'Start Lesson 1'}</button></div>
+  </div>`;
+  document.querySelectorAll('[data-l]').forEach(a => a.onclick = () => openLesson(+a.dataset.l));
+  $('#cont').onclick = () => { if (n === 5) return Pack.go('quiz'); const next = L.find(l => !d.done[l.n]); openLesson(next ? next.n : 1); };
+};
+
+function openLesson(n){ D().cur = n; Pack.save(); Pack.go('lesson'); }
+V.lesson = () => {
+  const d = D(), L = C().lessons, l = L.find(x => x.n === d.cur) || L[0];
+  ev('fmc_lesson_open', {lesson: l.n});
+  $('#view').innerHTML = `
+  <div class="card lesson">
+    <p class="small muted">Lesson ${l.n} of 5</p>
+    <h1>${esc(l.title)}</h1>
+    ${l.html}
+    <div class="navrow noprint">
+      ${l.n > 1 ? '<button class="btn secondary" id="prev">Previous lesson</button>' : ''}
+      <button class="btn" id="done">${l.n < 5 ? 'Mark as done and go to Lesson ' + (l.n + 1) : 'Mark as done and take the quiz'}</button>
+      <button class="btn secondary" id="all">All lessons</button>
+    </div>
+  </div>`;
+  if ($('#prev')) $('#prev').onclick = () => openLesson(l.n - 1);
+  $('#all').onclick = () => Pack.go('start');
+  $('#done').onclick = () => { if (!d.done[l.n]) ev('fmc_lesson_done', {lesson: l.n}); d.done[l.n] = today(); Pack.save(); l.n < 5 ? openLesson(l.n + 1) : Pack.go('quiz'); };
+};
+
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+V.quiz = () => {
+  const d = D(), Q = C().quiz;
+  if (doneCount() < 5){
+    $('#view').innerHTML = `<div class="card"><h1>Quiz</h1><p>Please finish all five lessons first. You have done ${doneCount()} of 5.</p><div class="navrow"><button class="btn" id="b">Go to the lessons</button></div></div>`;
+    $('#b').onclick = () => Pack.go('start'); return;
+  }
+  const order = shuffle(Q.map((q, i) => i)).map(i => ({i, opts: shuffle(Q[i].o.map((t, j) => j))}));
+  $('#view').innerHTML = `
+  <div class="card">
+    <h1>Completion quiz</h1>
+    <p class="muted">15 questions. Pass mark ${C().pass}. You can try again as many times as you like; the questions are shuffled each time.</p>
+    <form id="qf">${order.map((x, k) => { const q = Q[x.i]; return `<div class="q" id="q${k}"><p>${k + 1}. ${esc(q.q)}</p>${x.opts.map(j => `<label><input type="radio" name="q${k}" value="${j}"> ${esc(q.o[j])}</label>`).join('')}</div>`; }).join('')}</form>
+    <div class="err" id="qerr"></div>
+    <div class="navrow"><button class="btn" id="sub">Submit answers</button></div>
+  </div>`;
+  $('#sub').onclick = () => {
+    let score = 0, missing = 0;
+    order.forEach((x, k) => { const el = document.querySelector(`input[name=q${k}]:checked`); if (!el) missing++; });
+    if (missing){ $('#qerr').textContent = 'Please answer all questions (' + missing + ' left).'; return; }
+    order.forEach((x, k) => { const q = Q[x.i], box = $('#q' + k), v = +document.querySelector(`input[name=q${k}]:checked`).value;
+      box.querySelectorAll('input').forEach(r => r.disabled = true);
+      if (v === q.a) score++; else { box.classList.add('wrong'); box.insertAdjacentHTML('beforeend', `<div class="fix">The right answer: ${esc(q.o[q.a])}. See Lesson ${q.l}.</div>`); } });
+    d.attempts++; d.best = Math.max(d.best, score);
+    const pass = score >= C().pass;
+    if (pass && !d.passed){ d.passed = {score, date: today()}; ev('fmc_quiz_pass', {score}); } else if (!pass) ev('fmc_quiz_fail', {score});
+    if (pass && d.passed && score > d.passed.score) d.passed.score = score;
+    Pack.save();
+    $('#qerr').className = pass ? 'muted' : 'err';
+    $('#qerr').innerHTML = pass ? `<b>You scored ${score}/15 and passed.</b> Well done.` : `You scored ${score}/15. The pass mark is ${C().pass}. Look at the lessons marked below, then try again.`;
+    $('#sub').outerHTML = pass ? '<button class="btn" id="tocert">Get your certificate</button>' : '<button class="btn" id="again">Try again</button>';
+    if (pass) $('#tocert').onclick = () => Pack.go('cert'); else $('#again').onclick = () => Pack.go('quiz');
+    $('#qerr').scrollIntoView({behavior:'smooth', block:'center'});
+  };
+};
+
+async function certId(name, date){
+  const d = D(); if (!d.salt){ d.salt = Math.random().toString(36).slice(2, 10); Pack.save(); }
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(name + '|' + date + '|' + d.salt));
+  return 'FIVE-' + Array.from(new Uint8Array(h)).slice(0, 4).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+V.cert = async () => {
+  const d = D();
+  if (!d.passed){
+    $('#view').innerHTML = `<div class="card"><h1>Certificate of completion</h1><p>Your certificate appears here once you pass the quiz (${C().pass} of 15).</p><div class="navrow"><button class="btn" id="b">${doneCount() < 5 ? 'Go to the lessons' : 'Take the quiz'}</button></div></div>`;
+    $('#b').onclick = () => Pack.go(doneCount() < 5 ? 'start' : 'quiz'); return;
+  }
+  const id = d.name ? await certId(d.name.trim(), d.passed.date) : '';
+  $('#view').innerHTML = `
+  <div class="card noprint">
+    <h1>Your certificate of completion</h1>
+    <label class="f" for="nm">Your name, as it should appear on the certificate</label>
+    <input type="text" id="nm" value="${esc(d.name)}" maxlength="70" style="max-width:420px;">
+    <div class="navrow"><button class="btn" id="pr" ${d.name ? '' : 'disabled'}>Print or save as PDF</button></div>
+    <p class="small muted">In the print window choose "Save as PDF" and landscape. Your name is not sent anywhere.</p>
+  </div>
+  ${d.name ? `<div class="cert">
+    <div class="k">Certificate of completion</div>
+    <div class="nm">${esc(d.name)}</div>
+    <div class="ct">has completed <b>FCRA in Five Lessons: Essentials for Boards and Finance Teams under the 2026 Rules</b><br>and passed the completion quiz with ${d.passed.score}/15 on ${fmtDate(d.passed.date)}.</div>
+    <div class="ft"><span>CA Sunil Kumar, FCA<br>sunilkumarfca.com</span><span style="text-align:right">Certificate ID<br>${id}</span></div>
+    <div class="sm">A course completion certificate. It is not a professional qualification or an accreditation.</div>
+  </div>` : ''}
+  <div class="card small noprint" style="margin-top:18px;">
+    <p><b>Your next step.</b> If you are preparing FC-4, the <a href="/fc4-readiness/">FC-4 Readiness Pack</a> turns this course into a checklist with owners and dates.</p>
+  </div>`;
+  const nm = $('#nm'); let t;
+  nm.oninput = () => { clearTimeout(t); t = setTimeout(() => { d.name = nm.value.trim(); Pack.save(); Pack.rerender(); const n = $('#nm'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 600); };
+  if ($('#pr')) $('#pr').onclick = () => { ev('fmc_certificate'); window.print(); };
+};
+
+Pack.start();
+})();
+</script>
+</body>
+</html>
