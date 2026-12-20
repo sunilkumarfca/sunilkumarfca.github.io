@@ -160,6 +160,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:13px;color
 <footer>
   <div class="wrap">
     Professional Edition, version 1.1 (web), December 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
+    <b>Law as at 20 December 2026: the Foreign Contribution (Regulation) Act, 2010 and the Foreign Contribution (Regulation) Rules, 2011, as amended by the FCR (Amendment) Rules, 2026 (in force from 22 June 2026). The FCRA Amendment Bill, 2026 is with a Joint Parliamentary Committee and is not yet law.</b><br>
     A management self-assessment tool. It is not legal, regulatory, tax or other professional advice, does not certify compliance with the Foreign Contribution (Regulation) Act, 2010 or any other law, and creates no advisory relationship. Your answers stay in this browser and are not sent to anyone.
   </div>
 </footer>
@@ -694,7 +695,7 @@ function vReport(){
     ${top.length ? `<h2>Further priorities below the 4.0 floor</h2>
     <table><thead><tr><th>Question</th><th class="num">Score</th><th>Governance risk</th></tr></thead>
     <tbody>${top.map(q => `<tr><td><b>${q.id}</b> ${esc(q.name)}</td><td class="num">${fmt(finalScore(q))}</td><td>${esc(riskText(q))}</td></tr>`).join('')}</tbody></table>` : ''}
-    <p class="disclaimer" style="margin-top:18px;">Peer benchmark: anonymised governance assessments of ${BENCH_BAND} NGOs and non-profits, mostly in India, mapped to this toolkit, updated ${BENCH_DATE}; a guide for comparison, not a statistically representative survey. This report was produced with the FCRA Compliance Oversight for Boards, a management self-assessment tool. It does not certify compliance with the Foreign Contribution (Regulation) Act, 2010. It reflects only the responses entered, is not legal, regulatory or other professional advice, and does not certify compliance or governance standing.</p>
+    <p class="disclaimer" style="margin-top:18px;">Peer benchmark: anonymised governance assessments of ${BENCH_BAND} NGOs and non-profits, mostly in India, mapped to this toolkit, updated ${BENCH_DATE}; a guide for comparison, not a statistically representative survey. This report was produced with the FCRA Compliance Oversight for Boards, a management self-assessment tool. It does not certify compliance with the Foreign Contribution (Regulation) Act, 2010. It reflects only the responses entered, is not legal, regulatory or other professional advice, and does not certify compliance or governance standing. Law as at 20 December 2026: the Foreign Contribution (Regulation) Act, 2010 and the Foreign Contribution (Regulation) Rules, 2011, as amended by the FCR (Amendment) Rules, 2026 (in force from 22 June 2026). The FCRA Amendment Bill, 2026 is with a Joint Parliamentary Committee and is not yet law.</p>
     <div class="watermark">${esc(licenceLine())}</div>
   </div>`;
 }

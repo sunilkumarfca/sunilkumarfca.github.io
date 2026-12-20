@@ -162,6 +162,7 @@ table.edit td.ro{padding:10px 7px;font-size:14px;}
 <footer>
   <div class="wrap">
     Version 3.1 (web), November 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
+    <b>Law as at 20 December 2026: the Foreign Contribution (Regulation) Act, 2010 and the Foreign Contribution (Regulation) Rules, 2011, as amended by the FCR (Amendment) Rules, 2026 (in force from 22 June 2026). The FCRA Amendment Bill, 2026 is with a Joint Parliamentary Committee and is not yet law.</b><br>
     A management self-assessment tool. It is not legal, regulatory, tax or other professional advice, does not certify compliance with the Foreign Contribution (Regulation) Act, 2010 or any other law, and creates no advisory relationship. Your answers stay in this browser and are not sent to anyone.
   </div>
 </footer>
@@ -693,7 +694,7 @@ function vReport(){
     ${top.length ? `<h2>Further priorities below the 4.0 floor</h2>
     <table><thead><tr><th>Question</th><th class="num">Score</th><th>Risk</th></tr></thead>
     <tbody>${top.map(q => `<tr><td><b>${q.id}</b> ${esc(q.name)}</td><td class="num">${fmt(finalScore(q))}</td><td>${esc(riskText(q))}</td></tr>`).join('')}</tbody></table>` : ''}
-    <p class="disclaimer" style="margin-top:18px;">This report was produced with the FCRA Compliance Toolkit (version 3.1, web), a management self-assessment tool. It reflects only the responses entered, is not legal, regulatory or other professional advice, and does not certify compliance with the Foreign Contribution (Regulation) Act, 2010 or any other law. Module 4 relates to the FCRA Amendment Bill, 2026, which is proposed law and not in force.</p>
+    <p class="disclaimer" style="margin-top:18px;">This report was produced with the FCRA Compliance Toolkit (version 3.1, web), a management self-assessment tool. It reflects only the responses entered, is not legal, regulatory or other professional advice, and does not certify compliance with the Foreign Contribution (Regulation) Act, 2010 or any other law. Module 4 relates to the FCRA Amendment Bill, 2026, which is proposed law and not in force. Law as at 20 December 2026: the Foreign Contribution (Regulation) Act, 2010 and the Foreign Contribution (Regulation) Rules, 2011, as amended by the FCR (Amendment) Rules, 2026 (in force from 22 June 2026). The FCRA Amendment Bill, 2026 is with a Joint Parliamentary Committee and is not yet law.</p>
     <div class="watermark">${esc(licenceLine())}</div>
   </div>`;
 }

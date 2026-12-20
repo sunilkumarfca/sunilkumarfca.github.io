@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1RR9B34D3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z1RR9B34D3');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="alternate" type="application/rss+xml" title="Articles — CA Sunil Kumar, FCA" href="https://sunilkumarfca.com/feed.xml">
+<link rel="canonical" href="https://sunilkumarfca.com/governance-assessment-methodology.html">
+<title>How the Institutional Governance Assessment Works: Methodology Note</title>
+<meta name="description" content="How our NGO governance assessment is scored: 8 pillars, 61 questions, 711 criteria, five maturity levels, treatment of N/A, evidence basis and limits. Self-assessment, not audit or certification.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231C2530%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2230%22%20fill%3D%22%23C9A35A%22%20text-anchor%3D%22middle%22%3ESK%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CA Sunil Kumar, FCA">
+<meta property="og:title" content="How the Institutional Governance Assessment Works: Methodology Note">
+<meta property="og:description" content="How our NGO governance assessment is scored: 8 pillars, 61 questions, 711 criteria, five maturity levels, treatment of N/A, evidence basis and limits. Self-assessment, not audit or certification.">
+<meta property="og:image" content="https://sunilkumarfca.com/og-image.png">
+<meta property="og:url" content="https://sunilkumarfca.com/governance-assessment-methodology.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How the Institutional Governance Assessment Works: Methodology Note">
+<meta name="twitter:description" content="How our NGO governance assessment is scored: 8 pillars, 61 questions, 711 criteria, five maturity levels, treatment of N/A, evidence basis and limits. Self-assessment, not audit or certification.">
+<meta name="twitter:image" content="https://sunilkumarfca.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C2530;
+  --paper:#FAF8F4;
+  --paper-raised:#F2EEE4;
+  --brass:#8A6A32;
+  --brass-dark:#6E5527;
+  --slate:#5B6472;
+  --line:#D9D3C7;
+  --max:1080px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans', Arial, sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{
+  font-family:'Newsreader', Georgia, serif;
+  font-weight:500;
+  line-height:1.15;
+  margin:0;
+  color:var(--ink);
+}
+a{color:var(--brass-dark);}
+a:focus-visible, button:focus-visible{outline:2px solid var(--brass-dark); outline-offset:3px;}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+.hairline{border:none; border-top:1px solid var(--line); margin:0;}
+
+header.site{padding:22px 0; border-bottom:1px solid var(--line);}
+header.site .wrap{display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+.brand{font-family:'Newsreader', Georgia, serif; font-size:1.15rem; font-weight:600; text-decoration:none; color:var(--ink);}
+.brand span{color:var(--slate); font-family:'IBM Plex Sans', Arial, sans-serif; font-weight:400; font-size:0.85rem; display:block; margin-top:2px;}
+nav.site{display:flex; flex-wrap:wrap; gap:6px 24px;}
+nav.site a{color:var(--ink); text-decoration:none; margin-left:0; font-size:0.95rem; border-bottom:1px solid transparent; padding-bottom:2px;}
+nav.site a:first-child{margin-left:0;}
+nav.site a:hover, nav.site a.current{border-bottom-color:var(--brass);}
+
+.hero{padding:72px 0 56px;}
+.hero .eyebrow{color:var(--brass-dark); font-size:0.95rem; margin-bottom:14px; display:block;}
+.hero h1{font-size:2.6rem; max-width:15ch;}
+.hero p.lede{max-width:56ch; color:var(--slate); font-size:1.12rem; margin-top:22px;}
+.cta-row{margin-top:34px; display:flex; gap:16px; flex-wrap:wrap;}
+.btn{display:inline-block; padding:13px 26px; text-decoration:none; font-size:0.98rem; border:1px solid var(--ink); color:var(--ink); border-radius:2px;}
+.btn.primary{background:var(--ink); color:var(--paper);}
+.btn.primary:hover{background:#000;}
+.btn:not(.primary):hover{background:var(--paper-raised);}
+
+.trust-bar{margin-top:40px; display:flex; gap:28px; flex-wrap:wrap; color:var(--slate); font-size:0.9rem;}
+.trust-bar span{border-left:2px solid var(--brass); padding-left:10px;}
+
+.maturity-scale{margin-top:48px; display:flex; border:1px solid var(--line);}
+.maturity-scale .level{flex:1; padding:16px 14px; border-right:1px solid var(--line); text-align:left;}
+.maturity-scale .level:last-child{border-right:none; background:var(--ink);}
+.maturity-scale .level:last-child .code, .maturity-scale .level:last-child .label{color:var(--paper);}
+.maturity-scale .code{display:block; font-family:'Newsreader', Georgia, serif; font-size:1.2rem; color:var(--brass-dark);}
+.maturity-scale .label{display:block; font-size:0.82rem; color:var(--slate); margin-top:4px;}
+.scale-caption{color:var(--slate); font-size:0.85rem; margin-top:12px;}
+
+.stat-strip{margin-top:44px; padding-top:30px; border-top:1px solid var(--line); display:flex; gap:56px; flex-wrap:wrap;}
+.stat-strip .stat b{display:block; font-family:'Newsreader', Georgia, serif; font-size:2rem; color:var(--brass-dark); font-weight:500;}
+.stat-strip .stat span{color:var(--slate); font-size:0.92rem;}
+
+section{padding:60px 0;}
+section.alt{background:var(--paper-raised);}
+.section-head{display:flex; gap:40px; margin-bottom:40px; flex-wrap:wrap;}
+.section-head .num{font-family:'Newsreader', Georgia, serif; font-size:0.95rem; color:var(--brass-dark); min-width:34px; padding-top:6px;}
+.section-head .kicker{display:block; color:var(--brass-dark); font-size:0.95rem; margin-bottom:8px;}
+.section-head h2{font-size:1.85rem; max-width:22ch;}
+.section-head p{color:var(--slate); max-width:52ch; margin-top:10px;}
+
+.audience{display:grid; grid-template-columns:repeat(4, 1fr); gap:0; border-top:1px solid var(--line);}
+.audience .role{padding:26px 24px 26px 0; border-right:1px solid var(--line);}
+.audience .role:last-child{border-right:none;}
+.audience .role h3{font-size:1.1rem; margin-bottom:12px;}
+.audience .role ul{margin:0; padding:0; list-style:none; color:var(--slate); font-size:0.94rem;}
+.audience .role li{padding:5px 0;}
+
+.journey{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
+.journey .step{border-top:2px solid var(--ink); padding-top:16px;}
+.journey .step .n{font-family:'Newsreader', Georgia, serif; color:var(--brass-dark); font-size:1.15rem;}
+.journey .step h3{margin-top:10px; font-size:1.2rem;}
+.journey .step p{color:var(--slate); margin-top:8px; font-size:0.96rem;}
+
+.quote-block{border-left:3px solid var(--brass); padding-left:28px; max-width:64ch;}
+.quote-block p{font-family:'Newsreader', Georgia, serif; font-size:1.35rem; font-style:italic; color:var(--ink); margin:0;}
+.quote-block cite{display:block; margin-top:14px; font-style:normal; color:var(--slate); font-size:0.92rem;}
+
+.faq{max-width:72ch;}
+.faq-item{padding:22px 0; border-top:1px solid var(--line);}
+.faq-item:last-child{border-bottom:1px solid var(--line);}
+.faq-item h3{font-size:1.08rem; margin-bottom:8px;}
+.faq-item p{color:var(--slate); margin:0; font-size:0.96rem;}
+
+.cta-banner{background:var(--ink); color:var(--paper); padding:52px 0; text-align:left;}
+.cta-banner h2{color:var(--paper); font-size:1.9rem; max-width:20ch;}
+.cta-banner p{color:#C9C2B4; margin-top:14px; max-width:52ch;}
+.cta-banner .cta-row .btn.primary{background:var(--paper); color:var(--ink); border-color:var(--paper);}
+.cta-banner .cta-row .btn:not(.primary){border-color:#8A8168; color:var(--paper);}
+.cta-banner .cta-row .btn:not(.primary):hover{background:#2A3547;}
+
+.page-head{padding:56px 0 40px; border-bottom:1px solid var(--line);}
+.page-head .eyebrow{color:var(--brass-dark); font-size:0.95rem; margin-bottom:12px; display:block;}
+.page-head h1{font-size:2.2rem; max-width:24ch;}
+.page-head p{color:var(--slate); max-width:60ch; margin-top:16px; font-size:1.05rem;}
+
+.group-label{font-family:'Newsreader', Georgia, serif; font-size:1.3rem; margin:0 0 6px;}
+.group-sub{color:var(--slate); font-size:0.93rem; margin-bottom:26px;}
+.item{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding:24px 0; border-top:1px solid var(--line);}
+.items .item:last-child{border-bottom:1px solid var(--line);}
+.item .info h4{font-family:'Newsreader', Georgia, serif; font-weight:500; font-size:1.12rem; margin:0 0 6px;}
+.item .info .flag{display:inline-block; font-size:0.72rem; color:var(--brass-dark); border:1px solid var(--brass); padding:1px 8px; border-radius:12px; margin-left:10px; vertical-align:middle;}
+.item .info p{margin:0; color:var(--slate); font-size:0.94rem; max-width:60ch;}
+.item .buy{display:flex; flex-direction:column; align-items:flex-end; gap:7px; text-align:right; white-space:nowrap; padding-top:2px;}
+.item .buy .price{display:block; font-family:'Newsreader', Georgia, serif; font-size:1.15rem; color:var(--ink); margin-bottom:6px;}
+.item .buy .price.free{color:var(--brass-dark);}
+.item .buy a{font-size:0.9rem; text-decoration:none; border-bottom:1px solid var(--brass);}
+.item .buy a:hover{color:var(--brass-dark);}
+.placeholder-note{color:var(--slate); font-size:0.94rem; font-style:italic; padding:20px 0; border-top:1px solid var(--line);}
+
+.notes-list{margin:0; padding:0; list-style:none; color:var(--slate); font-size:0.94rem; max-width:64ch;}
+.notes-list li{position:relative; padding:8px 0 8px 20px;}
+.notes-list li::before{content:"—"; position:absolute; left:0; color:var(--brass-dark);}
+
+.post{padding:26px 0; border-top:1px solid var(--line);}
+.post:last-child{border-bottom:1px solid var(--line);}
+.post .date{color:var(--brass-dark); font-size:0.85rem;}
+.post h3{font-size:1.15rem; margin-top:6px;}
+.post p{color:var(--slate); font-size:0.95rem; margin-top:8px; max-width:64ch;}
+
+.about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:start;}
+.about-grid p{color:var(--slate);}
+.contact-card{border:1px solid var(--line); padding:26px;}
+.contact-card h4{font-family:'Newsreader', Georgia, serif; font-size:1.05rem; margin-bottom:14px;}
+.contact-card a{display:block; color:var(--ink); text-decoration:none; font-size:0.95rem; padding:4px 0;}
+.contact-card a:hover{color:var(--brass-dark);}
+
+.timeline{border-left:2px solid var(--line); padding-left:28px; display:flex; flex-direction:column; gap:30px;}
+.timeline .entry .year{font-family:'Newsreader', Georgia, serif; color:var(--brass-dark); font-size:1.05rem;}
+.timeline .entry h3{font-size:1.05rem; margin-top:4px;}
+.timeline .entry p{color:var(--slate); font-size:0.94rem; margin-top:6px; max-width:60ch;}
+
+footer{border-top:1px solid var(--line); padding:44px 0 28px; color:var(--slate); font-size:0.88rem;}
+.footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr 1fr; gap:28px; padding-bottom:28px;}
+.footer-links a + h4{margin-top:20px;}
+.footer-links h4{font-family:'Newsreader', Georgia, serif; color:var(--ink); font-size:1rem; margin-bottom:12px;}
+.footer-links a{display:block; color:var(--slate); text-decoration:none; padding:3px 0; font-size:0.9rem;}
+.footer-links a:hover{color:var(--brass-dark);}
+footer .copyright{border-top:1px solid var(--line); padding-top:20px; margin:0 0 8px;}
+footer .disclaimer{margin:0; max-width:80ch;}
+
+@media (max-width: 860px){
+  .audience{grid-template-columns:1fr 1fr;}
+  .audience .role{border-right:none; border-bottom:1px solid var(--line); padding:22px 0;}
+  .journey{grid-template-columns:1fr;}
+  .hero h1, .page-head h1, .cta-banner h2{font-size:2rem;}
+  .maturity-scale{flex-wrap:wrap;}
+  .maturity-scale .level{flex:1 1 40%; border-bottom:1px solid var(--line);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-about{grid-column:1 / -1;}
+  .about-grid{grid-template-columns:1fr;}
+}
+@media (max-width: 560px){
+  .audience{grid-template-columns:1fr;}
+  .item{flex-direction:column;}
+  .item .buy{text-align:left;}
+  .stat-strip{gap:32px;}
+  .trust-bar{gap:16px;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+}
+/* Article */
+.art-head h1{max-width:28ch;}
+.crumbs{font-size:.85rem; color:var(--slate); margin-bottom:14px;} .crumbs a{color:var(--slate);}
+.art-meta{font-size:.92rem !important;}
+.art-hub{font-size:.88rem !important; color:var(--brass-dark) !important; margin-top:10px !important;}
+.art-body{max-width:68ch; font-size:1.05rem; line-height:1.72;}
+.art-body h2{font-size:1.5rem; margin:38px 0 12px;} .art-body h3{font-size:1.2rem; margin:28px 0 10px;}
+.art-body p, .art-body li{color:#2c3642;} .art-body ul, .art-body ol{padding-left:22px;}
+.art-body blockquote{border-left:3px solid var(--brass); margin:22px 0; padding:2px 0 2px 20px; font-style:italic;}
+.art-body table{border-collapse:collapse; width:100%; font-size:.93rem; display:block; overflow-x:auto;}
+.art-body th, .art-body td{border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+.art-body th{background:var(--paper-raised);}
+.art-cta{max-width:68ch; margin-top:44px; padding:26px 28px; background:var(--paper-raised); border-left:3px solid var(--brass);}
+.art-cta h2{font-size:1.3rem;} .art-cta p{color:var(--slate); margin:10px 0 0;}
+.art-foot{max-width:68ch; margin-top:30px; font-size:.88rem; color:var(--slate);}
+.art-video{margin:0 0 28px;}
+.yt{position:relative; aspect-ratio:16/9; background:#0f141a; overflow:hidden;}
+.yt iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+.yt-btn{all:unset; cursor:pointer; position:absolute; inset:0;} .yt-btn img{width:100%; height:100%; object-fit:cover;}
+.yt-play{position:absolute; left:50%; top:50%; width:64px; height:44px; margin:-22px 0 0 -32px; background:rgba(28,37,48,.88); border-radius:10px;}
+.yt-play::after{content:""; position:absolute; left:26px; top:13px; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #FAF8F4;}
+</style>
+<link rel="stylesheet" href="/site-search.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/index.html">CA Sunil Kumar, FCA<span>FCA · Governance Frameworks &amp; Books</span></a>
+    <nav class="site">
+      <a href="/index.html">Home</a>
+      <a href="/latest.html">Latest</a>
+      <a href="/where-to-start.html">Start here</a>
+      <a href="/library.html">Books</a>
+      <a href="/toolkits.html">Toolkits</a>
+      <a href="/courses.html">Courses</a>
+      <a href="/watch.html">Watch</a>
+      <a href="/notes.html">Knowledge</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <form class="site-search" action="/search.html" method="get" role="search">
+      <label for="site-search-q" class="ss-hidden">Search this site</label>
+      <input id="site-search-q" type="search" name="q" placeholder="Search this site" autocomplete="off" enterkeyhint="search">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    </form>
+  </div>
+</header>
+
+
+<section class="page-head art-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/toolkits.html">Toolkits</a> › <a href="/ngo-governance-assessment-tool.html">Institutional Governance Toolkit</a></nav>
+    <h1>How the Institutional Governance Assessment Works: Methodology Note</h1>
+    <p class="art-meta">By <a href="/about.html">CA Sunil Kumar, FCA</a> · Methodology version 1.0 · 20 December 2026 · 8 min read</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <article class="art-body">
+<p>A score is only as useful as the method behind it. This note explains, in plain words, what our Institutional Governance assessment measures, how each score is worked out, what the evidence behind a score is, and what a score does not mean. The same method is used in the free Quick Assessment, the Executive Edition and the Professional Edition.</p>
+
+<h2 id="purpose">1. Purpose and who it is for</h2>
+<p>The assessment helps an NGO, trust, foundation or other non-profit see where its governance stands today, where the main gaps are, and what to do first. It is written for the Board, the CEO and the finance head, and for funders who want a structured view of an organisation they support.</p>
+<p>It is a self-assessment. The organisation answers the questions itself. It measures governance maturity, meaning how well practices are designed, followed and reviewed. That is linked to legal compliance, but it is not the same thing. An organisation can file every return on time and still have weak Board oversight, and the other way round.</p>
+
+<h2 id="pillars">2. What it covers: 8 pillars, 61 questions</h2>
+<table>
+<thead><tr><th>Pillar</th><th>Weight</th><th>Questions</th></tr></thead>
+<tbody>
+<tr><td>1. Board Governance &amp; Strategic Oversight</td><td>15%</td><td>8</td></tr>
+<tr><td>2. Risk, Resilience &amp; Continuity</td><td>15%</td><td>8</td></tr>
+<tr><td>3. Financial Stewardship &amp; Sustainability</td><td>15%</td><td>11</td></tr>
+<tr><td>4. Compliance, Ethics &amp; Legal Protection</td><td>15%</td><td>8</td></tr>
+<tr><td>5. Leadership, Talent &amp; Succession</td><td>10%</td><td>6</td></tr>
+<tr><td>6. Operational Excellence &amp; Delivery</td><td>10%</td><td>6</td></tr>
+<tr><td>7. Digital Governance &amp; Data Protection</td><td>10%</td><td>6</td></tr>
+<tr><td>8. Stakeholder Trust &amp; Institutional Credibility</td><td>10%</td><td>8</td></tr>
+<tr><th>Total</th><th>100%</th><th>61</th></tr>
+</tbody>
+</table>
+<p>The first four pillars carry more weight because a failure there (Board oversight, risk, money, law) can stop the mission fastest.</p>
+<p>Each question has criteria at five levels. Level 1 criteria describe a weakness. Levels 2 to 5 describe good practice, from basic to embedded. In the Professional Edition there are 711 such Yes/No criteria in all.</p>
+
+<h2 id="editions">3. Three editions, one method</h2>
+<table>
+<thead><tr><th>Edition</th><th>What you answer</th><th>Evidence behind the score</th></tr></thead>
+<tbody>
+<tr><td><a href="/governance-quick-assessment.html">Quick Assessment</a> (free)</td><td>16 questions (two per pillar), 80 Yes/No/N/A statements</td><td>Your Yes/No answers to written criteria</td></tr>
+<tr><td><a href="/toolkits.html#governance-61">Executive Edition</a> ($49)</td><td>All 61 questions, each rated 1 to 5 against written level descriptions. Optionally, three or more Board members rate on their own and the scores are combined</td><td>Your own judgement of the level (self-rated)</td></tr>
+<tr><td><a href="/ngo-governance-assessment-tool.html">Professional Edition</a> ($149)</td><td>All 61 questions tested against 711 Yes/No criteria. You may also give a quick 1 to 5 score for any question</td><td>Your Yes/No answers to written criteria, with an optional note of the supporting document for each answer</td></tr>
+</tbody>
+</table>
+<p>The Board Report ($9) is not another assessment. It turns the free Quick Assessment results into a short paper for a Board discussion.</p>
+
+<h2 id="scoring">4. How one question is scored</h2>
+<p>Where criteria are answered, the score for a question works like this:</p>
+<ol>
+<li>At Level 1, each weakness answered "No" (the weakness is not there) counts in your favour.</li>
+<li>At Levels 2 to 5, each good practice answered "Yes" counts in your favour.</li>
+<li>For each level you answered, we take the share of favourable answers. We then average those shares across the levels answered.</li>
+<li>Score = 1 + 4 × that average. So the score always falls between 1.0 and 5.0.</li>
+<li>One rule overrides the rest: if any Level 1 weakness is confirmed, the question cannot score above 3.49. A serious weakness is not cancelled out by good practice elsewhere.</li>
+</ol>
+<p>The tool also flags answers that do not fit together, for example a weakness marked Yes while Level 4 practices are also marked Yes, so you can look again.</p>
+<p>In the Executive Edition, and for a quick score in the Professional Edition, the question score is simply the level you choose (1 to 5). In the Professional Edition, answering any criterion for a question replaces the quick score with the criteria score.</p>
+
+<h2 id="levels">5. The five maturity levels</h2>
+<table>
+<thead><tr><th>Level</th><th>Score</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>1. Starting</td><td>1.0 to 1.49</td><td>Practices are missing or weak, with serious gaps that expose the organisation to risk.</td></tr>
+<tr><td>2. Developing</td><td>1.5 to 2.49</td><td>Some practices exist, but they are informal and mostly used after a problem arises.</td></tr>
+<tr><td>3. Established</td><td>2.5 to 3.49</td><td>Practices are written down and have owners, but are applied unevenly.</td></tr>
+<tr><td>4. Advanced</td><td>3.5 to 4.49</td><td>Practices are followed consistently, monitored and reviewed by management and the Board.</td></tr>
+<tr><td>5. Leading</td><td>4.5 to 5.0</td><td>Practices are embedded, independently reviewed and continuously improved.</td></tr>
+</tbody>
+</table>
+<p>We use 4.0 as the floor every organisation should reach and 5.0 as the ideal. Anything below 4.0 goes on the priority list.</p>
+
+<h2 id="na">6. Not applicable and unanswered</h2>
+<ul>
+<li>A criterion marked N/A, or left blank, is left out. It does not count for or against you.</li>
+<li>A question with no answers is "Not assessed". It is left out of the pillar score, and the report says how many questions were assessed.</li>
+<li>A pillar with no answered questions is left out of the overall score, and the weights of the other pillars are scaled up to 100%.</li>
+</ul>
+<p>So a partly completed assessment still gives a score, but it covers less ground. Read the "questions assessed" count before relying on it.</p>
+
+<h2 id="aggregation">7. How scores add up</h2>
+<ul>
+<li><b>Pillar score</b>: the simple average of the assessed questions in that pillar.</li>
+<li><b>Overall score</b>: the weighted average of the pillar scores, using the weights in section 2.</li>
+<li><b>Board view</b> (Executive Edition, optional): each member's question scores are averaged; no combined score is shown with fewer than three members, and any question where members are two or more levels apart is marked "Board to discuss". One member's scores are never shown on their own.</li>
+<li><b>Four questions for the Board</b>: the report groups related questions to answer four questions: are we complying with the law, are funds used as intended and as donors directed, is the Board exercising real oversight, and what must we do now about the biggest risks. Any related question at Level 1 makes the answer "Not yet demonstrated", however strong the rest.</li>
+</ul>
+
+<h2 id="priorities">8. How priorities, owners and time frames are set</h2>
+<p>Every question below 4.0 goes on the action list. They are ranked by how far below 4.0 they are and by the weight of their pillar, with extra weight for questions on legal compliance and the use of funds. Anything at Level 1 comes first.</p>
+<p>For each priority the report suggests:</p>
+<ul>
+<li><b>An owner</b> by role (for example, Finance head for financial stewardship). You can replace it with a named person.</li>
+<li><b>A time frame</b>: Now (within 30 days) for Level 1, Within 90 days for Level 2, and Later (3 to 12 months) for Level 3 and above.</li>
+<li><b>The risk area</b> the gap affects, such as financial control and fraud, legal and regulatory compliance, data protection, or leadership continuity. A governance gap is usually a risk that is not yet managed.</li>
+<li><b>Your next step</b> for each pillar scoring below 3.0 (or, if none, the weakest pillar below 4.0): one free article or book chapter on this site that explains what good looks like.</li>
+</ul>
+
+<h2 id="evidence">9. What the evidence behind a score is</h2>
+<p>Every score in the report rests on one of three bases, and the report says which:</p>
+<ul>
+<li><b>Self-rated</b>: the respondent's own judgement of the level. Fast, but the weakest evidence.</li>
+<li><b>Criteria answered</b>: Yes/No answers to specific written criteria. Stronger, because each answer is a clear statement that can be checked.</li>
+<li><b>Criteria with a supporting document noted</b>: the respondent has written down which policy, minute or record supports the answer. Stronger still, inside the organisation.</li>
+</ul>
+<p>None of these is independent verification. We do not see your answers (they stay in your browser) and we do not check them. If a funder, auditor or Board needs assurance, the supporting documents should be reviewed by someone independent.</p>
+
+<h2 id="benchmark">10. The peer benchmark</h2>
+<p>Peer averages come from anonymised assessments of 10 to 25 NGOs and non-profits, mostly in India, completed with this framework (last updated 29 October 2026). They are a guide for comparison, not a statistically representative survey. Q61 (Use of Funds for Intended Purposes) was added in October 2026 and has no peer figure yet.</p>
+
+<h2 id="limits">11. What a score does not mean</h2>
+<ul>
+<li>It is not an audit, a legal opinion or a certification. It does not prove compliance with the FCRA or any other law.</li>
+<li>It reflects only the answers entered, by the people who entered them, on that day.</li>
+<li>A high score with self-rated answers is weaker evidence than a lower score with criteria and documents.</li>
+<li>The method has not been statistically validated. It is built on more than 25 years of hands-on work in NGO finance, audit and governance, and on recognised good practice, and it is improved each time users point out a problem.</li>
+<li>It does not replace professional advice for your situation.</li>
+</ul>
+
+<h2 id="versions">12. Version and review</h2>
+<table>
+<thead><tr><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>20 December 2026</td><td>Methodology note version 1.0 published. Reports now show a suggested time frame and risk area for each priority, and a "Your next step" reading for each weak pillar.</td></tr>
+<tr><td>17 December 2026</td><td>Criteria reworded for clarity and 52 criteria added (now 711). Scoring rules unchanged.</td></tr>
+<tr><td>October 2026</td><td>Q61 Use of Funds for Intended Purposes added (now 61 questions). Peer benchmark updated 29 October 2026.</td></tr>
+</tbody>
+</table>
+<p>The method is reviewed at least once a year, next by 30 June 2027. If you find a question that is unclear or a result that looks wrong, write to <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a>. We read every message and fix problems at the source.</p>
+    </article>
+    <aside class="art-cta">
+      <h2>See the method at work</h2>
+      <p>Start with the free <a href="/governance-quick-assessment.html">Governance Quick Assessment</a>: 16 questions, about 15 minutes, with your score by pillar and five priority areas.</p>
+      <div class="cta-row"><a class="btn primary" href="/governance-quick-assessment.html">Take the free Quick Assessment</a><a class="btn" href="/institutional-governance-sample-report.pdf">See a sample report</a></div>
+    </aside>
+    <p class="art-foot">About the author: <a href="/about.html">CA Sunil Kumar, FCA</a> is a Chartered Accountant with more than 25 years in NGO and development-sector finance, audit and governance, and the creator of the governance maturity toolkits.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <p><strong>CA Sunil Kumar, FCA</strong></p>
+      <p>Chartered Accountant and author of governance books and toolkits for NGOs, Trusts, Foundations and mission-driven organisations. Creator of governance self-assessment toolkits.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Explore</h4>
+      <a href="/index.html">Home</a>
+      <a href="/where-to-start.html">Start here</a>
+      <a href="/#everything">Everything on this site</a>
+      <a href="/library.html">Books</a>
+      <a href="/toolkits.html">Toolkits</a>
+      <a href="/watch.html">Watch &amp; Listen</a>
+      <a href="/notes.html">Knowledge Hub</a>
+      <a href="/publications.html">Complete bibliography</a>
+      <a href="/about.html">About</a>
+      <a href="/endorsements.html">Endorsements</a>
+    </div>
+    <div class="footer-links">
+      <h4>Read &amp; Follow</h4>
+      <a href="https://sunilkumarfca.substack.com/">Substack</a>
+      <a href="https://medium.com/@sunilkumar.fca">Medium</a>
+      <a href="https://x.com/sunilkumarfca">X (Twitter)</a>
+      <h4>Watch &amp; Listen</h4>
+      <a href="https://www.youtube.com/@casunilkumarfca">YouTube channel</a>
+      <a href="https://open.spotify.com/show/0THYIlZlCIzcW8TqSUxi6f">Spotify podcast</a>
+      <a href="https://podcasts.apple.com/us/podcast/the-resilient-institution-governance-and-cfo-audiobooks/id6848685337">Apple Podcasts</a>
+      <a href="https://music.amazon.com/podcasts/c2bb3927-3c94-4225-bcac-7782c064572f">Amazon Music</a>
+      <a href="https://www.instagram.com/sunilkumarfca/">Instagram Reels</a>
+      <a href="/watch.html">Videos &amp; audiobooks</a>
+    </div>
+    <div class="footer-links">
+      <h4>Buy Books</h4>
+      <a href="https://www.amazon.com/stores/author/B0H68584LZ/allbooks">Amazon</a>
+      <a href="https://www.amazon.in/dp/B0HHFKD3ZB">Amazon India</a>
+      <a href="/library.html">Apple Books (all titles)</a>
+      <a href="https://play.google.com/store/books/author?id=CA+Sunil+Kumar+FCA">Google Play Books</a>
+      <a href="https://play.google.com/store/audiobooks/details?id=AQAAAECGFmtW_M">Audiobooks · Google Play</a>
+      <a href="https://www.flipkart.com/governance-lessons-field-18-case-briefs-5-practical-frameworks-1-diagnostic-mission-driven-organisations/p/itmda0080754babe?pid=9798903306268">Flipkart</a>
+      <a href="https://store.pothi.com/book/ca-sunil-kumar-fca-governance-lessons-field/">pothi.com</a>
+      <a href="https://sunilfca.gumroad.com/?utm_source=website&amp;utm_medium=site&amp;utm_campaign=governance-methodology">Gumroad</a>
+    </div>
+    <div class="footer-links">
+      <h4>Buy Toolkits</h4>
+      <a href="https://sunilfca.gumroad.com/?utm_source=website&amp;utm_medium=site&amp;utm_campaign=governance-methodology">Gumroad</a>
+      <a href="https://www.eloquens.com/channel/ca-sunil-kumar-fca">Eloquens</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="copyright">© 2026 CA Sunil Kumar, FCA. All rights reserved. <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a> · <a href="/terms.html">Terms</a> · <a href="/refund-policy.html">Refunds</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
+    <p class="disclaimer">All publications are educational and informational resources intended to support governance, finance, compliance and institutional strengthening. They are not a substitute for legal, tax, audit, accounting or professional advice.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function track(name, params){
+    if (typeof gtag === 'function') { gtag('event', name, params || {}); }
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var label = (a.textContent || '').trim().slice(0, 80);
+    if (href.indexOf('gumroad.com') > -1) track('gumroad_click', {link_url: href, link_text: label});
+    else if (href.indexOf('amazon.') > -1) track('amazon_click', {link_url: href, link_text: label});
+    else if (href.indexOf('books.apple.com') > -1) track('apple_books_click', {link_url: href, link_text: label});
+    else if (href.indexOf('play.google.com') > -1) track('google_play_click', {link_url: href, link_text: label});
+    else if (href.indexOf('flipkart.com') > -1) track('flipkart_click', {link_url: href, link_text: label});
+    else if (href.indexOf('pothi.com') > -1) track('pothi_click', {link_url: href, link_text: label});
+    else if (href.indexOf('mailto:') === 0) track('contact_click', {link_url: href, link_text: label});
+    if ((href.indexOf('toolkits') > -1 || href.indexOf('quick-assessment') > -1) || href.indexOf('fcra') > -1 || href.indexOf('dpdp') > -1 || href.indexOf('DPDP') > -1) {
+      track('toolkit_click', {link_url: href, link_text: label});
+    }
+  });
+})();
+</script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>
