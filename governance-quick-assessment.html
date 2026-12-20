@@ -347,6 +347,7 @@ footer .disclaimer{margin:0; max-width:80ch;}
     <span class="eyebrow">Free · Governance and risk self-check for NGOs, nonprofits and foundations in any country</span>
     <h1>Institutional Governance Quick Assessment</h1>
     <p class="lp-lead">16 questions and 80 evidence-based Yes/No statements from the Institutional Governance Maturity Assessment toolkit: two questions from each of the eight pillars, one statement for each maturity level. Answer each statement as it is true today and see an indicative maturity score, a red/amber/green view of each pillar and your five priority areas, with the specific gaps behind them.</p>
+    <p class="qa-meta gov-ladder"><b>How the governance toolkits fit together:</b> start with this free Quick Assessment (16 questions, about 15 minutes), then the <a href="/toolkits.html#governance-61">Executive Edition</a> ($49, all 61 questions scored 1 to 5, about an hour), then the <a href="/ngo-governance-assessment-tool.html">Professional Edition</a> ($149, the same 61 questions tested against 711 evidence criteria). Finished the free check? The <a href="https://sunilfca.gumroad.com/l/governance-board-report?utm_source=website&amp;utm_medium=site&amp;utm_campaign=quick-assessment-ladder">Governance Board Report</a> ($9) turns those same answers into a Board plan. It adds to the free check; it is not a separate assessment.</p>
     <p class="qa-meta">About 10–15 minutes · you can stop and come back: your answers stay in this browser and are never sent anywhere · <a href="#" id="qa-clear">clear my answers</a></p>
   </div>
 </section>
@@ -535,7 +536,7 @@ footer .disclaimer{margin:0; max-width:80ch;}
       var weak=pav.filter(function(x){return x[1]<3.5;}).slice(0,2);
       var why;
       if(weak.length){why='Your weakest areas in this check: '+weak.map(function(x){return '<b>'+x[0]+'</b> ('+x[1].toFixed(2)+')';}).join(' and ')+'. This check asked '+(weak.length>1&&weak[0][2]===weak[1][2]?weak[0][2]+' question'+(weak[0][2]===1?'':'s')+' on each':weak.map(function(x){return x[2];}).join(' and ')+' question'+((weak.length===1&&weak[0][2]===1)?'':'s'))+'; the full toolkit asks '+weak.map(function(x){return FULLQ[x[0]];}).join(' and ')+', so you see exactly what is missing and what to fix first.';}
-      else{why='No pillar came out red or amber on the '+nq+' questions you answered. This check samples 16 of the 60 questions; the full toolkit tests the other 44, so you can confirm the picture holds across the whole institution.';}
+      else{why='No pillar came out red or amber on the '+nq+' questions you answered. This check samples 16 of the 61 questions; the full toolkit tests the other 45, so you can confirm the picture holds across the whole institution.';}
       var h;
       if(score<3)h={k:'executive',name:'Institutional Governance Toolkit, Executive Edition',price:'$49',page:'/toolkits.html#governance-61',
         lead:'At your level, a quick Board-level score is the most useful first step.',
