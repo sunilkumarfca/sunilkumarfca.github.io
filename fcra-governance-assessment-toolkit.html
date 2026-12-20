@@ -236,6 +236,14 @@ footer .disclaimer{margin:0; max-width:80ch;}
 .lp-final p{color:#C9CED6; margin-top:8px;}
 .lp-final .btn{border-color:var(--paper); color:var(--paper);} .lp-final .btn.primary{background:var(--paper); color:var(--ink);}
 @media (max-width:700px){ .lp-steps{grid-template-columns:1fr;} .lp-prod{padding:22px 20px;} }
+
+/* Standard product layout: "At a glance" box, same rows on every paid product page (20 Dec 2026) */
+.lp-glance{border:1px solid var(--line); background:#fff; padding:22px 26px; margin:0;}
+.lp-glance h2{font-size:1.2rem; margin:0 0 12px;}
+.lp-glance dl{display:grid; grid-template-columns:minmax(130px,190px) 1fr; gap:10px 22px; margin:0;}
+.lp-glance dt{font-weight:600; color:var(--ink);}
+.lp-glance dd{margin:0;}
+@media (max-width:640px){.lp-glance dl{grid-template-columns:1fr; gap:2px 0;} .lp-glance dd{margin-bottom:10px;}}
 </style>
 <script type="application/ld+json">
 {
@@ -506,6 +514,23 @@ footer .disclaimer{margin:0; max-width:80ch;}
     <div class="lp-buy"><a class="btn primary" href="https://sunilfca.gumroad.com/l/fcra-governance-toolkit?utm_source=website&amp;utm_medium=site&amp;utm_campaign=fcra-governance-assessment-toolkit">Buy FCRA Compliance Oversight for Boards<small>$99</small></a><a class="btn" href="#" hidden style="display:none" data-inr-tool="FGT" data-inr-open="/fcra-governance-toolkit/">Pay in rupees (UPI, cards)<small data-inr-price></small></a><a class="btn" href="/fcra-governance-sample-report.pdf">See a sample report<small>PDF, 4 pages</small></a></div>
     <p class="lp-trust">Opens in your browser · 12-month licence, one organisation, up to 3 devices · <a href="/toolkits.html#checkout-notes">not useful? full refund within 7 days</a> · <a href="/toolkits.html#choose">compare all toolkits</a></p>
     <p class="lp-trust">Not sure yet? Start with the free <a href="/fcra-compliance-essentials.html">FCRA Compliance Essentials</a> check: 50 checks, your gaps on screen, and a pointer to the toolkit that matches them.</p>
+  </div>
+</section>
+
+<section class="lp-sec" style="padding-top:0;" id="at-a-glance">
+  <div class="wrap">
+    <div class="lp-glance">
+      <h2>FCRA Compliance Oversight for Boards at a glance</h2>
+      <dl>
+        <dt>Who it is for</dt><dd>Boards, trustees and Audit Committees of FCRA-registered NGOs, trusts and Section 8 companies, and the CEOs and CFOs who report to them. India only.</dd>
+        <dt>Problem it solves</dt><dd>A funder or inspector asks how your Board oversees foreign contribution, and the minutes say little. You score that oversight and build the evidence an audit looks for.</dd>
+        <dt>Sample output</dt><dd><a href="/fcra-governance-sample-report.pdf">Board &amp; CEO report for a fictional NGO (PDF, 4 pages)</a> &middot; <a href="https://youtu.be/XKq6P5rE3MU" rel="noopener">watch it in 43 seconds</a></dd>
+        <dt>What is included</dt><dd>40 questions, 6 pillars and 411 evidence-based criteria. Board &amp; CEO report, the five most significant actions, action plan, assurance report, year-on-year trend and audit log. A web app that opens in your browser.</dd>
+        <dt>Limits</dt><dd>India only. It tests Board oversight, not each requirement of the Act (that is the <a href="/fcra-compliance-toolkit.html">FCRA Compliance Toolkit</a>). A management self-assessment, not legal advice, an audit or a compliance certificate. One organisation, 12 months, up to 3 devices, for internal use.</dd>
+        <dt>Price</dt><dd>$99, one-time payment</dd>
+        <dt>Refund</dt><dd>Not useful? Full refund within 7 days, no questions.</dd>
+      </dl>
+    </div>
   </div>
 </section>
 

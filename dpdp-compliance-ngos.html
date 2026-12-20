@@ -236,6 +236,14 @@ footer .disclaimer{margin:0; max-width:80ch;}
 .lp-final p{color:#C9CED6; margin-top:8px;}
 .lp-final .btn{border-color:var(--paper); color:var(--paper);} .lp-final .btn.primary{background:var(--paper); color:var(--ink);}
 @media (max-width:700px){ .lp-steps{grid-template-columns:1fr;} .lp-prod{padding:22px 20px;} }
+
+/* Standard product layout: "At a glance" box, same rows on every paid product page (20 Dec 2026) */
+.lp-glance{border:1px solid var(--line); background:#fff; padding:22px 26px; margin:0;}
+.lp-glance h2{font-size:1.2rem; margin:0 0 12px;}
+.lp-glance dl{display:grid; grid-template-columns:minmax(130px,190px) 1fr; gap:10px 22px; margin:0;}
+.lp-glance dt{font-weight:600; color:var(--ink);}
+.lp-glance dd{margin:0;}
+@media (max-width:640px){.lp-glance dl{grid-template-columns:1fr; gap:2px 0;} .lp-glance dd{margin-bottom:10px;}}
 </style>
 <script type="application/ld+json">
 {
@@ -491,6 +499,23 @@ footer .disclaimer{margin:0; max-width:80ch;}
     <p class="lp-lead">India's Digital Personal Data Protection Act makes the Board and management accountable for personal data, not just IT. NGOs hold a great deal of it: beneficiaries, donors, staff and volunteers. The DPDP Act Toolkit for NGOs gives you a scored, evidence-based view of your position and the specific gaps to close.</p>
     <div class="lp-buy"><a class="btn primary" href="https://sunilfca.gumroad.com/l/DPDPCompliance?utm_source=website&amp;utm_medium=site&amp;utm_campaign=dpdp-compliance-ngos">Buy DPDP Act Toolkit<small>$100</small></a><a class="btn" href="https://sunilfca.gumroad.com/l/ComplianceToolkitsBundle?utm_source=website&amp;utm_medium=site&amp;utm_campaign=dpdp-compliance-ngos">Buy Bundle with both FCRA toolkits<small>$399</small></a></div>
     <p class="lp-trust">Opens in your browser · 12-month licence, one organisation, up to 3 devices · <a href="/dpdp-sample-report.pdf">see a sample report (PDF, 6 pages)</a> · <a href="/toolkits.html#checkout-notes">not useful? full refund within 7 days</a> · <a href="/toolkits.html#choose">compare all toolkits</a></p>
+  </div>
+</section>
+
+<section class="lp-sec" style="padding-top:0;" id="at-a-glance">
+  <div class="wrap">
+    <div class="lp-glance">
+      <h2>DPDP Act Toolkit at a glance</h2>
+      <dl>
+        <dt>Who it is for</dt><dd>NGOs, trusts and nonprofits in India that hold beneficiary, donor, staff or volunteer data. Also small and mid-size companies that hold customer or staff data. India only.</dd>
+        <dt>Problem it solves</dt><dd>Your donor and beneficiary lists hold personal data, and nobody can say what the DPDP Act asks of you. You find the gaps to close before the duties apply.</dd>
+        <dt>Sample output</dt><dd><a href="/dpdp-sample-report.pdf">Report for a fictional NGO (PDF, 6 pages)</a></dd>
+        <dt>What is included</dt><dd>A web assessment built around the Act&rsquo;s actual requirements. It scores your compliance position, flags the specific gaps to close, and gives a Board report and an action plan. Opens in your browser.</dd>
+        <dt>Limits</dt><dd>India only (DPDP Act 2023). Not legal advice: take specific legal advice on how provisions and timelines apply to you. The content reflects the law as at the date shown in the toolkit. One organisation, 12 months, up to 3 devices, for internal use.</dd>
+        <dt>Price</dt><dd>$100, one-time payment, or in the $399 bundle with both FCRA toolkits</dd>
+        <dt>Refund</dt><dd>Not useful? Full refund within 7 days, no questions.</dd>
+      </dl>
+    </div>
   </div>
 </section>
 
