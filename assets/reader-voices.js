@@ -6,7 +6,7 @@
    approves it. Emails are never shown on the site or stored in this repository.
    If ENDPOINT is empty, the boxes show an email link instead. */
 (function(){
-  var ENDPOINT = ''; // Google Apps Script web app URL (ends in /exec). Set after setup.
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwPpfiSqXBOEbbcThw4ZNJvrIYMvCYVkshXayL4sbKfFhgb3ltytCBQQp61Ry4RVXFd/exec'; // Google Apps Script web app URL (ends in /exec). Set after setup.
   var CONTACT = 'sunil@sunilkumarfca.com';
 
   function track(name, params){ if (typeof gtag === 'function') gtag('event', name, params || {}); }
