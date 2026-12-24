@@ -7,6 +7,8 @@ pages are not on the website until this script moves them out, on or after their
 For each page due, the script:
   - moves the page to the site root,
   - adds it to stories.html (From the field / From readers), latest.html (keeps ten), feed.xml and sitemap.xml.
+A json with a "url" field and no page (kind "notice") only adds a Latest and feed entry
+pointing to that url, e.g. the reader story invitation.
 Run by .github/workflows/publish-scheduled.yml every morning at 7:00 IST.
 """
 import datetime, html, json, os, re, shutil, sys
@@ -46,14 +48,18 @@ def add_to_stories(m):
     wr('stories.html', s)
 
 
+def link(m):
+    return m.get('url') or '/%s.html' % m['slug']
+
+
 def add_to_latest(m):
     s = rd('latest.html')
     anchor = '<section>\n  <div class="wrap">\n'
     i = s.index(anchor) + len(anchor)
     block = ('    <div class="post">\n      <div class="date">%s</div>\n'
-             '      <h3><a href="/%s.html" style="color:inherit; text-decoration:none;">%s</a></h3>\n'
-             '      <p>%s</p>\n      <p><a href="/%s.html">Read →</a></p>\n    </div>\n') % (
-        m['nice'], m['slug'], html.escape(m['title']), html.escape(m['desc']), m['slug'])
+             '      <h3><a href="%s" style="color:inherit; text-decoration:none;">%s</a></h3>\n'
+             '      <p>%s</p>\n      <p><a href="%s">Read →</a></p>\n    </div>\n') % (
+        m['nice'], link(m), html.escape(m['title']), html.escape(m['desc']), link(m))
     s = s[:i] + block + s[i:]
     # keep the ten newest
     posts = [x.start() for x in re.finditer(r'    <div class="post">\n', s)]
@@ -68,7 +74,7 @@ def add_to_feed(m):
     s = rd('feed.xml')
     d = datetime.date.fromisoformat(m['date'])
     pub = d.strftime('%a, %d %b %Y') + ' 07:00:00 +0530'
-    url = 'https://sunilkumarfca.com/%s.html' % m['slug']
+    url = 'https://sunilkumarfca.com' + link(m)
     item = ('  <item>\n    <title>%s</title>\n    <link>%s</link>\n    <guid isPermaLink="true">%s</guid>\n'
             '    <pubDate>%s</pubDate>\n    <description>%s</description>\n  </item>\n') % (
         html.escape(m['title']), url, url, pub, html.escape(m['desc']))
@@ -98,11 +104,15 @@ if os.path.isdir(SCHED):
             if not f.endswith('.json'):
                 continue
             m = json.load(open(os.path.join(path, f), encoding='utf-8'))
-            shutil.move(os.path.join(path, m['slug'] + '.html'), os.path.join(ROOT, m['slug'] + '.html'))
-            add_to_stories(m)
-            add_to_latest(m)
-            add_to_feed(m)
-            add_to_sitemap(m)
+            if m.get('url'):
+                add_to_latest(m)
+                add_to_feed(m)
+            else:
+                shutil.move(os.path.join(path, m['slug'] + '.html'), os.path.join(ROOT, m['slug'] + '.html'))
+                add_to_stories(m)
+                add_to_latest(m)
+                add_to_feed(m)
+                add_to_sitemap(m)
             os.remove(os.path.join(path, f))
             done += 1
             print('Published', m['slug'])
