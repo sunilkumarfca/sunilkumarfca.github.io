@@ -161,11 +161,12 @@ V.checks = () => {
 V.activity = () => {
   const d = D();
   $('#view').innerHTML = header('Activity table for the detailed activity report', 'One row per project or activity, from FCRA-only data: grant → project → activity → location → amount → FCRA purpose → evidence. Amounts in ₹.') +
+    `<div class="card small"><b>The activity report is uploaded as a separate document.</b> Show only activities done and paid from foreign contribution. Leave out CSR grant activities and anything paid from local funds. The report must match the FCRA books of accounts and the audited FCRA financial statements: the ties below and on the Line-wise ties tab test this.</div>` +
     `<div class="card" id="tbl"></div><div class="card" id="aud"></div>`;
   const diff = r => { const a = num(r.amount), b = num(r.donor); if (a === null || b === null) return ''; const v = a - b; return v ? `<span style="color:var(--bad)">${inr(v)}</span>${String(r.expl||'').trim() ? '' : ' ' + st('Red')}` : inr(0); };
   const sum = k => rows => inr(rows.reduce((t, r) => t + (num(r[k]) || 0), 0));
   Pack.tableEditor($('#tbl'), 'act', [
-    {k:'grant', label:'Grant / donor', w:140}, {k:'project', label:'Project', w:130}, {k:'activity', label:'Activity', w:150},
+    {k:'grant', label:'Grant / donor', w:140}, {k:'paidFrom', label:'Paid from', type:'select', opts:['FCRA account','CSR grant','Other local funds'], w:130}, {k:'project', label:'Project', w:130}, {k:'activity', label:'Activity', w:150},
     {k:'state', label:'State / UT', w:110}, {k:'loc', label:'District / location', w:130}, {k:'purpose', label:'Registered FCRA purpose', w:150},
     {k:'period', label:'Period (from - to)', w:120}, {k:'outputs', label:'Outputs and outcomes', w:180}, {k:'benef', label:'Beneficiaries (no.)', type:'number', w:110},
     {k:'amount', label:'Amount utilised', type:'number', w:120}, {k:'assets', label:'Fresh assets', type:'number', w:110}, {k:'admin', label:'Admin expenses', type:'number', w:110},
@@ -177,7 +178,8 @@ V.activity = () => {
     $('#aud').innerHTML = `<div class="grid3">
       <div><label class="f" for="audv">Total FC utilised per audited FC statements (₹)</label><input type="number" step="any" id="audv" value="${esc(d.audited)}"></div>
       <div><label class="f">Activity table total</label><div style="padding-top:8px;font-weight:600;">${inr(x.actTotal)}</div></div>
-      <div><label class="f">Difference (should be nil before filing)</label><div style="padding-top:8px;font-weight:600;" id="audd">${x.audDiff === null ? '—' : inr(x.audDiff) + ' ' + st(x.audDiff === 0 ? 'Green' : 'Red')}</div></div></div>`;
+      <div><label class="f">Difference (should be nil before filing)</label><div style="padding-top:8px;font-weight:600;" id="audd">${x.audDiff === null ? '—' : inr(x.audDiff) + ' ' + st(x.audDiff === 0 ? 'Green' : 'Red')}</div></div></div>
+      ${(() => { const n = d.act.filter(r => num(r.amount) && r.paidFrom !== 'FCRA account').length; return n ? `<p style="color:var(--bad);font-weight:600;margin-bottom:0;">${n} row${n > 1 ? 's are' : ' is'} not marked as paid from the FCRA account. Take CSR and local-fund activities out of the report.</p>` : ''; })()}`;
     $('#audv').oninput = e => { d.audited = e.target.value; Pack.save(); };
     $('#audv').onchange = drawAud;
   }
@@ -292,7 +294,8 @@ const TIE_FIELDS = {
   dtype: [['dInst','Institutional donors'],['dInd','Individual donors'],['dInter','Donor-advised funds, online platforms and other intermediaries']],
   inc: [['interest','Interest received on FC accounts and deposits (receipts basis, as in the FC Receipt & Payment account)'],['otherInc','Other income from FC or FC assets (rent, sale of FC assets)']],
   util: [['uProg','Programme / project expenses'],['uAdmin','Administrative expenses'],['uCap','Capital expenditure (fresh assets bought from FC)']],
-  misc: [['bankRecd','FC received as per the designated account bank statement'],['transfers','FC transferred to any other person or organisation'],['prevUtil','FC utilised in the previous year (2024-25)'],['assetAdd','Additions to the FC asset register this year (movable and immovable)'],['assetDisp','Gross value of FC assets sold, transferred or written off (not depreciation)']]
+  rp: [['rpProg','Programme expenses per audited FC Receipt & Payment account (excluding fixed assets)'],['rpAdmin','Administrative expenses per audited FC Receipt & Payment account (classified under Rule 5)'],['rpCap','Purchase of fixed assets per audited FC Receipt & Payment account'],['ieProg','Programme expenses per audited Income & Expenditure account (for the reconciliation only)']],
+  misc: [['bankRecd','FC received as per the designated account bank statement'],['booksUtil','Total FC utilised as per the FCRA books of accounts (ledgers)'],['transfers','FC transferred to any other person or organisation'],['prevUtil','FC utilised in the previous year (2024-25)'],['assetAdd','Additions to the FC asset register this year (movable and immovable)'],['assetDisp','Gross value of FC assets sold, transferred or written off (not depreciation)']]
 };
 function T(){ const d = D(); if (!d.ties) d.ties = {}; return d.ties; }
 const tn = k => num(T()[k]);
@@ -320,6 +323,16 @@ function ties(){
   add('Utilisation', 'Administrative expenses = admin column of the activity table', tn('uAdmin'), d.act.some(r => num(r.admin) !== null) ? actAdmin : null, 'Admin cost shown project-wise must add up to the admin head.');
   add('Utilisation', 'Administrative expenses = total in the 20% test', tn('uAdmin'), x.adminTotal || null, 'The 20% test and the return must use the same admin figure.');
   add('Utilisation', 'Capital expenditure = fresh assets column of the activity table', tn('uCap'), d.act.some(r => num(r.assets) !== null) ? actAssets : null, 'Fresh assets must also appear in the FC asset register.');
+  /* Added 24 Dec 2026: activity report as a separate upload, and heads tied to the audited FC Receipt & Payment account (FC-4 is on a receipts basis) */
+  add('Activity report', 'Activity table total = FC utilised per FCRA books of accounts', x.actTotal || null, tn('booksUtil'), 'The separate activity report must show what the FCRA ledgers show, no more and no less.');
+  { const n = actRows.length ? actRows.filter(r => r.paidFrom !== 'FCRA account').length : null;
+    R.push({grp:'Activity report', label:"Activity rows not marked 'Paid from: FCRA account' (CSR or local funds)", a: n, b: 0, v: n, count: true, s: n === null ? 'Pending' : n ? 'Check' : 'OK', why:'Show only activities done and paid from FC. CSR grant and local-fund activities stay out of the FCRA activity report.'}); }
+  add('Utilisation', 'Programme expenses = audited FC Receipt & Payment account', tn('uProg'), tn('rpProg'), 'FC-4 is on a receipts basis: take the figure from the Receipt & Payment account, not the Income & Expenditure account.');
+  add('Utilisation', 'Administrative expenses = audited FC Receipt & Payment account (Rule 5)', tn('uAdmin'), tn('rpAdmin'), 'Salaries of staff who manage the activities and office running costs are administrative under Rule 5. Fixed assets are not.');
+  add('Utilisation', 'Capital expenditure (fresh assets, item 3(b)) = fixed assets bought per audited FC Receipt & Payment account', tn('uCap'), tn('rpCap'), 'An asset bought from FC, such as a computer, must show in 3(b), not as nil and not inside administrative expenses.');
+  { const a = tn('ieProg'), b = tn('rpProg'), why = String(t.ieReason || '').trim();
+    const s_ = (a === null || b === null) ? 'Pending' : (Math.round(a - b) === 0 || why) ? 'OK' : 'Check';
+    R.push({grp:'Utilisation', label:'Programme expenses: Income & Expenditure vs Receipt & Payment, difference explained', a, b, v: (a === null || b === null) ? null : Math.round(a - b), s: s_, why: t.cashBasis === 'Yes' ? 'Books on a cash basis: the two should agree, apart from non-cash items such as depreciation. Write the reason for any other difference in block 13.' : 'Write a short reconciliation in block 13 (for example depreciation, outstanding expenses, advances) and keep the working on file.'}); }
   /* Added 23 Dec 2026 from the FC-4 working template (portal layout, Sections 2-4 and 8) */
   add('Receipts', 'Receipts by purpose, item 2(ii)(b) (total) = receipts by quarter (total)', tsum(TIE_FIELDS.purp), recQ, 'Every receipt needs a purpose category; the purpose-wise table must add up to FC received.');
   add('Balances', 'Project-wise previous balances, item 3(a) = opening balance', tn('projPrev'), open, "The project-wise table in 3(a) must start from last year's closing FC balance.");
@@ -364,6 +377,10 @@ V.ties = () => {
     block('8. Project-wise balances (item 3(a))', 'proj', 'Totals of the previous-balance and year-end balance columns of the project-wise table in 3(a).') +
     block('9. Fixed deposit movements (item 4(i))', 'fdm') +
     block('10. Other figures', 'misc') +
+    `<div class="card"><h3 style="margin-top:0;">13. Audited FC Receipt &amp; Payment account</h3><p class="small muted">FC-4 is on a receipts basis, so the heads come from the audited FC Receipt &amp; Payment account. Under Rule 5 of the FCRA Rules 2011, salaries and travel of staff who manage the activities, and office running costs (communication, utilities, stationery, rent, vehicles, legal, professional and audit fees), are administrative. Salaries of staff who deliver the programme, such as trainers, are programme costs. Dues and subscriptions, communication and miscellaneous expenses are administrative; move a line to programme only where it is directly for the stated objectives, with the reason documented. Please confirm the split with your auditor.</p><p class="small muted"><b>Good practice</b> (not a requirement of the Rules): keep a written overhead / FCRA administrative expenses policy, approved by the Board, and allocate shared costs on the same basis every year, not changed to fit the year's figures.</p><div class="grid3">${TIE_FIELDS.rp.map(fld).join('')}</div>
+      <div style="margin-top:12px;"><label class="f" for="t-cash">Are the FCRA books kept on a cash basis?</label><select id="t-cash" data-tx="cashBasis" style="max-width:200px;"><option value=""></option>${['Yes','No'].map(o => `<option${t.cashBasis === o ? ' selected' : ''}>${o}</option>`).join('')}</select>
+      <p class="small muted" style="margin:4px 0 0;">If Yes, the Income &amp; Expenditure and Receipt &amp; Payment programme figures should agree, apart from non-cash items such as depreciation. If No, write a short reconciliation below.</p></div>
+      <label class="f" for="t-ier" style="margin-top:12px;">Reason for any difference between the Income &amp; Expenditure and Receipt &amp; Payment programme figures</label><textarea id="t-ier" rows="3" data-tx="ieReason">${esc(t.ieReason || '')}</textarea></div>` +
     `<div class="card"><h3 style="margin-top:0;">11. Declarations and disclosures</h3><label class="f" for="t-d10">Has the association made administrative expenses exceeding 20% of FC received? (your answer in FC-4)</label>
       <select id="t-d10" data-tx="decl10" style="max-width:200px;"><option value=""></option>${['Yes','No'].map(o => `<option${t.decl10 === o ? ' selected' : ''}>${o}</option>`).join('')}</select>
       <div class="grid3" style="margin-top:12px;">
@@ -376,11 +393,11 @@ V.ties = () => {
       <div><label class="f" for="t-regS">Registered States / UTs</label><textarea id="t-regS" rows="6" data-tx="regStates">${esc(t.regStates || '')}</textarea></div></div></div>`;
   const draw = () => {
     const y = ties();
-    Object.keys(TIE_FIELDS).forEach(k => { const s = tsum(TIE_FIELDS[k]); const el = $('#tot-' + k); if (el) el.innerHTML = s === null ? '' : '<b>Total: ' + inr(s) + '</b>'; });
+    Object.keys(TIE_FIELDS).filter(k => k !== 'rp').forEach(k => { const s = tsum(TIE_FIELDS[k]); const el = $('#tot-' + k); if (el) el.innerHTML = s === null ? '' : '<b>Total: ' + inr(s) + '</b>'; });
     const ok = y.R.filter(r => r.s === 'OK').length, chk = y.R.filter(r => r.s === 'Check').length;
     $('#tieres').innerHTML = `<div class="card"><div class="kpis"><div class="kpi"><div class="v">${ok} / ${y.R.length}</div><div class="l">Ties showing OK</div></div><div class="kpi"><div class="v">${chk}</div><div class="l">Ties to check</div></div></div>
     <div class="tablewrap"><table><thead><tr><th>Area</th><th>Tie</th><th class="num">Line</th><th class="num">Should agree with</th><th class="num">Difference</th><th>Status</th><th>Why it matters</th></tr></thead><tbody>
-    ${y.R.map(r => { const money = r.grp !== 'Registration' && r.grp !== 'Declaration' && r.grp !== 'Disclosure'; const f = v => v === null || v === undefined ? '—' : money ? inr(v) : v; return `<tr><td>${esc(r.grp)}</td><td><b>${esc(r.label)}</b></td><td class="num">${f(r.a)}</td><td class="num">${r.b === null ? '—' : f(r.b)}</td><td class="num">${r.money ? '' : f(r.v)}</td><td>${st(r.s === 'OK' ? 'Green' : r.s === 'Check' ? 'Red' : '')} ${r.s === 'Pending' ? '<span class="small muted">Pending input</span>' : ''}</td><td class="small">${esc(r.why)}</td></tr>`; }).join('')}
+    ${y.R.map(r => { const money = !r.count && r.grp !== 'Registration' && r.grp !== 'Declaration' && r.grp !== 'Disclosure'; const f = v => v === null || v === undefined ? '—' : money ? inr(v) : v; return `<tr><td>${esc(r.grp)}</td><td><b>${esc(r.label)}</b></td><td class="num">${f(r.a)}</td><td class="num">${r.b === null ? '—' : f(r.b)}</td><td class="num">${r.money ? '' : f(r.v)}</td><td>${st(r.s === 'OK' ? 'Green' : r.s === 'Check' ? 'Red' : '')} ${r.s === 'Pending' ? '<span class="small muted">Pending input</span>' : ''}</td><td class="small">${esc(r.why)}</td></tr>`; }).join('')}
     </tbody></table></div></div>`;
   };
   document.querySelectorAll('[data-t]').forEach(i => { i.oninput = () => { T()[i.dataset.t] = i.value; Pack.save(); draw(); }; });
@@ -427,7 +444,7 @@ V.board = () => {
 
 PACK.exports = [
   {label:'Download checks (CSV)', file:'fc4-readiness-checks.csv', rows: () => [['ID','Stage','Check','Reference','Owner','Target date','Status','Evidence / notes']].concat(allChecks().map(c => [c.id, c.stage, c.text, c.ref, owner(c), target(c), status(c), (D().checks[c.id]||{}).notes || '']))},
-  {label:'Download activity table (CSV)', file:'fc4-activity-table.csv', rows: () => [['Grant / donor','Project','Activity','State / UT','District / location','FCRA purpose','Period','Outputs and outcomes','Beneficiaries','Amount utilised','Fresh assets','Admin expenses','Amount in donor report','Explanation','Evidence']].concat(D().act.map(r => [r.grant,r.project,r.activity,r.state,r.loc,r.purpose,r.period,r.outputs,r.benef,r.amount,r.assets,r.admin,r.donor,r.expl,r.ev]))},
+  {label:'Download activity table (CSV)', file:'fc4-activity-table.csv', rows: () => [['Grant / donor','Paid from','Project','Activity','State / UT','District / location','FCRA purpose','Period','Outputs and outcomes','Beneficiaries','Amount utilised','Fresh assets','Admin expenses','Amount in donor report','Explanation','Evidence']].concat(D().act.map(r => [r.grant,r.paidFrom,r.project,r.activity,r.state,r.loc,r.purpose,r.period,r.outputs,r.benef,r.amount,r.assets,r.admin,r.donor,r.expl,r.ev]))},
   {label:'Download ultimate donors (CSV)', file:'fc4-ultimate-donors.csv', rows: () => [['Intermediary','Type','Amount received','Date requested','Reminder','Date received','Ultimate donor','Address','Email','Amount for donor','Status','Notes']].concat(D().ud.map(r => [r.inter,r.type,r.amt,r.req,r.rem,r.recd,r.name,r.addr,r.email,r.damt,udStatus(r),r.notes]))}
 ];
 Pack.start();
