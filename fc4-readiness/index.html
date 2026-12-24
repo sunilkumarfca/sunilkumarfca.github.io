@@ -106,7 +106,7 @@ V.start = () => {
   const d = D(), x = m();
   $('#view').innerHTML = `
   <div class="card">
-    ${header('Get FC-4 for 2025-26 ready, reviewed and filed', 'The FCRA Amendment Rules 2026 (notified 22 June 2026) added new FC-4 disclosures: website and social media, ultimate donors behind intermediaries, publications, a detailed activity report with locations and amounts, and UDINs. Information that was never collected during the year is hard to rebuild in December, so this pack starts in October.')}
+    ${header('Get FC-4 for 2025-26 ready, reviewed and filed', 'The FCRA Amendment Rules 2026 (notified 22 June 2026) added new FC-4 disclosures: website and social media, ultimate donors behind intermediaries, publications, project-wise activity details with locations and amounts, and UDINs. Information that was never collected during the year is hard to rebuild in December, so this pack starts in October.')}
     <div class="grid3">
       <div><label class="f" for="org">Organisation name (shown on the Board summary)</label><input type="text" id="org" value="${esc(d.org)}"></div>
       <div><label class="f" for="due">FC-4 due date</label><input type="date" id="due" value="${esc(d.due)}"></div>
@@ -160,8 +160,8 @@ V.checks = () => {
 /* ---------- Activity table ---------- */
 V.activity = () => {
   const d = D();
-  $('#view').innerHTML = header('Activity table for the detailed activity report', 'One row per project or activity, from FCRA-only data: grant → project → activity → location → amount → FCRA purpose → evidence. Amounts in ₹.') +
-    `<div class="card small"><b>The activity report is uploaded as a separate document.</b> Show only activities done and paid from foreign contribution. Leave out CSR grant activities and anything paid from local funds. The report must match the FCRA books of accounts and the audited FCRA financial statements: the ties below and on the Line-wise ties tab test this.</div>` +
+  $('#view').innerHTML = header('Activity table for FC-4 project-wise activity details', 'One row per project or activity, from FCRA-only data: grant → project → activity → location → amount → FCRA purpose → evidence. Amounts in ₹.') +
+    `<div class="card small"><b>There is no separate activity report to upload with FC-4, and none is mandatory.</b> This table feeds the project-wise details in the form (item 3(a)) and is your working record. Attaching an activity report to the CA certificate is possible but not advisable. Show only activities done and paid from foreign contribution. Leave out CSR grant activities and anything paid from local funds. The table must match the FCRA books of accounts and the audited FCRA financial statements: the ties below and on the Line-wise ties tab test this.</div>` +
     `<div class="card" id="tbl"></div><div class="card" id="aud"></div>`;
   const diff = r => { const a = num(r.amount), b = num(r.donor); if (a === null || b === null) return ''; const v = a - b; return v ? `<span style="color:var(--bad)">${inr(v)}</span>${String(r.expl||'').trim() ? '' : ' ' + st('Red')}` : inr(0); };
   const sum = k => rows => inr(rows.reduce((t, r) => t + (num(r[k]) || 0), 0));
@@ -323,10 +323,10 @@ function ties(){
   add('Utilisation', 'Administrative expenses = admin column of the activity table', tn('uAdmin'), d.act.some(r => num(r.admin) !== null) ? actAdmin : null, 'Admin cost shown project-wise must add up to the admin head.');
   add('Utilisation', 'Administrative expenses = total in the 20% test', tn('uAdmin'), x.adminTotal || null, 'The 20% test and the return must use the same admin figure.');
   add('Utilisation', 'Capital expenditure = fresh assets column of the activity table', tn('uCap'), d.act.some(r => num(r.assets) !== null) ? actAssets : null, 'Fresh assets must also appear in the FC asset register.');
-  /* Added 24 Dec 2026: activity report as a separate upload, and heads tied to the audited FC Receipt & Payment account (FC-4 is on a receipts basis) */
-  add('Activity report', 'Activity table total = FC utilised per FCRA books of accounts', x.actTotal || null, tn('booksUtil'), 'The separate activity report must show what the FCRA ledgers show, no more and no less.');
+  /* Added 24 Dec 2026: activity table ties, and heads tied to the audited FC Receipt & Payment account (FC-4 is on a receipts basis) */
+  add('Activity table', 'Activity table total = FC utilised per FCRA books of accounts', x.actTotal || null, tn('booksUtil'), 'The project-wise details in FC-4 must show what the FCRA ledgers show, no more and no less.');
   { const n = actRows.length ? actRows.filter(r => r.paidFrom !== 'FCRA account').length : null;
-    R.push({grp:'Activity report', label:"Activity rows not marked 'Paid from: FCRA account' (CSR or local funds)", a: n, b: 0, v: n, count: true, s: n === null ? 'Pending' : n ? 'Check' : 'OK', why:'Show only activities done and paid from FC. CSR grant and local-fund activities stay out of the FCRA activity report.'}); }
+    R.push({grp:'Activity table', label:"Activity rows not marked 'Paid from: FCRA account' (CSR or local funds)", a: n, b: 0, v: n, count: true, s: n === null ? 'Pending' : n ? 'Check' : 'OK', why:'Show only activities done and paid from FC. CSR grant and local-fund activities stay out of the FC-4 project-wise details.'}); }
   add('Utilisation', 'Programme expenses = audited FC Receipt & Payment account', tn('uProg'), tn('rpProg'), 'FC-4 is on a receipts basis: take the figure from the Receipt & Payment account, not the Income & Expenditure account.');
   add('Utilisation', 'Administrative expenses = audited FC Receipt & Payment account (Rule 5)', tn('uAdmin'), tn('rpAdmin'), 'Salaries of staff who manage the activities and office running costs are administrative under Rule 5. Fixed assets are not.');
   add('Utilisation', 'Capital expenditure (fresh assets, item 3(b)) = fixed assets bought per audited FC Receipt & Payment account', tn('uCap'), tn('rpCap'), 'An asset bought from FC, such as a computer, must show in 3(b), not as nil and not inside administrative expenses.');
