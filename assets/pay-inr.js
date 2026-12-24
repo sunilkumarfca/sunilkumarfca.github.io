@@ -81,7 +81,7 @@ async function buy(tool, openPath){
     rzp.open();
   }catch(e){ alertBox('Could not reach the payment service. Please check your connection and try again.'); }
 }
-const NAMES = {FC4:'FC-4 Annual Return Readiness Pack', FC6F:'FC-6F Purposes and States Pack', FGT:'FCRA Compliance Oversight for Boards', FCC:'FCRA Compliance Toolkit', F20:'FCRA 20% Admin Expense Monitor', FBR:'FCRA Board Resolutions Pack'};
+const NAMES = {FC4:'FC-4 Annual Return Readiness Pack', FC6F:'FC-6F Purposes and States Pack', FGT:'FCRA Compliance Oversight for Boards', FCC:'FCRA Compliance Toolkit', F20:'FCRA 20% Admin Expense Monitor', FBR:'FCRA Board Resolutions Pack', FMC:'FCRA in Five Lessons', MAIN:'Institutional Governance Toolkit, Professional Edition', IGQ:'Institutional Governance Toolkit, Executive Edition', DPDP:'DPDP Act Toolkit for NGOs', DONOR:'Funding Shock Early-Warning Sheet', GBR:'Governance Board Report', BCD:'FCRA and Data Protection Compliance Bundle', BFR:'Funder-Ready Starter Bundle'};
 const nameOf = t => NAMES[t] || 'Toolkit licence';
 function alertBox(msg){
   const d = document.createElement('div');
