@@ -1,0 +1,41 @@
+name: Publish scheduled stories
+
+# Approved story pages wait in _scheduled/YYYY-MM-DD/ (not served by the website).
+# Every morning at 7:00 IST this moves any page that is due onto the site and adds it to
+# the Stories page, Latest, the RSS feed, the sitemap and the site search.
+on:
+  schedule:
+    - cron: '30 1 * * *'   # 01:30 UTC = 07:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publish pages that are due
+        run: python3 tools/publish-scheduled.py
+      - name: Rebuild search index
+        run: python3 tools/build-search-index.py
+      - name: Commit and push if anything was published
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing due today"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish scheduled stories"
+          git push
+          # Ask GitHub Pages to rebuild, in case a push by this workflow does not start a build.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
