@@ -447,13 +447,15 @@ function calc(){
  card(R,'Key-person risk',hol?['High: finance depends on you','Medium: partly depends on you','Low to medium','Low: the system carries it'][hol-1]:'',hol?(hol<=1?'bad':hol<=2?'mid':'good'):null,true);
  card(R,'Time on Run',run?['Very high','High','Balanced','Low'][run-1]:'',run?(run<=1?'bad':run===2?'mid':'good'):null,true,run?(run<=2?'Little time left to build the function.':'Time left to build, explore and renew.'):null);
  card(R,'Trust built before it is needed',tr?['Not yet','Started','Regular'][tr-1]:'',tr?(tr===1?'bad':tr===2?'mid':'good'):null,true);
- var mv=$('qMove');mv.innerHTML='';var m=null;
- if(qw&&qw.min<=2)m=['Protect your '+qw.txt.split(' (')[0].toLowerCase()+' health first.','A sustainable finance leader is a control for the institution, not a luxury for the individual. Pick one small step this week and put a date on it.'];
- else if(hol&&hol<=2)m=['Build a function that does not depend on you.','Name the three processes that depend most on you, write each one down and hand it to a named person. The holiday test in the deep dive walks you through it.'];
- else if(tr===1)m=['Make the invisible visible.','Pick one risk or assumption your CEO or Board has not seen, such as funding concentration or months of reserves, and put it on one page at the next meeting.'];
- else if(run&&run<=2)m=['Free up time to build.','List your week in the deep dive and mark what you could stop, simplify, delegate, systemise or automate.'];
- else if(qw||hol||run||tr)m=['Invest in your own development.','Your base looks sound. Choose one area beyond your current competence and plan how you will grow it this year.'];
- if(m){mv.appendChild(el('p',{style:'margin:0 0 4px'},'')).appendChild(el('strong',null,'Your first move: '+m[0]));mv.appendChild(el('p',{style:'margin:0'},m[1]));mv.hidden=false;}else mv.hidden=true;
+ var mv=$('qMove');mv.innerHTML='';var mvs=[];
+ if(qw&&qw.min<=2)mvs.push(['Protect your '+qw.txt.split(' (')[0].toLowerCase()+' health.','A sustainable finance leader is a control for the institution, not a luxury. This week, choose one small step (for example a fixed sleep time in close week, or one call with a trusted peer) and put a date on it.']);
+ if(hol&&hol<=2)mvs.push(['Build a function that does not depend on you.','Write down the one process only you can run today. Name the person who will cover it, walk them through it once, and plan a test while you are on leave in the next 3 months.']);
+ if(tr===1)mvs.push(['Make the invisible visible.','Pick one risk or assumption your CEO or Board has not seen, such as funding concentration, months of reserves or a weak control. Put it on one page with the numbers at the next meeting, with what you propose.']);
+ if(run&&run<=2)mvs.push(['Free up time to build.','List your three biggest Run tasks. For each, ask: can I stop it, simplify it, delegate it, systemise it or automate it? Move at least two hours a week to Build.']);
+ if(!mvs.length&&(qw||hol||run||tr))mvs.push(['Invest in your own development.','Your base looks sound. Choose one area beyond your current competence, such as data, AI or Board communication, and plan how you will grow it this year.']);
+ if(mvs.length){mv.appendChild(el('p',{style:'margin:0 0 8px'})).appendChild(el('strong',null,mvs.length>1?'Your action plan for the next 30 days (most important first)':'Your action for the next 30 days'));
+  var ol=el('ol',{style:'margin:0;padding-left:20px'});mvs.slice(0,3).forEach(function(m){var li=el('li',{style:'margin-bottom:6px'});li.appendChild(el('strong',null,m[0]+' '));li.appendChild(document.createTextNode(m[1]));ol.appendChild(li);});mv.appendChild(ol);
+  mv.appendChild(el('p',{'class':'note',style:'margin:8px 0 0'},'Take the check again next month to see what has moved.'));mv.hidden=false;}else mv.hidden=true;
  /* health tables */
  var out={};
  ['ph','fh'].forEach(function(p){var vals=DIMS.map(function(d,i){return lvlNum(v(p+'_r'+i));});var w=weakest(DIMS.map(function(d){return d[0];}),vals);var noev=0,low=0;
