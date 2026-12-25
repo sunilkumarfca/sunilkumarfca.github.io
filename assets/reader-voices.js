@@ -1,6 +1,7 @@
 /* Reader comments and reader stories for sunilkumarfca.com.
    - Comments box: <div class="reader-comments" data-page="page-slug"></div>
    - Story form:   <div id="story-form"></div>
+   - Contact form: <div id="contact-form"></div>
    Comments and stories go to a private Google Sheet through a Google Apps Script
    web app owned by the site owner. Nothing shows on the site until the owner
    approves it. Emails are never shown on the site or stored in this repository.
@@ -134,12 +135,47 @@
     box.appendChild(form);
   }
 
+  /* ---------- Contact form ---------- */
+  function renderContactForm(box){
+    if (!ENDPOINT) return; // the email address on the page is enough
+    var form = el('form', {'class':'rv-form', novalidate:''});
+    var twrap = el('label', {'class':'rv-field'});
+    twrap.appendChild(el('span', null, 'What is it about?'));
+    var topic = el('select', {name:'topic'});
+    ['Question before buying', 'Help using a book or toolkit', 'Licence key or access', 'Refund', 'Something else'].forEach(function(t){
+      topic.appendChild(el('option', {value:t}, t));
+    });
+    twrap.appendChild(topic);
+    form.appendChild(twrap);
+    var name = field(form, 'Your name', 'name', 'text', {required:true, max:80, auto:'name'});
+    var email = field(form, 'Your email (we reply here)', 'email', 'email', {required:true, max:120, auto:'email'});
+    var ref = field(form, 'Payment ID or checkout email (only for a purchase)', 'ref', 'text', {max:120, hint:'Rupee payments: the Razorpay ID starting with pay_. Gumroad: the email you used at checkout.'});
+    var message = field(form, 'Your message', 'message', 'textarea', {required:true, max:4000, rows:6});
+    honeypot(form);
+    form.appendChild(el('p', {'class':'rv-note'}, 'Your details are used only to reply to you and are never shown on the site. See the privacy page.'));
+    var btn = el('button', {type:'submit', 'class':'btn primary'}, 'Send message');
+    form.appendChild(btn);
+    var msg = el('p', {'class':'rv-msg', role:'status'});
+    form.appendChild(msg);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!name.value.trim() || !/\S+@\S+\.\S+/.test(email.value) || message.value.trim().length < 10){
+        msg.textContent = 'Please fill in your name, email and message.'; return;
+      }
+      btn.disabled = true; msg.textContent = 'Sending...';
+      send({type:'contact', topic:topic.value, name:name.value.trim(), email:email.value.trim(), ref:ref.value.trim(), message:message.value.trim(), website:form.website.value},
+        function(){ form.reset(); msg.textContent = 'Thank you. Your message has reached Sunil. You will get a reply by email within 2 business days.'; btn.disabled = false; track('contact_form', {topic:topic.value}); },
+        function(){ msg.textContent = 'Sorry, it did not send. Please email ' + CONTACT + '.'; btn.disabled = false; });
+    });
+    box.appendChild(form);
+  }
+
   var css = '.reader-comments{margin:48px 0 24px;padding-top:28px;border-top:1px solid var(--line,#D9D3C7);max-width:720px}' +
     '.reader-comments h2{font-size:1.5rem;margin-bottom:14px}.rv-form h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.2rem;margin:24px 0 10px}' +
     '.rv-item{padding:14px 0;border-bottom:1px solid var(--line,#D9D3C7)}.rv-meta{margin:0;color:var(--slate,#5B6472);font-size:.88rem}.rv-text{margin:4px 0 0;white-space:pre-line}' +
     '.rv-reply{margin:10px 0 0 18px;padding-left:12px;border-left:2px solid var(--brass,#8A6A32)}' +
     '.rv-form{max-width:720px}.rv-field{display:block;margin:0 0 14px}.rv-field span{display:block;font-size:.95rem;margin-bottom:4px}' +
-    '.rv-field input,.rv-field textarea{width:100%;padding:10px;font:inherit;border:1px solid var(--line,#D9D3C7);border-radius:2px;background:#fff}' +
+    '.rv-field input,.rv-field textarea,.rv-field select{width:100%;padding:10px;font:inherit;border:1px solid var(--line,#D9D3C7);border-radius:2px;background:#fff}' +
     '.rv-field small{display:block;color:var(--slate,#5B6472);margin-top:4px}.rv-check{display:flex;gap:10px;align-items:flex-start;margin:6px 0 18px;font-size:.95rem}' +
     '.rv-check input{margin-top:5px}.rv-note{color:var(--slate,#5B6472);font-size:.92rem}.rv-msg{min-height:1.4em;margin-top:12px}' +
     '.rv-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.rv-form button[disabled]{opacity:.6}';
@@ -148,4 +184,6 @@
   document.querySelectorAll('.reader-comments').forEach(renderComments);
   var sf = document.getElementById('story-form');
   if (sf) renderStoryForm(sf);
+  var cf = document.getElementById('contact-form');
+  if (cf) renderContactForm(cf);
 })();
