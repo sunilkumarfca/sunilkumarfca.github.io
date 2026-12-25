@@ -172,7 +172,7 @@ details.settings input{width:80px;}
     <div class="view-switch noprint" role="group" aria-label="How much time do you have?">
       <button type="button" data-view="quick" aria-pressed="true"><b>Quick check · 2 minutes</b><span>Is one decision ready? Eight taps, a readiness result and a 30-day action plan.</span></button>
       <button type="button" data-view="deep" aria-pressed="false"><b>Short version · 15 to 20 minutes (free)</b><span>Decide, allocate effort and money, see full cost, track commitments and learn from results. With a Board summary.</span></button>
-      <button type="button" data-view="full" aria-pressed="false"><b>Full version · 45 minutes</b><span>Adds financial resilience, team capacity, process leverage and a ten-year readiness test.</span></button>
+      <button type="button" data-view="full" aria-pressed="false"><b>Full version · 45 minutes</b><span>Adds funding resilience, team capacity, process leverage and a ten-year readiness test.</span></button>
     </div>
 
     <!-- QUICK CHECK -->
@@ -263,6 +263,7 @@ details.settings input{width:80px;}
         <div id="frIn" class="row3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px"></div>
         <h3>Indicators</h3>
         <div class="scroll"><table class="grid-t" id="frT"></table></div>
+        <p class="note">How long could you keep going if your largest funder stopped, or income fell by a quarter? The <a href="/toolkits.html?utm_source=website&amp;utm_medium=tool&amp;utm_campaign=roe-org-tool#funding-shock">Funding Shock sheet</a> tests cash runway and reserves under real shock scenarios.</p>
       </section>
 
       <section class="roe-step full" data-step="6">
@@ -377,13 +378,9 @@ var DST=['Exploring','Ready to decide','Decided','On hold','Stopped'];
 var TIERS=['Protect','Grow','Maintain','Explore'];var TDEF={Protect:35,Grow:30,Maintain:25,Explore:10};
 var XST=['Not started','In progress','Complete','On hold','Stopped'];
 var R5=['1','2','3','4','5'];var MOVES=['Continue','Adapt','Stop','Test','Defer'];
-var FRIN=[['fr_inc','Total annual income'],['fr_big','Income from the largest single funder'],['fr_top3','Income from the top three funders'],['fr_multi','Multi-year committed income (signed, next year onwards)'],['fr_restr','Restricted income (tied to projects)'],['fr_cash','Cash and bank balances'],['fr_cost','Average monthly operating cost'],['fr_unres','Unrestricted reserves'],['fr_ohrec','Overheads recovered from funders'],['fr_ohinc','Total overheads incurred']];
+var FRIN=[['fr_inc','Total annual income'],['fr_big','Income from the largest single funder'],['fr_restr','Restricted income (tied to projects)'],['fr_ohrec','Overheads recovered from funders'],['fr_ohinc','Total overheads incurred']];
 var FRI=[['Largest funder share of income',function(g){return g('fr_big')/g('fr_inc');},'%',0.25,0.4,1,'High concentration raises dependency risk.'],
- ['Top three funders share',function(g){return g('fr_top3')/g('fr_inc');},'%',0.5,0.7,1,'Losing one of the top three would hurt.'],
- ['Multi-year committed share',function(g){return g('fr_multi')/g('fr_inc');},'%',0.4,0.2,-1,'Lower means less predictability.'],
  ['Restricted share of income',function(g){return g('fr_restr')/g('fr_inc');},'%',0.6,0.8,1,'High restriction limits flexibility.'],
- ['Cash runway (months of cost)',function(g){return g('fr_cash')/g('fr_cost');},'m',6,3,-1,'How long you could run on cash alone.'],
- ['Unrestricted reserves (months of cost)',function(g){return g('fr_unres')/g('fr_cost');},'m',3,1,-1,'Your buffer for shocks you can use freely.'],
  ['Overhead recovery rate',function(g){return g('fr_ohrec')/g('fr_ohinc');},'%',0.8,0.6,-1,'Below 100% means you subsidise funders\' programmes.']];
 var WB=['Fine','Stretched','Overloaded'];
 var PMOVE=['Keep as it is','Stop','Simplify','Delegate','Systemise','Automate'];
@@ -571,7 +568,7 @@ function example(){function dt(days){var d=new Date();d.setDate(d.getDate()+days
  c0_p:'150000',c0_f:'40000',c0_g:'30000',c0_s:'25000',c1_p:'120000',c1_f:'50000',c1_g:'30000',c1_s:'20000',
  x0_c:'Sign lease for the new centre',x0_f:'Get three quotes and a legal review of the lease',x0_o:'Programme Director',x0_d:dt(45),x0_s:'In progress',x0_b:'Board approval of the budget',x1_c:'Talk to the funder about renewal',x1_f:'Ask for a meeting',x1_o:'',x1_d:dt(20),x1_s:'Not started',
  r0_d:'Renew the scholarship programme for another year',r0_q:'4',r0_e:'3',r0_o:'2',r0_a:'Partly',r0_m:'Adapt',r0_x:'Largest funder paid a quarter late',r0_l:'Cash timing, not programme quality, drove the result',
- fr_inc:'12000000',fr_big:'3600000',fr_top3:'7200000',fr_multi:'4000000',fr_restr:'8400000',fr_cash:'3000000',fr_cost:'1000000',fr_unres:'1500000',fr_ohrec:'900000',fr_ohinc:'1300000',
+ fr_inc:'12000000',fr_big:'3600000',fr_restr:'8400000',fr_ohrec:'900000',fr_ohinc:'1300000',
  k0_t:'Programme delivery',k0_n:'420',k0_a:'380',k0_w:'Stretched',k0_g:'Data analysis',k0_x:'Recruit a part-time analyst',k1_t:'Finance',k1_n:'300',k1_a:'260',k1_w:'Overloaded',k1_x:'Automate donor receipts',
  l0_p:'Manual donor receipts',l0_h:'30',l0_n:'Yes',l0_j:'Low',l0_m:'Automate',l0_r:'70',l1_p:'Monthly report re-typed for each funder',l1_h:'20',l1_n:'Yes',l1_j:'Medium',l1_m:'Systemise',l1_r:'50',
  yt0:'Grant-dependent; two funders give 60% of income',y0:'At risk',y1:'At risk',y2:'Adequate',y3:'At risk',y4:'Adequate',y5:'Adequate',y6:'Adequate',y7:'Inadequate'};}
