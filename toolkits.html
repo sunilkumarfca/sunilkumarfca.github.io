@@ -161,6 +161,11 @@ section.alt{background:var(--paper-raised);}
 .item .buy .alt-link:hover{color:var(--brass-dark);}
 .item .info .pending{color:var(--slate); font-size:0.82rem; font-style:italic; display:block; margin-top:8px;}
 .item .buy a:hover{color:var(--brass-dark);}
+.item .buy a[href*="gumroad.com/l/"], .item .buy a[data-inr-tool]{display:inline-block; min-width:15em; box-sizing:border-box; text-align:center; padding:8px 14px; border-radius:6px; font-size:0.9rem; line-height:1.3;}
+.item .buy a[href*="gumroad.com/l/"]{background:var(--ink); color:#fff; border:1px solid var(--ink);}
+.item .buy a[href*="gumroad.com/l/"]:hover{background:var(--brass-dark); border-color:var(--brass-dark); color:#fff;}
+.item .buy a[data-inr-tool]{background:#fff; color:var(--ink); border:1px solid var(--brass);}
+.item .buy a[data-inr-tool]:hover{background:#F6F1E7; color:var(--ink);}
 .placeholder-note{color:var(--slate); font-size:0.94rem; font-style:italic; padding:20px 0; border-top:1px solid var(--line);}
 
 .notes-list{margin:0; padding:0; list-style:none; color:var(--slate); font-size:0.94rem; max-width:64ch;}
@@ -208,7 +213,7 @@ footer .disclaimer{margin:0; max-width:80ch;}
 @media (max-width: 560px){
   .audience{grid-template-columns:1fr;}
   .item{flex-direction:column;}
-  .item .buy{text-align:left;}
+  .item .buy{text-align:left; align-items:flex-start;}
   .stat-strip{gap:32px;}
   .trust-bar{gap:16px;}
 }
