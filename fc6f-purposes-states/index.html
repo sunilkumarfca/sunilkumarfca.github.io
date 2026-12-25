@@ -100,9 +100,9 @@ function m(){
   const tieAmber = d.tie.filter(r => tieStatus(r) === 'Amber').length;
   const tieRows = d.tie.filter(r => String(r.act || '').trim()).length;
   const otherLate = d.other.filter(r => otherStatus(r).startsWith('Late')).length;
-  const combos = pI * (sR + sI) + pR * sI;
-  const fee = 300 * combos;
-  return {cs, applicable, done, over, pR, pI, pD, sR, sI, sD, below, notFilled, tieRed, tieAmber, tieRows, otherLate, fee, combos};
+  const fee = 300 * sI;          // FC-6F: Rs 300 per State/UT included
+  const fee6b = 300 * pI;        // FC-6B: Rs 300 per new purpose (separate form)
+  return {cs, applicable, done, over, pR, pI, pD, sR, sI, sD, below, notFilled, tieRed, tieAmber, tieRows, otherLate, fee, fee6b};
 }
 function otherStatus(r){
   if (!r.changed) return '';
@@ -259,8 +259,9 @@ V.res = () => {
       <div><label class="f" for="rd">Resolution date</label><input type="date" id="rd" value="${esc(d.resDate)}"></div>
     </div></div>
   <div class="card"><h3>Fee</h3><p class="small muted">${esc(C().guide.fee)}</p>
-    <div class="kpis"><div class="kpi"><div class="v">${x.combos}</div><div class="l">New purpose and State/UT combinations</div></div>
-    <div class="kpi"><div class="v">${inr(x.fee)}</div><div class="l">Fee at Rs 300 per combination</div></div></div>
+    <div class="kpis"><div class="kpi"><div class="v">${x.sI}</div><div class="l">States/UTs being included (FC-6F)</div></div>
+    <div class="kpi"><div class="v">${inr(x.fee)}</div><div class="l">FC-6F fee at Rs 300 per State/UT</div></div>
+    <div class="kpi"><div class="v">${inr(x.fee6b)}</div><div class="l">FC-6B fee: ${x.pI} new purpose(s) at Rs 300 each</div></div></div>
     <div class="grid3" style="margin-top:12px;">
       <div><label class="f" for="fd">Date FC-6F filed</label><input type="date" id="fd" value="${esc(d.filed)}"></div>
       <div><label class="f" for="ak">Acknowledgement number</label><input type="text" id="ak" value="${esc(d.ack)}"></div>
@@ -286,7 +287,7 @@ V.board = () => {
     ['FC-4 rows outside FC-6F choices, unexplained', x.tieRed, x.tieRows ? (x.tieRed ? 'Red' : 'Green') : '', 'Fix before FC-4 is filed.'],
     ['Other FC-6 changes filed late', x.otherLate, x.otherLate ? 'Red' : 'Green', 'Each change has its own form and time limit.'],
     ['Governing body resolution', d.resDate ? fmtDate(d.resDate) : 'Not yet passed', d.resDate ? 'Green' : 'Amber', 'Pass before filing.'],
-    ['Fee for new combinations', inr(x.fee), '', x.combos + ' new purpose and State/UT combinations at Rs 300 each.']
+    ['FC-6F fee (States/UTs included)', inr(x.fee), '', x.sI + ' State/UT(s) at Rs 300 each. New purposes go on FC-6B: ' + inr(x.fee6b) + ' (' + x.pI + ' at Rs 300 each).']
   ];
   const sts = rows.map(r => r[2]).filter(Boolean);
   const overall = sts.includes('Red') ? 'Red' : sts.includes('Amber') ? 'Amber' : 'Green';
