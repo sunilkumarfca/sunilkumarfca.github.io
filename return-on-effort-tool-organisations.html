@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CA Sunil Kumar, FCA">
 <meta property="og:title" content="Return on Effort Tool for organisations">
-<meta property="og:description" content="Is your organisation's effort going where it matters? A 2-minute decision check and a free short version, from the book Optimise Your Return on Effort.">
+<meta property="og:description" content="Is your organisation's effort going where it matters? A 2-minute decision check and a free deep dive, from the book Optimise Your Return on Effort.">
 <meta property="og:url" content="https://sunilkumarfca.com/return-on-effort-tool-organisations.html">
 <meta property="og:image" content="https://sunilkumarfca.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -122,7 +122,6 @@ details.settings input{width:80px;}
 }
 .flag{margin-top:4px;} .act .out .tag{margin:2px 2px 0 0;}
 .grid-t textarea{min-height:40px; font-size:.88rem;}
-.paynote{border:1px dashed var(--brass); background:#FFFBF0; padding:10px 14px; margin:0 0 18px; font-size:.9rem;}
 </style>
 <link rel="stylesheet" href="/site-search.css">
 </head>
@@ -140,7 +139,6 @@ details.settings input{width:80px;}
       <a href="/courses.html">Courses</a>
       <a href="/watch.html">Watch</a>
       <a href="/notes.html">Knowledge</a>
-      <a href="/stories.html">Stories</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
     </nav>
@@ -171,8 +169,7 @@ details.settings input{width:80px;}
 
     <div class="view-switch noprint" role="group" aria-label="How much time do you have?">
       <button type="button" data-view="quick" aria-pressed="true"><b>Quick check · 2 minutes</b><span>Is one decision ready? Eight taps, a readiness result and a 30-day action plan.</span></button>
-      <button type="button" data-view="deep" aria-pressed="false"><b>Short version · 15 to 20 minutes (free)</b><span>Decide, allocate effort and money, see full cost, track commitments and learn from results. With a Board summary.</span></button>
-      <button type="button" data-view="full" aria-pressed="false"><b>Full version · 45 minutes</b><span>Adds funding resilience, team capacity, process leverage and a ten-year readiness test.</span></button>
+      <button type="button" data-view="deep" aria-pressed="false"><b>Deep dive · 15 to 20 minutes</b><span>Decide, allocate effort and money, see full cost, track commitments and learn from results. With a Board summary.</span></button>
     </div>
 
     <!-- QUICK CHECK -->
@@ -186,8 +183,8 @@ details.settings input{width:80px;}
       <div class="cards" id="qRes"></div>
       <div class="deepnote" id="qMove"></div>
       <div class="deepnote">
-        <p style="margin:0 0 8px;"><strong>What a 2-minute check cannot see.</strong> It does not compare where your hours and money actually go with what you say matters, show the hidden backbone cost of each programme, or track whether decisions turned out well. The short version does, free.</p>
-        <button class="btn sm primary noprint" id="qDeep" type="button">Continue in the short version →</button>
+        <p style="margin:0 0 8px;"><strong>What a 2-minute check cannot see.</strong> It does not compare where your hours and money actually go with what you say matters, show the hidden backbone cost of each programme, or track whether decisions turned out well. The deep dive does, free.</p>
+        <button class="btn sm primary noprint" id="qDeep" type="button">Continue in the deep dive →</button>
       </div>
     </section>
 
@@ -256,41 +253,7 @@ details.settings input{width:80px;}
         <div class="cards" id="rvRes"></div>
       </section>
 
-      <section class="roe-step full" data-step="5">
-        <div class="paynote noprint"><strong>Full version.</strong> Open free for now, while payment is set up. It will later become a paid add-on (about $9).</div>
-        <h2>6. Financial resilience</h2>
-        <p class="sub">Enter your figures in any currency, for the same period. The indicators and thresholds are illustrative aids added by this tool, not measures from the book. Set values that fit your funding model.</p>
-        <div id="frIn" class="row3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px"></div>
-        <h3>Indicators</h3>
-        <div class="scroll"><table class="grid-t" id="frT"></table></div>
-        <p class="note">How long could you keep going if your largest funder stopped, or income fell by a quarter? The <a href="/toolkits.html?utm_source=website&amp;utm_medium=tool&amp;utm_campaign=roe-org-tool#funding-shock">Funding Shock sheet</a> tests cash runway and reserves under real shock scenarios.</p>
-      </section>
-
-      <section class="roe-step full" data-step="6">
-        <div class="paynote noprint"><strong>Full version.</strong> Open free for now; paid add-on later.</div>
-        <h2>7. Team capacity</h2>
-        <p class="sub">Is the effort we plan realistic for the people we have?</p>
-        <div id="caRows"></div>
-        <div class="cards" id="caRes"></div>
-      </section>
-
-      <section class="roe-step full" data-step="7">
-        <div class="paynote noprint"><strong>Full version.</strong> Open free for now; paid add-on later.</div>
-        <h2>8. Process leverage</h2>
-        <p class="sub">Release effort without lowering what matters. For each repeated process, choose one move: stop, simplify, delegate, systemise or automate.</p>
-        <div id="plRows"></div>
-        <div class="cards" id="plRes"></div>
-      </section>
-
-      <section class="roe-step full" data-step="8">
-        <div class="paynote noprint"><strong>Full version.</strong> Open free for now; paid add-on later.</div>
-        <h2>9. Ten-year readiness</h2>
-        <p class="sub">A test of direction, not a forecast. If we carry on as we are, will we still be good enough ten years from now, whether the future gets better, simply continues or is disrupted?</p>
-        <div class="scroll"><table class="grid-t" id="tyT"></table></div>
-        <div class="cards" id="tyRes"></div>
-      </section>
-
-      <section class="roe-step" data-step="9">
+      <section class="roe-step" data-step="5">
         <h2>Board summary</h2>
         <p class="sub" id="cover"></p>
         <div class="cards" id="sumRes"></div>
@@ -378,18 +341,10 @@ var DST=['Exploring','Ready to decide','Decided','On hold','Stopped'];
 var TIERS=['Protect','Grow','Maintain','Explore'];var TDEF={Protect:35,Grow:30,Maintain:25,Explore:10};
 var XST=['Not started','In progress','Complete','On hold','Stopped'];
 var R5=['1','2','3','4','5'];var MOVES=['Continue','Adapt','Stop','Test','Defer'];
-var FRIN=[['fr_inc','Total annual income'],['fr_big','Income from the largest single funder'],['fr_restr','Restricted income (tied to projects)'],['fr_ohrec','Overheads recovered from funders'],['fr_ohinc','Total overheads incurred']];
-var FRI=[['Largest funder share of income',function(g){return g('fr_big')/g('fr_inc');},'%',0.25,0.4,1,'High concentration raises dependency risk.'],
- ['Restricted share of income',function(g){return g('fr_restr')/g('fr_inc');},'%',0.6,0.8,1,'High restriction limits flexibility.'],
- ['Overhead recovery rate',function(g){return g('fr_ohrec')/g('fr_ohinc');},'%',0.8,0.6,-1,'Below 100% means you subsidise funders\' programmes.']];
-var WB=['Fine','Stretched','Overloaded'];
-var PMOVE=['Keep as it is','Stop','Simplify','Delegate','Systemise','Automate'];
-var TYD=['Mission relevance','Funding model','People and leadership','Systems and technology','Governance and compliance','Partnerships','Reputation and trust','Learning and adaptability'];
-var TYL=['Inadequate','At risk','Adequate'];var TYR={'Adequate':'Protect','At risk':'Strengthen','Inadequate':'Change'};
-var TABS=['Decide','Allocate','Full cost','Execute','Review','Resilience','Capacity','Leverage','Ten-year','Board summary'];
-var SHORT=[0,1,2,3,4,9],FULL=[0,1,2,3,4,5,6,7,8,9];
+var TABS=['Decide','Allocate','Full cost','Execute','Review','Board summary'];
+var SHORT=[0,1,2,3,4,5];
 var S={},step=0,tracked=false;
-function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}if(!S.view)S.view='quick';if(!S.al)S.al=3;if(!S.thr)S.thr='10';TIERS.forEach(function(t){if(S['int_'+t]===undefined)S['int_'+t]=String(TDEF[t]);});}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}if(!S.view||S.view==='full')S.view=S.view?'deep':'quick';if(!S.al)S.al=3;if(!S.thr)S.thr='10';TIERS.forEach(function(t){if(S['int_'+t]===undefined)S['int_'+t]=String(TDEF[t]);});}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(!tracked){tracked=true;if(typeof gtag==='function')gtag('event','roe_tool_used',{tool:'return_on_effort_org'});}}
 function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;}
 function $(id){return document.getElementById(id);}
@@ -437,22 +392,6 @@ function rvRow(i){var a=el('div',{'class':'act'});var r1=el('div',{'class':'row3
  var r2=el('div',{'class':'row3'});r2.appendChild(lab('Outcome quality (1 to 5)',sel('r'+i+'_o',R5)));r2.appendChild(lab('Main assumption tested?',sel('r'+i+'_a',['Yes','Partly','No'])));r2.appendChild(lab('Next move',sel('r'+i+'_m',MOVES)));a.appendChild(r2);
  var r3=el('div',{'class':'row3'});r3.appendChild(lab('Context outside our control',inp('r'+i+'_x','')));r3.appendChild(lab('What we learned',inp('r'+i+'_l','')));a.appendChild(r3);a.appendChild(el('div',{'class':'out','data-out':'r'+i}));return a;}
 for(i=0;i<3;i++)$('rvRows').appendChild(rvRow(i));
-/* financial resilience */
-FRIN.forEach(function(f){$('frIn').appendChild(lab(f[1],inp(f[0],'','number')));});
-(function(){var t=$('frT');var h=el('tr');['Indicator','Value','Watch at','Concern at','Status','What it means'].forEach(function(x){h.appendChild(el('th',null,x));});t.appendChild(h);
- FRI.forEach(function(f,i){var r=el('tr');r.appendChild(el('td',null,f[0]));r.appendChild(el('td',{'data-fr':i+'_v'}));r.appendChild(el('td',null,f[2]==='%'?pct(f[3]):f[3]+(f[3]===1?' month':' months')));r.appendChild(el('td',null,f[2]==='%'?pct(f[4]):f[4]+(f[4]===1?' month':' months')));r.appendChild(el('td',{'data-fr':i+'_s'}));r.appendChild(el('td',{style:'font-size:.85rem;color:var(--slate)'},f[6]));t.appendChild(r);});})();
-/* capacity */
-function caRow(i){var a=el('div',{'class':'act'});var r1=el('div',{'class':'row3'});r1.appendChild(lab('Team or function',inp('k'+i+'_t',i===0?'e.g. Programme delivery':'')));r1.appendChild(lab('Hours needed a month',inp('k'+i+'_n','','number')));r1.appendChild(lab('Hours available a month',inp('k'+i+'_a','','number')));a.appendChild(r1);
- var r2=el('div',{'class':'row3'});r2.appendChild(lab('How the team is coping',sel('k'+i+'_w',WB)));r2.appendChild(lab('Key skill gap',inp('k'+i+'_g','')));r2.appendChild(lab('Action',inp('k'+i+'_x','')));a.appendChild(r2);a.appendChild(el('div',{'class':'out','data-out':'k'+i}));return a;}
-for(i=0;i<4;i++)$('caRows').appendChild(caRow(i));
-/* leverage */
-function plRow(i){var a=el('div',{'class':'act'});var r1=el('div',{'class':'row3'});r1.appendChild(lab('Repeated process',inp('l'+i+'_p',i===0?'e.g. Manual donor receipts':'')));r1.appendChild(lab('Hours a month',inp('l'+i+'_h','','number')));r1.appendChild(lab('Still needed?',sel('l'+i+'_n',['Yes','No','Not sure'])));a.appendChild(r1);
- var r2=el('div',{'class':'row3'});r2.appendChild(lab('How much judgement it needs',sel('l'+i+'_j',['Low','Medium','High'])));r2.appendChild(lab('Chosen move',sel('l'+i+'_m',PMOVE)));r2.appendChild(lab('Share of hours it would free (%)',inp('l'+i+'_r','','number')));a.appendChild(r2);a.appendChild(el('div',{'class':'out','data-out':'l'+i}));return a;}
-for(i=0;i<4;i++)$('plRows').appendChild(plRow(i));
-/* ten-year */
-(function(){var t=$('tyT');var h=el('tr');['Area','Where we are today','Good enough for 10 years?','Response','Next action'].forEach(function(x){h.appendChild(el('th',null,x));});t.appendChild(h);
- TYD.forEach(function(a,i){var r=el('tr');r.appendChild(el('td',null,a));var b=el('td');b.appendChild(inp('yt'+i,'','area'));r.appendChild(b);var c=el('td');c.appendChild(sel('y'+i,TYL));r.appendChild(c);r.appendChild(el('td',{'data-out':'y'+i}));var d=el('td');d.appendChild(inp('ya'+i,'','area'));r.appendChild(d);t.appendChild(r);});})();
-
 /* binding */
 function bindAll(){document.querySelectorAll('[data-k]').forEach(function(f){if(f._b)return;f._b=1;var ev=(f.tagName==='SELECT'||f.type==='date')?'change':'input';f.addEventListener(ev,function(){S[f.getAttribute('data-k')]=f.value;save();if(/^a\d+_n$/.test(f.getAttribute('data-k')))fcDirty=true;calc();});});}
 var fcDirty=true;
@@ -472,7 +411,7 @@ function calc(){
  var weak=[];ans.forEach(function(x,i){if(x===1)weak.push(i);});ans.forEach(function(x,i){if(x===2)weak.push(i);});
  card(R,'Weakest lens',weak.length?LENS[weak[0]][1]:'',weak.length?'bad':null,true);
  card(R,'Full cost known',fc?FCQ[fc-1]:'',fc?(fc===3?'good':fc===2?'mid':'bad'):null,true,fc&&fc<3?'Budgets often miss 20 to 40% of the real cost. Check it before deciding.':null);
- var mv=$('qMove');mv.innerHTML='';var steps=[];weak.forEach(function(i){steps.push([LENS[i][1]+'.',LENS[i][3]]);});if(fc&&fc<3)steps.splice(Math.min(2,steps.length),0,['Full cost.','Ask finance to add a fair share of staff, finance, governance and systems time to the direct budget. The short version has a full-cost sheet for this.']);
+ var mv=$('qMove');mv.innerHTML='';var steps=[];weak.forEach(function(i){steps.push([LENS[i][1]+'.',LENS[i][3]]);});if(fc&&fc<3)steps.splice(Math.min(2,steps.length),0,['Full cost.','Ask finance to add a fair share of staff, finance, governance and systems time to the direct budget. The deep dive has a full-cost sheet for this.']);
  if(nA&&!steps.length)steps.push(['Decide, and set a review date.','Your decision looks ready. Write down what you expect to see in six months, and review it then: was the decision sound, and was the result good?']);
  if(steps.length){mv.appendChild(el('p',{style:'margin:0 0 8px'})).appendChild(el('strong',null,steps.length>1?'Your action plan for the next 30 days (most important first)':'Your action for the next 30 days'));var ol=el('ol',{style:'margin:0;padding-left:20px'});steps.slice(0,3).forEach(function(m){var li=el('li',{style:'margin-bottom:6px'});li.appendChild(el('strong',null,m[0]+' '));li.appendChild(document.createTextNode(m[1]));ol.appendChild(li);});mv.appendChild(ol);
   if(score<5&&nA>=4)mv.appendChild(el('p',{'class':'note',style:'margin:8px 0 0'},'If the decision cannot wait, take the smallest step you can undo, such as a pilot or a time-limited trial, and decide fully later.'));mv.hidden=false;}else mv.hidden=true;
@@ -519,22 +458,6 @@ function calc(){
   else if(q>=4&&oc>=4)rd2=['Sound decision, good outcome: keep the process','good'];
   else rd2=['Mixed: review the specifics',''];ro.appendChild(tag(rd2[0],rd2[1]));}
  var rr=$('rvRes');rr.innerHTML='';card(rr,'Decisions reviewed',rn?String(rn):'');card(rr,'Sound decision, poor outcome',rn?String(spo):'');card(rr,'Weak decision, good outcome',rn?String(wgo):'');card(rr,'Untested assumptions',rn?String(unt):'',rn?(unt?'mid':'good'):null);
- /* resilience */
- var frc=0,frn=0;FRI.forEach(function(f,i){var g=function(k){var x=num(k);return x===null?NaN:x;};var x=f[1](g);var vc=document.querySelector('[data-fr="'+i+'_v"]'),sc=document.querySelector('[data-fr="'+i+'_s"]');sc.innerHTML='';
-  if(!isFinite(x)){vc.textContent='';sc.appendChild(el('span',{'class':'nf'},'Not yet filled'));return;}frn++;vc.textContent=f[2]==='%'?pct(x):(Math.round(x*10)/10)+' months';
-  var st=f[5]>0?(x>=f[4]?'Concern':x>=f[3]?'Watch':'OK'):(x<=f[4]?'Concern':x<=f[3]?'Watch':'OK');if(st==='Concern')frc++;sc.appendChild(tag(st,st==='OK'?'good':st==='Watch'?'mid':'bad'));});
- /* capacity */
- var sh2=0,ov=0,kn=0;for(i=0;i<4;i++){var ko=document.querySelector('[data-out="k'+i+'"]');ko.innerHTML='';if(!String(v('k'+i+'_t')).trim())continue;kn++;var nd=num('k'+i+'_n'),av=num('k'+i+'_a');if(v('k'+i+'_w')==='Overloaded')ov++;
-  if(nd!==null&&av!==null&&av>0){var d=nd-av;if(d>0)sh2+=d;ko.appendChild(document.createTextNode((d>0?'Short by '+fmt(d)+' hours a month':'Spare '+fmt(-d)+' hours a month')+' · use '+pct(nd/av)+' '));ko.appendChild(tag(nd/av>1.1?'Over capacity':nd/av>0.95?'At the limit':'Room to spare',nd/av>1.1?'bad':nd/av>0.95?'mid':'good'));}}
- var cr=$('caRes');cr.innerHTML='';card(cr,'Shortfall (hours a month)',kn?fmt(sh2):'',kn?(sh2?'bad':'good'):null);card(cr,'Teams overloaded',kn?String(ov):'',kn?(ov?'bad':'good'):null);
- /* leverage */
- var lh=0,ln=0;for(i=0;i<4;i++){var lo=document.querySelector('[data-out="l'+i+'"]');lo.innerHTML='';if(!String(v('l'+i+'_p')).trim())continue;ln++;var hh=num('l'+i+'_h'),jj=v('l'+i+'_j'),nn=v('l'+i+'_n');
-  var sug=nn==='No'?'Stop':jj==='Low'&&hh!==null&&hh>=10?'Automate or systemise':jj==='Low'?'Systemise':jj==='Medium'?'Simplify or delegate':jj==='High'?'Keep with the right person; simplify where you can':'';
-  if(sug){lo.appendChild(document.createTextNode('Suggested (tool-added): '));lo.appendChild(tag(sug,''));}var rp=num('l'+i+'_r');if(hh!==null&&rp!==null&&v('l'+i+'_m')&&v('l'+i+'_m')!=='Keep as it is'){var rel=hh*Math.min(100,Math.max(0,rp))/100*12;lh+=rel;lo.appendChild(document.createTextNode(' · frees about '+fmt(rel)+' hours a year'));}}
- var lr=$('plRes');lr.innerHTML='';card(lr,'Hours freed a year',ln?fmt(lh):'',null,false,ln?'Put them into Protect or Grow work, not more of the same.':null);
- /* ten-year */
- var cnt={Protect:0,Strengthen:0,Change:0},ny=0;TYD.forEach(function(a,i){var c=document.querySelector('[data-out="y'+i+'"]');c.innerHTML='';var x=v('y'+i);if(!x)return;ny++;var r=TYR[x];cnt[r]++;c.appendChild(tag(r,r==='Protect'?'good':r==='Strengthen'?'mid':'bad'));});
- var yr=$('tyRes');yr.innerHTML='';card(yr,'Protect',ny?String(cnt.Protect):'');card(yr,'Strengthen',ny?String(cnt.Strengthen):'');card(yr,'Change',ny?String(cnt.Change):'',ny?(cnt.Change?'bad':'good'):null);
  /* summary */
  var sr=$('sumRes');sr.innerHTML='';
  card(sr,'Decision under review',String(v('d_dec')).trim()||String(v('q_dec')).trim(),null,true,dl?'Readiness: '+dl+' ('+nl+' of 7 lenses)':(rd?'Quick check: '+rd:null));
@@ -542,12 +465,11 @@ function calc(){
  card(sr,'Share of full cost outside budgets',nfc&&fct?pct(fcout/fct):'');
  card(sr,'Commitments overdue',xn?xo+' of '+xn:'');
  card(sr,'Decisions reviewed',rn?String(rn):'',null,false,spo?spo+(spo===1?' sound decision with a poor outcome':' sound decisions with a poor outcome'):null);
- if(S.view==='full'){card(sr,'Financial indicators at Concern',frn?frc+' of '+frn:'');card(sr,'Capacity shortfall (hours a month)',kn?fmt(sh2):'');card(sr,'Hours freed a year by leverage',ln?fmt(lh):'');card(sr,'Ten-year areas to change',ny?String(cnt.Change):'');}
  $('cover').textContent='A one-page view for the Board or leadership team, from whatever you have filled in so far. Anything blank shows "Not yet filled".';
 }
 
 /* views */
-function tabsFor(){return S.view==='full'?FULL:SHORT;}
+function tabsFor(){return SHORT;}
 function setView(vw){S.view=vw;$('quick').hidden=vw!=='quick';$('deep').hidden=vw==='quick';document.querySelectorAll('.view-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-view')===vw?'true':'false');});
  var ok=tabsFor();document.querySelectorAll('#tabs button').forEach(function(b){b.hidden=ok.indexOf(+b.getAttribute('data-t'))<0;});if(ok.indexOf(step)<0)step=0;if(vw!=='quick')go(step);calc();}
 function go(n){step=n;document.querySelectorAll('.roe-step').forEach(function(s){s.classList.toggle('on',+s.getAttribute('data-step')===step);});
