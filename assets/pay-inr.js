@@ -40,7 +40,7 @@ function askOrg(name, price){
     w.style.cssText = 'position:fixed;inset:0;background:rgba(20,24,31,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;';
     w.innerHTML = `<div style="background:#fff;max-width:440px;width:100%;border-radius:10px;padding:22px 22px 18px;font:16px/1.5 system-ui,sans-serif;color:#1c2330;box-shadow:0 10px 40px rgba(0,0,0,.25)">
       <h3 style="margin:0 0 6px;font-size:1.15rem">${name}</h3>
-      <p style="margin:0 0 14px;color:#555">${fmt(price)}, paid in rupees by UPI, card or net banking. 12-month licence, one organisation, up to 3 devices. Not useful? Full refund within 7 days, no questions.</p>
+      <p style="margin:0 0 14px;color:#555">${fmt(price)}, paid in rupees by UPI, card or net banking. 12-month licence, one organisation, up to 3 devices. Not useful? Full refund within 30 days, no questions.</p>
       <label for="inr-org" style="display:block;font-weight:600;margin-bottom:4px">Organisation name <span style="font-weight:400;color:#777">(printed on your reports, optional)</span></label>
       <input id="inr-org" type="text" maxlength="120" autocomplete="organization" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #bbb;border-radius:6px;font:inherit">
       <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
