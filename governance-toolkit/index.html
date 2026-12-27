@@ -184,7 +184,7 @@ const LEVEL_DEFS = [
 /* Reviewer clarifications (Oct 2026). Wording only: scoring is unchanged. */
 const QFIX = {
   Q1:{c:{'Significant expertise gaps exist.':'Significant expertise gaps exist: two or more key areas (finance, legal, risk, strategy, technology, programmes) have no Board member with relevant expertise.',
-         'Some relevant expertise exists.':'Relevant expertise exists in some key areas, but not all of them are covered.',
+         'Some relevant expertise exists.':'Relevant expertise exists in at least some key areas.',
          'Skills gaps are known but not formally assessed.':'Skills gaps are known, even if not yet formally assessed.',
          'Recruitment is opportunistic rather than strategic.':'Some recruitment fills known skills gaps, though not through a planned process.',
          'Skills gaps are identified and discussed.':'Skills gaps are identified and discussed (answer Yes even if no action has followed yet; acting on the gaps is tested at Level 4).'}},
@@ -205,7 +205,7 @@ const REWORDED_27DEC_L2 = {"Q4":["1.0"],"Q9":["1.1"],"Q10":["1.0"],"Q15":["1.0"]
 let reworded = 0;
 function clearReworded(){
   const done = D.reworded || [];
-  [['2026-12-27', REWORDED_27DEC], ['2026-12-27-l2', REWORDED_27DEC_L2]].forEach(([tag, map]) => { if (done.includes(tag)) return;
+  [['2026-12-27', REWORDED_27DEC], ['2026-12-27-l2', REWORDED_27DEC_L2], ['2026-12-27-q1', {Q1:['1.0']}]].forEach(([tag, map]) => { if (done.includes(tag)) return;
     Object.entries(map).forEach(([qid, ks]) => { const cr = (D.answers[qid]||{}).crit; if (!cr) return;
       ks.forEach(k => { if (cr[k]){ delete cr[k]; reworded++; } }); });
     done.push(tag); });
