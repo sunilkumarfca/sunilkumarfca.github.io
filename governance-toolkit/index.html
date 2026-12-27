@@ -199,13 +199,17 @@ const QFIX = {
    (Sunil's answers on the overlapping pairs). Answers are stored by position (level.index),
    so only the answers to these 24 positions are cleared, once. Count stays 711. */
 const REWORDED_27DEC = {"Q11":["2.1","3.0","4.0"],"Q24":["0.0","0.1","1.1","2.1","3.1"],"Q14":["1.0","2.0","2.1","4.1"],"Q15":["1.1","3.0"],"Q25":["2.1"],"Q2":["2.1"],"Q30":["2.1"],"Q27":["3.0"],"Q19":["0.1"],"Q61":["0.0"],"Q52":["4.1"],"Q38":["1.1"],"Q40":["1.0"],"Q3":["3.0"]};
+/* 27 Dec 2026 (second set): 24 Level 2 criteria that described a weakness reworded as basic practice,
+   so a fully mature organisation is not marked down. Only these 24 saved answers are cleared, once. */
+const REWORDED_27DEC_L2 = {"Q4":["1.0"],"Q9":["1.1"],"Q10":["1.0"],"Q15":["1.0"],"Q20":["1.0"],"Q21":["1.0","1.1"],"Q23":["1.0"],"Q61":["1.0"],"Q29":["1.1"],"Q30":["1.0"],"Q31":["1.0"],"Q32":["1.0"],"Q35":["1.0"],"Q38":["1.0"],"Q42":["1.0"],"Q43":["1.0"],"Q44":["1.0"],"Q46":["1.1"],"Q52":["1.0"],"Q53":["1.0"],"Q54":["1.0"],"Q57":["1.0"],"Q59":["1.0"]};
 let reworded = 0;
 function clearReworded(){
   const done = D.reworded || [];
-  if (done.includes('2026-12-27')) return;
-  Object.entries(REWORDED_27DEC).forEach(([qid, ks]) => { const cr = (D.answers[qid]||{}).crit; if (!cr) return;
-    ks.forEach(k => { if (cr[k]){ delete cr[k]; reworded++; } }); });
-  D.reworded = done.concat('2026-12-27'); save();
+  [['2026-12-27', REWORDED_27DEC], ['2026-12-27-l2', REWORDED_27DEC_L2]].forEach(([tag, map]) => { if (done.includes(tag)) return;
+    Object.entries(map).forEach(([qid, ks]) => { const cr = (D.answers[qid]||{}).crit; if (!cr) return;
+      ks.forEach(k => { if (cr[k]){ delete cr[k]; reworded++; } }); });
+    done.push(tag); });
+  D.reworded = done; save();
 }
 function applyFixes(){
   C.questions.forEach(q => { const f = QFIX[q.id]; if (!f) return;
@@ -369,7 +373,13 @@ function boardQuestionsHtml(){
   return `<h1>Four questions for the Board</h1>
     <p class="small muted">What the self-assessment indicates for the four questions a Board must be able to answer. Any related question at Level 1 makes the answer "Not yet demonstrated", however strong the rest.</p>
     <table class="bq"><tbody>${rows}</tbody></table>
-    <p style="margin:12px 0 6px;font-size:14.5px;"><b>${b4.n}. ${esc(b4.q)}</b></p>${list}`;
+    <p style="margin:12px 0 6px;font-size:14.5px;"><b>${b4.n}. ${esc(b4.q)}</b></p>${list}
+    <div class="card" style="margin-top:14px;"><p style="margin:0 0 6px;font-size:14.5px;"><b>Before something goes wrong: three questions for the Board (not scored)</b></p>
+    <p class="small">Even good governance cannot prevent every failure. Agree the answers now, before you need them.</p>
+    <ol class="small"><li>How would we know that routine monitoring is no longer enough? Which signs (for example, a qualified audit, a sudden donor query, a key person leaving, a serious complaint) would make us act at once?</li>
+    <li>Who takes charge when that happens, and who tells the full Board, and how fast?</li>
+    <li>When do we get independent advice (a lawyer, an auditor or another expert), and who can approve it without waiting for the next Board meeting?</li></ol>
+    <p class="small muted">Record the answers in the minutes and look at them again once a year.</p></div>`;
 }
 
 /* ---------- Licence and content ---------- */
@@ -482,6 +492,7 @@ function vStart(){
   $('#view').innerHTML = renewBanner() + `
   <div class="card">
     <h1>Welcome</h1>
+    <p class="muted small">A self-assessment to help the Board decide what to fix first, and to get ready for funder due diligence. It is not a funder's own assessment.</p>
     <p>This assessment covers <b>${TOTAL()} questions</b> across <b>8 governance pillars</b>. For each question, pick the level that best describes your organisation today. That takes about an hour. When you want evidence for the Board, open the detailed criteria for any question and answer Yes or No instead.</p>
     <p>The Board report opens with four questions every Board should be able to answer: are we complying with the law, are funds used for their intended purposes and as donors directed, is the Board exercising meaningful oversight, and what must we do now about the most significant risks.</p>
     <p class="muted small">Questions marked <span class="pill core">Core</span> matter most; start there if time is short. <span class="pill">Deep-dive</span> questions add depth. Both count equally in the score.</p>

@@ -309,7 +309,7 @@ footer .disclaimer{margin:0; max-width:80ch;}
   <div class="wrap">
     <span class="eyebrow">Quick Assessment · Institutional Governance</span>
     <h1>Institutional Governance</h1>
-    <p class="lp-lead">16 questions and 80 evidence-based Yes/No statements from the Institutional Governance Maturity Assessment toolkit: two questions from each of the eight pillars, one statement for each maturity level. Answer each statement as it is true today and see an indicative maturity score, a red/amber/green view of each pillar and your five priority areas, with the specific gaps behind them.</p>
+    <p class="lp-lead">16 questions and 80 evidence-based Yes/No statements from the Institutional Governance Maturity Assessment toolkit: two questions from each of the eight pillars, one statement for each maturity level. Answer each statement as it is true today and see an indicative maturity score, a red/amber/green view of each pillar and your five priority areas, with the specific gaps behind them. It is a self-assessment to help the Board decide what to fix first, and to get ready for funder due diligence; it is not a funder&rsquo;s own assessment.</p>
     <p class="qa-meta">About 10–15 minutes · you can stop and come back: your answers stay in this browser and are never sent anywhere · <a href="#" id="qa-clear">clear my answers</a></p>
   </div>
 </section>
@@ -491,6 +491,8 @@ footer .disclaimer{margin:0; max-width:80ch;}
       if(r.inc)p+='<small class="qa-warn">⚠ Your answers here look inconsistent (a weakness confirmed alongside higher-level practice). Please review.</small>';
       p+='</li>';});
     document.getElementById('qa-prio').innerHTML=p;
+    (function(){var o=document.getElementById('qa-offer');if(!o||document.getElementById('qa-board3'))return;
+      o.insertAdjacentHTML('beforebegin','<p class="qa-cover" id="qa-board3"><b>For your Board:</b> agree in advance how you would know that routine monitoring is no longer enough, who takes charge, and when you would get independent advice.</p>');})();
     (function(){var o=document.getElementById('qa-offer');if(!o)return;var h;
       if(score<3)h=['/toolkits.html#governance-61','Get a Board-ready score in an hour: Institutional Governance Toolkit, Executive Edition','$49','At this level, a quick Board-level score with your top five risks is the most useful first step.'];
       else h=['/ngo-governance-assessment-tool.html','Prepare for funder due diligence: Institutional Governance Toolkit, Professional Edition','$149','At this level, the full evidence-based assessment shows what a funder\'s due diligence would test.'];
