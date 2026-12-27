@@ -161,7 +161,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:13px;color
   <div class="wrap">
     Professional Edition, version 1.1 (web), December 2026 · © 2026 CA Sunil Kumar, FCA · <a href="https://sunilkumarfca.com">sunilkumarfca.com</a> · <a href="mailto:sunil@sunilkumarfca.com">sunil@sunilkumarfca.com</a><br>
     <b>Law as at 20 December 2026: the Foreign Contribution (Regulation) Act, 2010 and the Foreign Contribution (Regulation) Rules, 2011, as amended by the FCR (Amendment) Rules, 2026 (in force from 22 June 2026). The FCRA Amendment Bill, 2026 is with a Joint Parliamentary Committee and is not yet law.</b><br>
-    A management self-assessment tool. It is not legal, regulatory, tax or other professional advice, does not certify compliance with the Foreign Contribution (Regulation) Act, 2010 or any other law, and creates no advisory relationship. Your answers stay in this browser and are not sent to anyone.
+    A management self-assessment tool, ready-made and not customised. Use it as a guide: do not rely only on its results; rely on them where they match your own records and understanding. It is not legal, regulatory, tax or other professional advice, does not certify compliance with the Foreign Contribution (Regulation) Act, 2010 or any other law, and creates no advisory relationship. Your answers stay in this browser and are not sent to anyone.
   </div>
 </footer>
 
@@ -399,7 +399,7 @@ function showGate(msg){
   $('#view').innerHTML = `
   <div class="gate card">
     <h1>Open your toolkit</h1>
-    <p class="muted">Enter the licence key from your Gumroad receipt, or your Razorpay payment ID (it starts with pay_) if you paid in rupees. One licence covers one organisation for 12 months, including updates, on up to 3 devices.</p>
+    <p class="muted">Enter the licence key from your Gumroad receipt, or your Razorpay payment ID (it starts with pay_) if you paid in rupees. One licence covers one organisation for 12 months, on up to 3 devices.</p>
     <label class="f" for="lk">Licence key</label>
     <input type="text" id="lk" autocomplete="off" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
     <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
@@ -454,7 +454,7 @@ function renewBanner(){
   if (!LIC || !LIC.exp) return '';
   const days = Math.ceil((Date.parse(LIC.exp)-Date.now())/864e5);
   if (days > 30) return '';
-  return `<div class="banner">Your licence ends in ${days} day${days===1?'':'s'}. <a href="${RENEW_URL}">Renew for another 12 months</a> to keep access and updates.</div>`;
+  return `<div class="banner">Your licence ends in ${days} day${days===1?'':'s'}. <a href="${RENEW_URL}">Renew for another 12 months</a> to keep access.</div>`;
 }
 
 function vStart(){
@@ -749,7 +749,7 @@ function vData(){
   <div class="err" id="rerr"></div></div>
   ${shareCard(answeredCount())}
   <div class="card small"><h3>Licence</h3><p>${esc(licenceLine())}</p>
-  <p>Single-organisation licence for 12 months, including updates. Sharing the licence key or reviewer link outside your organisation, or reselling access, is not permitted.</p>
+  <p>Single-organisation licence for 12 months; updates are not promised. Sharing the licence key or reviewer link outside your organisation, or reselling access, is not permitted.</p>
   <button class="btn secondary" id="signout">Remove the licence from this browser</button> <span class="muted">Your answers stay unless you clear them below.</span>
   <p style="margin-top:14px;"><button class="linkbtn" id="wipe">Delete all my answers from this browser</button></p></div>`;
   bindShare();
