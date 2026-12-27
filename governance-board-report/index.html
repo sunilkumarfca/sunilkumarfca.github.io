@@ -72,7 +72,12 @@ const rag = s => s < 2.5 ? 'r' : s < 3.5 ? 'a' : 'g';
 const RAGW = {r:'Red', a:'Amber', g:'Green'};
 const QA_PAGE = '/governance-quick-assessment.html';
 
-function answers(){ try{ return JSON.parse(localStorage.getItem(C().qaKey) || '{}'); }catch(e){ return {}; } }
+/* 27 Dec 2026: five Level 2 statements of the free check were reworded (Q04, Q09, Q12, Q15, Q16).
+   Answers are saved by position, so those five saved answers are cleared once (same flag as the free check). */
+function answers(){ try{ const k = C().qaKey, o = JSON.parse(localStorage.getItem(k) || '{}');
+  if (localStorage.getItem(k + '-rw') !== '2026-12-27'){ ['c3_1_17','c8_1_42','c11_1_57','c14_1_72','c15_1_77'].forEach(n => delete o[n]);
+    localStorage.setItem(k, JSON.stringify(o)); localStorage.setItem(k + '-rw', '2026-12-27'); }
+  return o; }catch(e){ return {}; } }
 function addDays(n){ const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); }
 function days(t){ return /3-6/.test(t) ? 90 : /0-90/.test(t) ? 90 : 60; }
 
