@@ -195,6 +195,18 @@ const QFIX = {
   Q43:{cover:'Covers: suppliers after they are selected: contracts, performance reviews, and dependence on a few key vendors. The buying process itself (quotes, tenders, approvals) is in Q42.'},
   Q45:{cover:'Example: a health programme uses treatment protocols, periodic clinical audits and patient feedback; an education programme uses classroom observation and learning assessments; a grant-maker checks the quality of grantee reports and site visits.'}
 };
+/* 27 Dec 2026: 24 criteria reworded in place so each line tests what its own question means
+   (Sunil's answers on the overlapping pairs). Answers are stored by position (level.index),
+   so only the answers to these 24 positions are cleared, once. Count stays 711. */
+const REWORDED_27DEC = {"Q11":["2.1","3.0","4.0"],"Q24":["0.0","0.1","1.1","2.1","3.1"],"Q14":["1.0","2.0","2.1","4.1"],"Q15":["1.1","3.0"],"Q25":["2.1"],"Q2":["2.1"],"Q30":["2.1"],"Q27":["3.0"],"Q19":["0.1"],"Q61":["0.0"],"Q52":["4.1"],"Q38":["1.1"],"Q40":["1.0"],"Q3":["3.0"]};
+let reworded = 0;
+function clearReworded(){
+  const done = D.reworded || [];
+  if (done.includes('2026-12-27')) return;
+  Object.entries(REWORDED_27DEC).forEach(([qid, ks]) => { const cr = (D.answers[qid]||{}).crit; if (!cr) return;
+    ks.forEach(k => { if (cr[k]){ delete cr[k]; reworded++; } }); });
+  D.reworded = done.concat('2026-12-27'); save();
+}
 function applyFixes(){
   C.questions.forEach(q => { const f = QFIX[q.id]; if (!f) return;
     if (f.cover) q.cover = f.cover;
@@ -395,11 +407,12 @@ async function boot(){
     }catch(e){ /* offline or checker unreachable: keep working with the stored licence */ }
   }
   if (LIC.exp && Date.now() > Date.parse(LIC.exp)){ const old = LIC; store.del(LIC_KEY); LIC = null; return showGate('Your 12-month licence ended on '+new Date(old.exp).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'. Renew to keep using the toolkit; your saved answers are still here.'); }
-  try{ C = await decryptContent(LIC.k); applyFixes(); }
+  try{ C = await decryptContent(LIC.k); applyFixes(); clearReworded(); }
   catch(e){ store.del(LIC_KEY); LIC = null; return showGate('This access link or key is no longer valid. Please contact sunil@sunilkumarfca.com.'); }
   store.set(LIC_KEY, LIC);
   $('#tabs').classList.remove('hidden');
   go(D.org ? 'assess' : 'start');
+  if (reworded) alertBanner(reworded+(reworded===1?' answer was':' answers were')+' cleared because the wording of '+(reworded===1?'that statement':'those statements')+' was improved on 27 December 2026. Please answer '+(reworded===1?'it':'them')+' again; all your other answers are kept.');
 }
 function showGate(msg){
   $('#tabs').classList.add('hidden');
@@ -747,7 +760,7 @@ function vData(){
   $('#bk').onclick = () => download('governance-assessment-backup-'+new Date().toISOString().slice(0,10)+'.json', JSON.stringify({format:'gov-web-backup', v:1, data:D}, null, 1), 'application/json');
   $('#restore').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    try{ const j = JSON.parse(await f.text()); if (j.format!=='gov-web-backup' || !j.data) throw 0; D = Object.assign(blankData(), j.data); save(); go('start'); }
+    try{ const j = JSON.parse(await f.text()); if (j.format!=='gov-web-backup' || !j.data) throw 0; D = Object.assign(blankData(), j.data); reworded = 0; clearReworded(); save(); go('start'); if (reworded) alertBanner(reworded+' answers in this older backup were cleared because their wording was improved on 27 December 2026. Please answer them again.'); }
     catch(_){ $('#rerr').textContent = 'That file is not a backup from this toolkit.'; }
   };
   $('#signout').onclick = () => { if (!confirm('Remove the licence from this browser? You will need your key or link to open the toolkit again.')) return; store.del(LIC_KEY); location.reload(); };
