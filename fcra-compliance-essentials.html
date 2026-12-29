@@ -390,8 +390,10 @@ footer .disclaimer{margin:0; max-width:80ch;}
       <span class="eyebrow">Your result</span>
       <p class="qa-cover" id="qa-cover"></p>
       <div class="qa-score"><b id="qa-num"></b><div><h2><span id="fe-rating" class="fe-rating"></span></h2><p id="qa-level-text"></p></div></div>
+      <div class="qa-note fe-noprint fe-fc6f-offer" id="fe-fc6f-offer" hidden><p><b>FC-6F is due 21 June 2027<span id="fe-fc6f-days"></span>.</b> Turn your registration answers into a dated FC-6F plan with the FC-6F Purposes and States Pack: 21 checks with owners, purposes and States registers, the fee worked out, a draft resolution and a one-page Board summary.</p>
+        <p><a class="btn primary" href="https://sunilfca.gumroad.com/l/fc6f-purposes-states-pack?utm_source=website&amp;utm_medium=site&amp;utm_campaign=fcra-essentials-results-top">Get the FC-6F Pack ($49)</a> &nbsp;<a href="/fc6f-purposes-states-sample-report.pdf">See a sample report (free PDF)</a></p></div>
       <div class="qa-note fe-noprint fe-fc4-offer" id="fe-fc4-offer"><p><b>FC-4 is due 31 December<span id="fe-fc4-days"></span>.</b> Turn the gaps below into a dated filing plan with the FC-4 Annual Return Readiness Pack: 40 checks with owners, the activity table, the 20% test and a one-page Board summary.</p>
-        <p><a class="btn primary" href="https://sunilfca.gumroad.com/l/fc4-readiness-pack?utm_source=website&amp;utm_medium=site&amp;utm_campaign=fcra-essentials-results-top">Get the FC-4 Readiness Pack ($11 to 31 Dec, then $29)</a> &nbsp;<a href="/fc4-readiness-sample-report.pdf">See a sample Board summary (free PDF)</a></p></div>
+        <p><a class="btn primary" href="https://sunilfca.gumroad.com/l/fc4-readiness-pack?utm_source=website&amp;utm_medium=site&amp;utm_campaign=fcra-essentials-results-top">Get the FC-4 Readiness Pack ($29)</a> &nbsp;<a href="/fc4-readiness-sample-report.pdf">See a sample Board summary (free PDF)</a></p></div>
       <h3>By area</h3>
       <div id="qa-bars" class="qa-bars"></div>
       <p class="qa-key"><span class="k g"></span> Green: 90% or more · <span class="k a"></span> Amber: 70–89% · <span class="k r"></span> Red: below 70%</p>
@@ -650,7 +652,7 @@ document.getElementById('fe-csv').addEventListener('click',function(){
 <script>
 (function(){var d=document.getElementById('fe-fc4-days'),box=document.getElementById('fe-fc4-offer');if(!d||!box)return;
 var now=new Date(),end=new Date(now.getFullYear(),11,31),n=Math.ceil((end-now)/864e5);
-if(now.getMonth()<9){box.hidden=true;return;}
+if(now.getMonth()<9){box.hidden=true;var b6=document.getElementById('fe-fc6f-offer'),d6=document.getElementById('fe-fc6f-days'),e6=new Date(2027,5,21,23,59),m=Math.ceil((e6-now)/864e5);if(b6&&m>=0){b6.hidden=false;if(d6&&m>=1)d6.textContent=' ('+m+(m===1?' day':' days')+' left)';}return;}
 if(n>=1)d.textContent=' ('+n+(n===1?' day':' days')+' left)';})();
 </script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
